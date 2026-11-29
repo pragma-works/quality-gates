@@ -12,7 +12,7 @@ hook: pre-commit
 implementation: cli
 check: >
   For every environment whose class is not cae or prd, confirm the relay/SMTP configuration does not
-  point at the production relay. Inspect forgecraft.yaml deployment.environments[*].smtpRelay and
+  point at the production relay. Inspect gates.config.yaml deployment.environments[*].smtpRelay and
   the environment's mail/notification config: a non-prod environment must use a test/sandbox relay
   (e.g. Mailpit, Mailtrap, a stub sink), never the production provider credentials.
 passCriterion: >
@@ -40,5 +40,5 @@ evidence: >
   the enforcement half of the smtpRelay activation rule in getEnvironmentActivatedGateIds, which
   previously referenced a gate id that did not exist in the registry.
 status: approved
-approvedAt: '2026-06-11'
+approvedAt: "2026-06-11"
 contributor: jghiringhelli

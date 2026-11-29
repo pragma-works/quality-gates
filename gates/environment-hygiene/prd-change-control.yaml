@@ -39,5 +39,5 @@ evidence: >
   production without any change control record. Post-incident review could not determine who
   approved the change or what testing was done. Change control gates prevent this class of incident.
 status: approved
-approvedAt: '2026-06-11'
+approvedAt: "2026-06-11"
 contributor: jghiringhelli

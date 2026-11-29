@@ -31,5 +31,5 @@ evidence: >
   violations. Both checks are required in CI — running only one creates a false sense of
   correctness.
 status: approved
-approvedAt: '2026-05-29'
+approvedAt: "2026-05-29"
 contributor: jghiringhelli

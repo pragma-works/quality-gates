@@ -45,5 +45,5 @@ evidence: >
   because the deployment schema advertised an "audit logging gate" for containsPii environments
   while no such gate was wired.
 status: approved
-approvedAt: '2026-06-11'
+approvedAt: "2026-06-11"
 contributor: jghiringhelli

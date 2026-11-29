@@ -36,5 +36,5 @@ evidence: >
   now a "magic number" rather than a decision). Mobile users hit layout issues only visible at exact
   viewport sizes. An ADR costs 30 minutes and prevents weeks of responsive bug triage.
 status: approved
-approvedAt: '2026-05-29'
+approvedAt: "2026-05-29"
 contributor: jghiringhelli

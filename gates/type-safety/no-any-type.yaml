@@ -1,0 +1,30 @@
+id: no-any-type
+title: No explicit any type in TypeScript source
+description: >-
+  No explicit ': any' type annotations appear in non-test TypeScript source files. The 'any' type is
+  a type-system escape hatch that silences the compiler without providing safety. A function typed
+  as returning any, or accepting any as a parameter, cannot be statically verified — its contract is
+  undeclared. This directly violates the Bounded property: a module with any-typed boundaries cannot
+  be fully described by its type signature alone. Use unknown for truly unknown values (forces
+  handling), or a properly defined type or generic. The 'as any' cast in test files is permitted as
+  a last resort for mocking untyped third-party internals, but never in production source.
+category: type-safety
+gsProperty: bounded
+phase: development
+hook: pre-commit
+implementation: cli
+check: >-
+  Run: grep -rn --include='*.ts' --include='*.tsx' ': any' src/ | grep -v '\.test\.' | grep -v
+  '\.spec\.' | grep -v '/tests/' && echo 'Explicit :any types found — use a specific type or
+  unknown' && exit 1 || exit 0
+command: >-
+  grep -rn --include='*.ts' --include='*.tsx' ': any' src/ | grep -v '\.test\.' | grep -v '\.spec\.'
+  | grep -v '/tests/' && echo 'Explicit :any types found — use a specific type or unknown' && exit 1
+  || exit 0
+passCriterion: The command exits with code 0.
+tags:
+  - TYPESCRIPT
+blocking: true
+generalizable: false
+status: approved
+contributor: jghiringhelli

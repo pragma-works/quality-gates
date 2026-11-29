@@ -10,11 +10,11 @@ phase: development
 hook: pre-commit
 implementation: cli
 check: >
-  Grep source files for any hardcoded occurrences of URLs declared in forgecraft.yaml
+  Grep source files for any hardcoded occurrences of URLs declared in gates.config.yaml
   deployment.environments for class: cae or class: prd. Exclude config files (*.env, *.yaml, *.json
   in root) and test fixtures. Command: grep -r "PROD_URL_PATTERN\|CAE_URL_PATTERN" src/
   --include="*.ts" --include="*.js" --include="*.py" where patterns are the url values from
-  forgecraft.yaml for cae and prd environments.
+  gates.config.yaml for cae and prd environments.
 passCriterion: >
   Zero matches for hardcoded CAE or PRD hostnames in source files under src/. Environment URLs
   referenced only via environment variables.
@@ -37,5 +37,5 @@ evidence: >
   where the test processor URL was hardcoded and deployed to production, causing all transactions to
   route to the sandbox.
 status: approved
-approvedAt: '2026-06-11'
+approvedAt: "2026-06-11"
 contributor: jghiringhelli

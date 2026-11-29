@@ -21,7 +21,7 @@ passCriterion: |
 failureMessage: >
   Design docs missing — docs/PRD.md and/or docs/TechSpec.md not found before feature work. Document
   the problem and approach first.
-fixHint: Create docs/PRD.md and docs/TechSpec.md, then run forgecraft audit.
+fixHint: Create docs/PRD.md and docs/TechSpec.md.
 tags:
   - UNIVERSAL
 checkSpec:
@@ -34,7 +34,7 @@ checkSpec:
         - Use cases (one sentence each: "[Actor] [action] so that [outcome]")
         - Non-goals (what this feature explicitly does not do)
         - 2-3 alternatives considered and why this approach was chosen
-      Create docs/PRD.md, then run: npx forgecraft-mcp audit .
+      Create docs/PRD.md, then run the project's audit command.
     pass_message: docs/PRD.md present
     probe:
       type: file_exists
@@ -47,7 +47,7 @@ checkSpec:
         - Key design decisions and why (alternatives rejected)
         - External dependencies and what they're used for
         - Environment variables required
-      Create docs/TechSpec.md, then run: npx forgecraft-mcp audit .
+      Create docs/TechSpec.md, then run the project's audit command.
     pass_message: docs/TechSpec.md present
     probe:
       type: file_exists
@@ -81,5 +81,5 @@ remediation:
 
         Commit: docs(spec): add TechSpec for [feature name]
 status: approved
-approvedAt: '2026-06-11'
+approvedAt: "2026-06-11"
 contributor: jghiringhelli

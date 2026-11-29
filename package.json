@@ -1,12 +1,16 @@
 {
   "name": "quality-gates",
   "version": "1.0.0",
-  "description": "genspec-dev canonical quality gates registry",
+  "description": "Open library of quality gates for Generative Specification: rules that run as checks.",
   "type": "module",
+  "license": "MIT",
   "scripts": {
-    "build": "node scripts/build-index.js"
+    "validate": "node scripts/validate.js",
+    "build": "node scripts/build-index.js",
+    "check": "node scripts/validate.js && node scripts/build-index.js && git diff --exit-code index.json"
   },
   "dependencies": {
+    "ajv": "^8.20.0",
     "js-yaml": "^4.1.0"
   }
 }

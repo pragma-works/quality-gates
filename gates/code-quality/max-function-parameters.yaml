@@ -1,0 +1,29 @@
+id: max-function-parameters
+title: Function parameter count does not exceed 5
+description: >-
+  No function or constructor accepts more than 5 positional parameters. Functions with many
+  parameters are a code smell for two problems: the function is doing too much (should be
+  decomposed), or the parameters form a natural object that has not yet been named (should be a DTO
+  or parameter object). A six-parameter function call at the call site is unreadable — the reader
+  must map each positional value back to its semantic meaning. A parameter object gives each
+  argument a name at the call site, makes the signature extensible without breaking callers, and
+  allows partial construction. Constructor injection of dependencies is the primary exception
+  pattern: it is acceptable for DI-heavy constructors to receive more dependencies if each one is an
+  interface, but even then, a constructor with 8+ dependencies signals a god class that should be
+  split. This gate uses the ESLint max-params rule.
+category: code-quality
+gsProperty: bounded
+phase: development
+hook: pull-request
+implementation: cli
+check: "Run: npx eslint --rule '{\"max-params\": [\"error\", 5]}' 'src/**/*.ts' 'src/**/*.js'"
+command: "npx eslint --rule '{\"max-params\": [\"error\", 5]}' 'src/**/*.ts' 'src/**/*.js'"
+passCriterion: The command exits with code 0.
+tags:
+  - JAVASCRIPT
+  - TYPESCRIPT
+  - ESLINT
+blocking: true
+generalizable: false
+status: approved
+contributor: jghiringhelli

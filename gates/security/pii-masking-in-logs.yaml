@@ -46,5 +46,5 @@ evidence: >
   easy to forget on a new log line. This gate exists because the deployment schema advertised a "PII
   logging gate" / "data masking gate" for containsPii environments while no such gate was wired.
 status: approved
-approvedAt: '2026-06-11'
+approvedAt: "2026-06-11"
 contributor: jghiringhelli

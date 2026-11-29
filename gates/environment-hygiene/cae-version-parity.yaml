@@ -11,7 +11,7 @@ phase: deployment
 hook: release
 implementation: cli
 check: >
-  When both a cae and a prd environment are declared in forgecraft.yaml with health check URLs,
+  When both a cae and a prd environment are declared in gates.config.yaml with health check URLs,
   compare the version field from each health endpoint: - GET {prd.url}{prd.health ?? '/health'} →
   extract .version or X-App-Version header - GET {cae.url}{cae.health ?? '/health'} → extract
   .version or X-App-Version header Assert both versions match exactly (semver equality). This check
@@ -39,5 +39,5 @@ evidence: >
   CAE. A partner spent two days debugging their integration against CAE before discovering the
   environment mismatch. Version parity verification would have surfaced this immediately.
 status: approved
-approvedAt: '2026-06-11'
+approvedAt: "2026-06-11"
 contributor: jghiringhelli

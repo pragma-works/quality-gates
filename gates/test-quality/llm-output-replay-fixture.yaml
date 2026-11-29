@@ -22,15 +22,15 @@ tags:
   - ML
   - DATA-PIPELINE
 generalizable: true
-evidence: >
-  Vairix DELTA-088 — the promote-pattern endpoint tested with severity "high" but the model emitted
-  "moderate"/"severe", breaking the enum cast with a 500 in production. DELTA-051/079 — the model
-  emitted double-escaped JSON the synthetic mocks never produced. Tests mocked the OpenAI client, so
-  the real output shape never reached an assertion.
+evidence: >-
+  In an anonymized field pilot of GS, an endpoint was tested with one enum value while the model
+  emitted other values, breaking the enum cast with a server error in production. The model also
+  emitted double-escaped JSON that the synthetic mocks never produced. Tests mocked the model
+  client, so the real output shape never reached an assertion.
 provenance:
-  experiment: vairix-delta-050-100
-  finding: DELTA-088 — endpoint 500 on real LLM enum value never present in synthetic test mocks
-  discovered_in: GS field use (Vairix), gap G1
+  experiment: field-pilot-anonymized-2026
+  finding: An endpoint failed on a real model enum value that never appeared in the synthetic test mocks
+  discovered_in: field use of GS, anonymized
 status: approved
-approvedAt: '2026-06-08'
+approvedAt: "2026-06-08"
 contributor: jghiringhelli

@@ -1,0 +1,23 @@
+# Copy this file to gates/<topic>/<id>.yaml and fill it in. One constraint per gate.
+# Run `npm run check` before opening a pull request. Full field list: schema.json
+
+id: your-gate-id                # lowercase words joined by hyphens; equals the file name; permanent
+title: What the gate says, in a few words
+description: >
+  One paragraph. What it checks and why it matters. A reader should know exactly what passes and what fails.
+category: security              # the topic; use the folder name
+gsProperty: verifiable          # self-describing | bounded | verifiable | defended | auditable | composable | executable
+phase: development              # development | pre-commit | integration | pre-release | deployment | continuous
+hook: pre-commit                # pre-commit | commit-msg | pre-push | pull-request | pre-release | release | post-deploy | post-run | close-cycle
+implementation: cli             # cli | logic | mcp | process | tooled
+check: >
+  Steps a person or a tool can follow without interpretation.
+command: your-command --flags  # optional: exits 0 on pass, non-zero on fail
+passCriterion: A yes or a no statement. Not "review required".
+failureMessage: What the person sees when it fails.
+fixHint: The first thing to try.
+tags: [ANY]                     # upper case; ANY if it does not depend on a language or tool; add stack tags
+evidence: >
+  A real failure this gate would have caught, described as a pattern. No project, customer or employer names.
+status: proposed                # a maintainer sets approved
+contributor: your-github-username

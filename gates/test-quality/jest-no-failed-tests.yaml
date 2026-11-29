@@ -1,0 +1,23 @@
+id: jest-no-failed-tests
+title: All tests pass
+description: >-
+  jest --json exits with numFailedTests === 0. A test failure is not a code quality warning — it is
+  a specification violation. The test suite encodes the behavioral contracts; a failing test means
+  the implementation diverges from those contracts. No further implementation work proceeds until
+  the test suite is green. This is the primary evidence artifact for the Executable property.
+category: test-quality
+gsProperty: executable
+phase: development
+hook: pre-commit
+implementation: cli
+check: "Run: jest --json --outputFile=evidence/jest-output.json"
+command: jest --json --outputFile=evidence/jest-output.json
+passCriterion: The command exits with code 0.
+tags:
+  - JAVASCRIPT
+  - TYPESCRIPT
+  - JEST
+blocking: true
+generalizable: false
+status: approved
+contributor: jghiringhelli

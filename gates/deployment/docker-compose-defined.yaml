@@ -1,0 +1,22 @@
+id: docker-compose-defined
+title: docker-compose.yml committed and services named
+description: >-
+  A docker-compose.yml exists at the repository root with at least one named service. Any project
+  that requires external services (database, cache, queue) for local development or testing must
+  declare them as compose services so any developer can run the full stack with a single command. A
+  missing compose file is an undeclared dependency: the project cannot be reproduced without tribal
+  knowledge.
+category: deployment
+gsProperty: executable
+phase: development
+hook: pull-request
+implementation: cli
+check: "Run: test -f docker-compose.yml && grep -q 'services:' docker-compose.yml"
+command: test -f docker-compose.yml && grep -q 'services:' docker-compose.yml
+passCriterion: The command exits with code 0.
+tags:
+  - ANY
+blocking: true
+generalizable: true
+status: approved
+contributor: jghiringhelli

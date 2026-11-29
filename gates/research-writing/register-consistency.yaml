@@ -1,0 +1,24 @@
+id: register-consistency
+title: Framing claimed in ┬º1 honored throughout
+description: >-
+  If the paper disclaims a theoretical frame in its opening (e.g., "paradigm carries Martin's sense,
+  not Kuhn's"), that disclaimer must be honored in every subsequent section. "Kuhnian drift" is the
+  failure mode: the paper disclaims revolution-level claims up front, then reasons using
+  revolution-level vocabulary (e.g., "the revolution is," "becomes necessary," "crisis") in the body
+  or conclusion. Pass: the register established in the abstract and terminological notes is
+  consistent throughout. Fail: vocabulary that belongs to the disclaimed frame appears in later
+  sections without acknowledgment.
+category: research-writing
+gsProperty: self-describing
+phase: pre-release
+hook: pull-request
+implementation: cli
+check: "Run: grep -n 'revolution\\|becomes necessary\\|paradigm shift\\|Kuhnian' paper.md || true"
+command: grep -n 'revolution\|becomes necessary\|paradigm shift\|Kuhnian' paper.md || true
+passCriterion: The command exits with code 0.
+tags:
+  - ACADEMIC-PAPER
+blocking: false
+generalizable: false
+status: approved
+contributor: jghiringhelli

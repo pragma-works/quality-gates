@@ -1,0 +1,42 @@
+id: no-redundant-deploy-pipelines
+title: No Redundant Deploy Pipelines
+description: >-
+  Warns when a project has both a platform deploy config (railway.toml, vercel.json, fly.toml,
+  render.yaml) and a .github/workflows/ directory. Both pipelines trigger on push, creating
+  duplicate CI/CD runs and conflicting deployments.
+category: deployment
+gsProperty: bounded
+phase: development
+hook: pull-request
+implementation: cli
+check: |
+  Run: PLATFORM_FILES="railway.toml railway.json vercel.json fly.toml render.yaml render.yml"
+  HAS_PLATFORM=false
+  for f in $PLATFORM_FILES; do
+    if [ -f "$f" ]; then HAS_PLATFORM=true; break; fi
+  done
+  if $HAS_PLATFORM && [ -d ".github/workflows" ]; then
+    echo "WARNING: Platform deploy config and .github/workflows/ both exist."
+    echo "Only one CI/CD pipeline should trigger on push."
+    exit 1
+  fi
+  exit 0
+command: |
+  PLATFORM_FILES="railway.toml railway.json vercel.json fly.toml render.yaml render.yml"
+  HAS_PLATFORM=false
+  for f in $PLATFORM_FILES; do
+    if [ -f "$f" ]; then HAS_PLATFORM=true; break; fi
+  done
+  if $HAS_PLATFORM && [ -d ".github/workflows" ]; then
+    echo "WARNING: Platform deploy config and .github/workflows/ both exist."
+    echo "Only one CI/CD pipeline should trigger on push."
+    exit 1
+  fi
+  exit 0
+passCriterion: The command exits with code 0.
+tags:
+  - ANY
+blocking: false
+generalizable: true
+status: approved
+contributor: jghiringhelli

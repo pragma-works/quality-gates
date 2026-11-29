@@ -1,0 +1,20 @@
+id: readme-setup-section
+title: README contains a Setup section with runnable commands
+description: >-
+  The repository README includes a Setup or Getting Started section containing at least one fenced
+  code block with runnable commands sufficient to get the project running locally. A README without
+  setup instructions is an undeclared dependency on tribal knowledge.
+category: documentation
+gsProperty: self-describing
+phase: development
+hook: pull-request
+implementation: cli
+check: "Run: grep -qi 'setup\\|getting started\\|installation' README.md"
+command: grep -qi 'setup\|getting started\|installation' README.md
+passCriterion: The command exits with code 0.
+tags:
+  - ANY
+blocking: false
+generalizable: true
+status: approved
+contributor: jghiringhelli

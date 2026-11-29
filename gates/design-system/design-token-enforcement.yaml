@@ -22,7 +22,7 @@ passCriterion: >
 failureMessage: >
   Raw color literals found in component/style file. Replace with design token references:
   var(--color-*) for CSS custom properties, or theme.colors.* for CSS-in-JS.
-fixHint: 'Replace #hex and rgb() with var(--color-token-name) from src/styles/tokens.css'
+fixHint: "Replace #hex and rgb() with var(--color-token-name) from src/styles/tokens.css"
 tags:
   - WEB-REACT
   - WEB-NEXT
@@ -35,5 +35,5 @@ evidence: >
   enforcement report 10x faster brand update rollouts and zero dark-mode contrast failures
   post-launch.
 status: approved
-approvedAt: '2026-05-29'
+approvedAt: "2026-05-29"
 contributor: jghiringhelli

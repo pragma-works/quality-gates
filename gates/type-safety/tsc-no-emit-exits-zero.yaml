@@ -1,0 +1,21 @@
+id: tsc-no-emit-exits-zero
+title: TypeScript type-check passes
+description: >-
+  tsc --noEmit exits 0 on every commit. Type errors are not warnings — they are architectural
+  failures visible to a stateless reader. A codebase with type errors cannot be correctly derived
+  from its specification because the derivation has already produced something the type system
+  rejects. This gate enforces that the derivation is valid before any further work proceeds.
+category: type-safety
+gsProperty: executable
+phase: development
+hook: pre-commit
+implementation: cli
+check: "Run: tsc --noEmit"
+command: tsc --noEmit
+passCriterion: The command exits with code 0.
+tags:
+  - TYPESCRIPT
+blocking: true
+generalizable: false
+status: approved
+contributor: jghiringhelli

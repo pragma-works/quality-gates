@@ -1,0 +1,26 @@
+id: no-debug-routes-in-production
+title: No debug or admin routes exposed without authentication
+description: >-
+  Routes matching debug, test, internal, or admin path prefixes must either not exist in the
+  production build or require authenticated access with role enforcement. Debug endpoints leak
+  implementation details, enable unauthorized state inspection, and violate the Defended property. A
+  common failure mode is a /debug or /admin route added during development and never guarded before
+  production. Gate passes when a static scan of route registrations finds no unprotected
+  debug-pattern routes, or when all such routes are annotated with an authentication middleware that
+  is verified to run. Static check only — does not require a running server.
+category: security
+gsProperty: defended
+phase: deployment
+hook: pre-release
+implementation: cli
+check: "Run: ./scripts/check-debug-routes.sh"
+command: ./scripts/check-debug-routes.sh
+passCriterion: The command exits with code 0.
+tags:
+  - API
+  - REST
+  - ANY
+blocking: true
+generalizable: true
+status: approved
+contributor: jghiringhelli

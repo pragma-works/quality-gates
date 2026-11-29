@@ -32,5 +32,5 @@ evidence: >
   /api/submit returns the correct error envelope format. Hurl contract tests cover the server
   contract directly and orthogonally from the UI, making API behavior independently verifiable.
 status: approved
-approvedAt: '2026-05-29'
+approvedAt: "2026-05-29"
 contributor: jghiringhelli

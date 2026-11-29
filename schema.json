@@ -1,0 +1,210 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GS quality gate",
+  "description": "One file per gate, named <id>.yaml. See CONTRIBUTING.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "description",
+    "category",
+    "gsProperty",
+    "phase",
+    "hook",
+    "check",
+    "passCriterion",
+    "tags",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Kebab-case. Equal to the file name. Permanent once published."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "description": "What it checks and why it matters. One paragraph."
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "The topic. For gates under gates/, equal to the folder name."
+    },
+    "gsProperty": {
+      "enum": [
+        "self-describing",
+        "bounded",
+        "verifiable",
+        "defended",
+        "auditable",
+        "composable",
+        "executable"
+      ]
+    },
+    "phase": {
+      "enum": [
+        "development",
+        "pre-commit",
+        "integration",
+        "pre-release",
+        "deployment",
+        "continuous"
+      ]
+    },
+    "hook": {
+      "enum": [
+        "pre-commit",
+        "commit-msg",
+        "pre-push",
+        "pull-request",
+        "pre-release",
+        "release",
+        "post-deploy",
+        "post-run",
+        "close-cycle"
+      ]
+    },
+    "implementation": {
+      "enum": [
+        "cli",
+        "logic",
+        "mcp",
+        "process",
+        "tooled"
+      ]
+    },
+    "check": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Steps a person or tool can follow without interpretation."
+    },
+    "command": {
+      "type": "string",
+      "description": "Optional shell command that exits 0 on pass."
+    },
+    "passCriterion": {
+      "type": "string",
+      "minLength": 10,
+      "description": "A binary statement. No 'review required'."
+    },
+    "failureMessage": {
+      "type": "string"
+    },
+    "fixHint": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9][A-Z0-9-]*$"
+      },
+      "description": "Upper case. ANY when the gate does not depend on a language or tool."
+    },
+    "blocking": {
+      "type": "boolean"
+    },
+    "generalizable": {
+      "type": "boolean"
+    },
+    "priority": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    "likelihood": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "impact": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "evidence": {
+      "type": "string",
+      "description": "A real failure this gate would have caught, described as a pattern. No project, customer or employer names."
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "experiment": {
+          "type": "string"
+        },
+        "finding": {
+          "type": "string"
+        },
+        "external_tool": {
+          "type": "string"
+        },
+        "discovered_in": {
+          "type": "string"
+        }
+      }
+    },
+    "owasp_asvs_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "approved",
+        "deprecated"
+      ]
+    },
+    "approvedAt": {
+      "type": "string"
+    },
+    "contributor": {
+      "type": "string"
+    },
+    "deprecatedAt": {
+      "type": "string"
+    },
+    "deprecationReason": {
+      "type": "string"
+    },
+    "supersededBy": {
+      "type": "string"
+    },
+    "os": {
+      "description": "Legacy optional field: operating systems the check applies to."
+    },
+    "tools": {},
+    "references": {},
+    "source": {},
+    "addedAt": {},
+    "severity": {},
+    "checkSpec": {},
+    "remediation": {},
+    "layers": {},
+    "convergence": {}
+  }
+}
