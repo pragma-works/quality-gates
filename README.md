@@ -1,74 +1,68 @@
-# genspec-dev/quality-gates
+# Quality gates
 
-The canonical public registry of quality gates for the [ForgeCraft](https://github.com/jghiringhelli/forgecraft-mcp) methodology.
+A gate is a rule that runs as a check. This library collects gates for projects built with [Generative Specification](https://genspec.dev) (GS), so that people and AI assistants can pick the ones that fit a project and add the ones that are missing.
 
-## What is a quality gate?
-
-A quality gate is a **binary, executable check** that must pass before code can proceed to the next lifecycle phase. Gates are:
-
-- **Deterministic**: same inputs → same pass/fail outcome every time
-- **Evidence-based**: every gate in this registry is backed by a real bug it would have caught
-- **Composable**: gates combine into a quality profile for a project
-
-## Registry Structure
-
-```
-gates/
-  universal/             ← applies to any tech stack
-  environment-hygiene/   ← dev environment consistency gates
-  code-quality/          ← structural code quality gates (duplicates, orphans)
-  fintech/               ← financial simulation, DeFi, trading systems
-  quarantine/            ← proposed gates pending review
-index.json               ← generated, machine-readable catalog of all approved gates
+```bash
+git clone https://github.com/pragma-works/quality-gates
+cd quality-gates
+node -e "const i=require('./index.json');console.log(i.gates.filter(g=>g.tags.includes('ANY')).map(g=>g.id).join('\n'))"
 ```
 
-## Current Gates
+Each gate is one YAML file: what it checks, how it runs, what passing means, and what happens when it fails. Read the gate, run its check, and adopt it only if you understand what it does. This is an open library kept by a small team. It is young, and its gates come from our own projects and from contributors.
 
-| ID | Domain / Category | Phase | Hook | Tags |
-|----|-------------------|-------|------|------|
-| `owasp-l1-static` | security | development | pre-commit | UNIVERSAL |
-| `mutation-testing` | test-quality | pre-release | pre-release | UNIVERSAL |
-| `dependency-audit` | security | development | pre-commit | UNIVERSAL |
-| `pnl-decomposition` | simulation-integrity | development | post-run | FINTECH, SIMULATION |
-| `vol-unit-confusion` | financial-invariants | development | pre-commit | FINTECH, SIMULATION |
-| `vscode-extension-deduplication` | environment-hygiene | development | pre-commit | UNIVERSAL |
-| `package-manager-check-before-install` | environment-hygiene | development | pre-commit | UNIVERSAL |
-| `docker-container-reuse` | environment-hygiene | development | pre-commit | UNIVERSAL |
-| `codeseeker-semantic-search-before-grep` | environment-hygiene | development | pre-commit | UNIVERSAL |
-| `codeseeker-duplicate-detection` | code-quality | pre-release | close-cycle | UNIVERSAL |
-| `codeseeker-orphan-detection` | code-quality | pre-release | close-cycle | UNIVERSAL |
+## How to find a gate
 
-## Contributing a Gate
+- By topic: the folders under [`gates/`](gates/) (`security`, `api-contracts`, `test-quality`, `deployment`, and others).
+- By domain: [`domains/`](domains/) holds gates that only make sense in one field. Today that is `finance` (simulation and trading systems).
+- By stack: [`index.json`](index.json) lists every gate with its tags. Keep the gates tagged `ANY` plus the tags for your stack (`TYPESCRIPT`, `PYTHON`, `DOCKER`, `API`, and so on).
+- By property: each gate supports one of the seven GS properties (`gsProperty`).
 
-The fastest way to contribute is via ForgeCraft MCP:
+## What a gate file looks like
 
-```
-contribute-gate
-```
+See [`template.yaml`](template.yaml) for an annotated empty gate and [`schema.json`](schema.json) for the full list of fields. A short one:
 
-Or directly via the GitHub issue template: [New Gate Proposal](.github/ISSUE_TEMPLATE/quality-gate-proposal.md)
-
-See [GATE_SCHEMA.md](GATE_SCHEMA.md) for the full schema and contribution process.
-
-### Contribution modes
-
-- **`attributed`**: earn 1 month ForgeCraft Pro per approved gate (founding: 3 months)
-- **`anonymous`**: no attribution, no credit — just the gate
-
-## Using the Registry
-
-The `index.json` is regenerated on every push to `main`. Consume it directly:
-
-```
-https://raw.githubusercontent.com/genspec-dev/quality-gates/main/index.json
+```yaml
+id: runtime-version-pinned
+title: Runtime version is written down
+description: >
+  The language runtime version is pinned in the repository so every machine and the CI use the same one.
+category: environment-hygiene
+gsProperty: self-describing
+phase: development
+hook: pre-commit
+check: Run the command below.
+command: test -f .nvmrc || test -f .python-version || test -f .tool-versions
+passCriterion: The command exits with code 0.
+tags: [ANY]
+status: approved
 ```
 
-Or via the ForgeCraft server:
+## Status of a gate
 
-```
-GET https://forgecraft.genspec.dev/gates
-```
+| Status | Meaning |
+|---|---|
+| `proposed` | Sent by someone and not yet adopted by the maintainers. Use your own judgment. |
+| `approved` | A maintainer read it, ran its check and accepted it. It is a decision by the maintainers, not an external certification. |
+| `deprecated` | Kept for reference. See [`DEPRECATED.md`](DEPRECATED.md). |
+
+Many `approved` gates do not yet record the failure that motivated them (`evidence`). The validator prints a warning for each one. Adding the evidence is a good first contribution.
+
+## Contribute
+
+Short version: open an issue with the [gate form](.github/ISSUE_TEMPLATE/propose-a-gate.yml), or copy `template.yaml` to `gates/<topic>/<id>.yaml` and open a pull request. [`CONTRIBUTING.md`](CONTRIBUTING.md) has the details. If an AI assistant drafted the gate, the person must have read it and said yes before it is sent.
+
+## Use it from a project
+
+The page [genspec.dev/setup](https://genspec.dev/setup/) explains how to set up GS on a project and how to choose gates. A starting repository for new projects is [`gs-project-template`](https://github.com/pragma-works/gs-project-template).
+
+## Checks on this repository
+
+Every pull request runs `npm run check`: the schema, one id per file name, no absolute paths, e-mail addresses or internal ticket ids, and an `index.json` that is up to date. The repository follows its own rules.
+
+## Versions
+
+The library has a version number (see [`CHANGELOG.md`](CHANGELOG.md) and the git tags). Pin the version you use, as you would with any dependency. The numbering is a proposal and may change.
 
 ## License
 
-Gate definitions are published under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
+Gate texts: [CC BY 4.0](LICENSE). Scripts: [MIT](LICENSE-CODE).

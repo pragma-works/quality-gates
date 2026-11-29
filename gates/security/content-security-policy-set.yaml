@@ -41,5 +41,5 @@ evidence: >
   in the browser without warning. This gate exists because the deployment schema advertised a "CSP
   gate" for externallyAccessible environments while no such gate was wired.
 status: approved
-approvedAt: '2026-06-11'
+approvedAt: "2026-06-11"
 contributor: jghiringhelli

@@ -46,9 +46,9 @@ evidence: >
   branch refuses merge without them.
 generalizable: true
 tags:
-  - governance
-  - human-in-the-loop
-  - branch-protection
+  - GOVERNANCE
+  - HUMAN-IN-THE-LOOP
+  - BRANCH-PROTECTION
 layers:
   - layer: L1
     description: >
@@ -64,5 +64,5 @@ likelihood: high
 impact: critical
 confidence: high
 status: approved
-approvedAt: '2026-06-11'
+approvedAt: "2026-06-11"
 contributor: jghiringhelli

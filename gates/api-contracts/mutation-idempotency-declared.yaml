@@ -21,15 +21,15 @@ passCriterion: >
 tags:
   - API
 generalizable: true
-evidence: >
-  Vairix DELTA-048 — startOrgDiagnosis rejected the second (idempotent) click; no test issued the
-  call twice. Related DELTA-095 — survey-template create accepted semantically fuzzy duplicates
+evidence: >-
+  In an anonymized field pilot of GS, a mutation endpoint rejected the second (idempotent) call
+  because no test issued the call twice. A create endpoint also accepted near-duplicate inputs
   ("ship to production" vs "deploy to production") because no test sent a near-duplicate. Mutation
   endpoints accept inputs the UI never exercises.
 provenance:
-  experiment: vairix-delta-050-100
-  finding: DELTA-048 — idempotent second call rejected; no two-call contract test
-  discovered_in: GS field use (Vairix), gap G6
+  experiment: field-pilot-anonymized-2026
+  finding: Idempotent second call rejected; no two-call contract test existed
+  discovered_in: field use of GS, anonymized
 status: approved
-approvedAt: '2026-06-08'
+approvedAt: "2026-06-08"
 contributor: jghiringhelli

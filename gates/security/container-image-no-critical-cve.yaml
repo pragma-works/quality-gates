@@ -1,0 +1,26 @@
+id: container-image-no-critical-cve
+title: Container image has no critical or high CVEs
+description: >-
+  The production container image must pass a CVE scan (Trivy, Grype, or Docker Scout) with no
+  critical or high severity vulnerabilities before deployment. Base image vulnerabilities are
+  inherited attack surface — a clean application layer over a vulnerable base image is not a secure
+  deployment. This gate enforces the Defended property at the infrastructure boundary: the artifact
+  being deployed must be scanned, not just the application dependencies. Gate passes when the
+  scanner exits 0 at --severity CRITICAL,HIGH threshold. Image must be the same artifact that will
+  be deployed (not rebuilt after scan). Use a pinned digest for the base image in the Dockerfile to
+  prevent silent base image changes between scan and deploy.
+category: security
+gsProperty: defended
+phase: pre-release
+hook: pre-release
+implementation: cli
+check: "Run: trivy image --exit-code 1 --severity CRITICAL,HIGH ${IMAGE_TAG:-$(cat .image-tag)}"
+command: trivy image --exit-code 1 --severity CRITICAL,HIGH ${IMAGE_TAG:-$(cat .image-tag)}
+passCriterion: The command exits with code 0.
+tags:
+  - DOCKER
+  - ANY
+blocking: true
+generalizable: true
+status: approved
+contributor: jghiringhelli

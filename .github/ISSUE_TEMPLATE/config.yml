@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How to set up GS on a project
+    url: https://genspec.dev/setup/
+    about: The setup router explains which gates to start with.

@@ -1,0 +1,24 @@
+id: conventional-commits
+title: Conventional commit format
+description: >-
+  Commit messages follow the conventional commit format: type(scope): description. Valid types:
+  feat, fix, refactor, docs, test, chore, perf, ci. Conventional commits are not a style preference
+  — they are an auditable trail. A commit log that mixes "wip", "fix stuff", and "more changes" is
+  unreadable to a stateless agent and provides no evidence of what changed and why. The Auditable
+  property requires that every commit is interpretable without external context.
+category: universal
+gsProperty: auditable
+phase: development
+hook: pre-commit
+implementation: cli
+check: >-
+  Run: echo "$1" | grep -Eq '^(feat|fix|refactor|docs|test|chore|perf|ci)(\(.+\))?: .{1,72}$' ||
+  exit 1
+command: "echo \"$1\" | grep -Eq '^(feat|fix|refactor|docs|test|chore|perf|ci)(\\(.+\\))?: .{1,72}$' || exit 1"
+passCriterion: The command exits with code 0.
+tags:
+  - ANY
+blocking: false
+generalizable: true
+status: approved
+contributor: jghiringhelli

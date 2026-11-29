@@ -19,14 +19,14 @@ passCriterion: >
 tags:
   - API
 generalizable: true
-evidence: >
-  Vairix DELTA-046 — findByDiagnosisId returned items in heap-scan order; the pipeline bound
-  LLM-generated items to the wrong hypothesis by position. A two-row unit test passed; production
-  ordering differed. An explicit orderBy fixes it permanently.
+evidence: >-
+  In an anonymized field pilot of GS, a lookup returned rows in storage-scan order and the pipeline
+  bound generated items to the wrong record by position. A two-row unit test passed; production
+  ordering differed. An explicit, tie-broken sort fixes it permanently.
 provenance:
-  experiment: vairix-delta-050-100
-  finding: DELTA-046 — findMany without orderBy bound positional results to the wrong record in production
-  discovered_in: GS field use (Vairix), gap G5
+  experiment: field-pilot-anonymized-2026
+  finding: A query without an explicit order bound positional results to the wrong record in production
+  discovered_in: field use of GS, anonymized
 status: approved
-approvedAt: '2026-06-08'
+approvedAt: "2026-06-08"
 contributor: jghiringhelli

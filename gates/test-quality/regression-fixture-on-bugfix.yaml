@@ -21,16 +21,16 @@ passCriterion: >
 tags:
   - UNIVERSAL
 generalizable: true
-evidence: >
-  Vairix DELTA-079 was a regression of DELTA-051, itself a regression of DELTA-007 — a JSON-escape
-  sanitizer bug returning under a cousin sample each time. The lesson was captured in a Corrections
-  Log but the breaking document never entered fixtures, so the same class broke three times.
+evidence: >-
+  In an anonymized field pilot of GS, a JSON-escape sanitizer bug returned three times under a
+  different sample each time. The lesson was written in a corrections log but the breaking document
+  never entered the fixtures, so the same class of bug broke three times.
 provenance:
-  experiment: vairix-delta-050-100
+  experiment: field-pilot-anonymized-2026
   finding: >-
-    DELTA-079/051/007 — same sanitizer bug class recurred three times; breaking sample never
-    captured as a fixture
-  discovered_in: GS field use (Vairix), gap G2
+    The same sanitizer bug class recurred three times; the breaking sample was never captured as a
+    fixture
+  discovered_in: field use of GS, anonymized
 status: approved
-approvedAt: '2026-06-08'
+approvedAt: "2026-06-08"
 contributor: jghiringhelli

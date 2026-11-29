@@ -31,5 +31,5 @@ evidence: >
   eliminated structurally with a simple ESLint rule — no runtime cost, zero false positives in
   well-structured code.
 status: approved
-approvedAt: '2026-05-29'
+approvedAt: "2026-05-29"
 contributor: jghiringhelli

@@ -1,0 +1,20 @@
+id: environment-variables-config
+title: No hardcoded configuration values in source
+description: >-
+  All environment-specific configuration (URLs, ports, credentials, feature flags, thresholds) is
+  read from environment variables or a config file, not hardcoded in source. Hardcoded configuration
+  values are a deployment hazard: the artifact cannot run in a different environment without a
+  source edit.
+category: environment-hygiene
+gsProperty: defended
+phase: development
+hook: pre-commit
+implementation: process
+check: Review against the acceptance criteria in the description.
+passCriterion: Every acceptance criterion in the description is met.
+tags:
+  - ANY
+blocking: true
+generalizable: true
+status: approved
+contributor: jghiringhelli

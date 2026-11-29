@@ -29,5 +29,5 @@ evidence: >
   expensive to retrofit into existing code. Adding it as a gate at project initialization costs
   nothing and prevents an entire class of runtime regressions from ever entering the codebase.
 status: approved
-approvedAt: '2026-05-29'
+approvedAt: "2026-05-29"
 contributor: jghiringhelli

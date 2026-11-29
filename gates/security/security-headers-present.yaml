@@ -43,5 +43,5 @@ evidence: >
   gap a gate closes. This gate exists because the deployment schema advertised "security headers
   gate" for externallyAccessible environments while no such gate was wired.
 status: approved
-approvedAt: '2026-06-11'
+approvedAt: "2026-06-11"
 contributor: jghiringhelli

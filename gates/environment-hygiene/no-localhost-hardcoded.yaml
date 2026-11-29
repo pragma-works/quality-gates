@@ -1,0 +1,25 @@
+id: no-localhost-hardcoded
+title: No hardcoded localhost or 127.0.0.1 in source
+description: >-
+  No occurrence of 'localhost' or '127.0.0.1' appears as a string literal in application source
+  code. Hardcoded localhost references make the artifact non-portable: it cannot run in Docker, CI,
+  staging, or production without a source edit. All service hostnames must be read from environment
+  variables.
+category: environment-hygiene
+gsProperty: executable
+phase: development
+hook: pre-commit
+implementation: cli
+check: >-
+  Run: ! grep -rn --include='*.ts' --include='*.js' --include='*.py' 'localhost' src/ 2>/dev/null |
+  grep -v '.test.' | grep -q .
+command: >-
+  ! grep -rn --include='*.ts' --include='*.js' --include='*.py' 'localhost' src/ 2>/dev/null | grep
+  -v '.test.' | grep -q .
+passCriterion: The command exits with code 0.
+tags:
+  - ANY
+blocking: true
+generalizable: true
+status: approved
+contributor: jghiringhelli

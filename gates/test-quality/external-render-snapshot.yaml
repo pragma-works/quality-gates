@@ -20,15 +20,17 @@ passCriterion: >
 tags:
   - UNIVERSAL
 generalizable: true
-evidence: >
-  Vairix DELTA-058 — the generated PDF rendered raw enum values (strongly_recommended, quick_win) in
-  user-visible badges for roughly three weeks. tsc passed, units passed, no test exercised the
+evidence: >-
+  In an anonymized field pilot of GS, a generated PDF rendered raw enum values in user-visible
+  badges for roughly three weeks. Type checks passed, unit tests passed, and no test exercised the
   rendered HTML. A single snapshot test of the template would have failed the moment the label
   leaked.
 provenance:
-  experiment: vairix-delta-050-100
-  finding: DELTA-058 — PDF leaked raw enum labels for ~3 weeks; no test rendered the template output
-  discovered_in: GS field use (Vairix), gap G6
+  experiment: field-pilot-anonymized-2026
+  finding: >-
+    A generated document leaked raw enum labels for about three weeks; no test rendered the template
+    output
+  discovered_in: field use of GS, anonymized
 status: approved
-approvedAt: '2026-06-08'
+approvedAt: "2026-06-08"
 contributor: jghiringhelli

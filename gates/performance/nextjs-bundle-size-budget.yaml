@@ -21,8 +21,8 @@ check: >
     - Code-split large optional components (date pickers, rich text editors, charts)
 passCriterion: >
   Every route shows First Load JS ≤ 200kB in `next build` output. size-limit CI check exits 0 (when
-  configured). Any route exceeding the budget has an approved exception in
-  .forgecraft/gates/exceptions.json with owner, justification, and a remediation target date.
+  configured). Any route exceeding the budget has an approved exception in .gs/gates/exceptions.json
+  with owner, justification, and a remediation target date.
 tags:
   - WEB-NEXT
 generalizable: true
@@ -33,5 +33,5 @@ evidence: >
   Three.js, TipTap) without dynamic import splitting. One `next/dynamic` call typically reduces the
   affected page from 400kB to under 100kB.
 status: approved
-approvedAt: '2026-05-29'
+approvedAt: "2026-05-29"
 contributor: jghiringhelli

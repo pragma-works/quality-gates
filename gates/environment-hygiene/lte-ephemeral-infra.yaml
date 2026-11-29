@@ -10,7 +10,7 @@ phase: pre-release
 hook: pre-push
 implementation: logic
 check: >
-  When forgecraft.yaml declares any environment with class: lte or ephemeral: true, verify that at
+  When gates.config.yaml declares any environment with class: lte or ephemeral: true, verify that at
   least one of the following exists in the project: - infra/teardown.sh or infra/teardown.ps1 -
   infra/destroy.sh - A Terraform/Pulumi destroy target (terraform destroy or pulumi destroy command
     documented in Makefile, package.json scripts, or README under a "teardown" heading)
@@ -34,5 +34,5 @@ evidence: >
   sprint ended because no automated teardown existed. The environments held anonymized production
   data and accrued significant cost.
 status: approved
-approvedAt: '2026-06-11'
+approvedAt: "2026-06-11"
 contributor: jghiringhelli

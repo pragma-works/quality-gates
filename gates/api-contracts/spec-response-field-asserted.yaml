@@ -19,16 +19,16 @@ passCriterion: >
 tags:
   - API
 generalizable: true
-evidence: >
-  Vairix DELTA-057 and DELTA-082 — the spec declared latestDiagnosis on the projects listing; the
-  backend dropped it; the dashboard hardcoded "No diagnosis". No test failed until a manual
-  walkthrough weeks later. The same shape-drift appeared twice in different endpoints.
+evidence: >-
+  In an anonymized field pilot of GS, the spec declared a field on a listing response, the backend
+  dropped it, and the dashboard hardcoded an empty state. No test failed until a manual walkthrough
+  weeks later. The same shape drift appeared twice in different endpoints.
 provenance:
-  experiment: vairix-delta-050-100
+  experiment: field-pilot-anonymized-2026
   finding: >-
-    DELTA-057/082 — spec-declared response field dropped by backend, no contract test asserted its
+    A spec-declared response field was dropped by the backend and no contract test asserted its
     presence
-  discovered_in: GS field use (Vairix), gap G4
+  discovered_in: field use of GS, anonymized
 status: approved
-approvedAt: '2026-06-08'
+approvedAt: "2026-06-08"
 contributor: jghiringhelli
