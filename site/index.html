@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality gates: find a gate</title>
+<meta name="description" content="Search the open library of quality gates for Generative Specification by stack, property, stage, kind and cost.">
+<style>
+  :root { --bg:#fff; --fg:#1b1f24; --muted:#59636e; --line:#d7dde3; --accent:#0b5cad; --chip:#eef2f6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14181d; --fg:#e6eaee; --muted:#9aa5b1; --line:#2b333b; --accent:#6cb1ff; --chip:#202830; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  .lead { color: var(--muted); margin: 0 0 1.25rem; }
+  .filters { display:grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap:.75rem; margin-bottom: 1rem; }
+  label { display:block; font-size:.8rem; color:var(--muted); margin-bottom:.15rem; }
+  input, select { width:100%; padding:.45rem .5rem; font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:6px; }
+  #count { color:var(--muted); margin: .5rem 0 1rem; }
+  .gate { border:1px solid var(--line); border-radius:8px; padding:.85rem 1rem; margin-bottom:.75rem; }
+  .gate h2 { font-size:1.05rem; margin:0 0 .25rem; }
+  .gate .id { font:.8rem ui-monospace, monospace; color:var(--muted); }
+  .gate p { margin:.35rem 0; }
+  .chips { display:flex; flex-wrap:wrap; gap:.35rem; margin:.5rem 0; }
+  .chip { background:var(--chip); border-radius:999px; padding:.1rem .6rem; font-size:.78rem; }
+  .note { font-size:.9rem; color:var(--muted); }
+  a { color:var(--accent); }
+  details summary { cursor:pointer; color:var(--accent); font-size:.9rem; }
+  pre { white-space:pre-wrap; background:var(--chip); padding:.6rem; border-radius:6px; font-size:.82rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quality gates</h1>
+  <p class="lead">A gate is a rule that runs as a check. Filter the library, read the gate, run its check, and adopt it only if you understand what it does. <a href="https://github.com/pragma-works/quality-gates">Repository</a> · <a href="https://genspec.dev/setup/">How to set up GS</a></p>
+
+  <div class="filters" role="search">
+    <div><label for="q">Search</label><input id="q" type="search" placeholder="secrets, lint, review..."></div>
+    <div><label for="stack">Stack or tag</label><select id="stack"><option value="">Any</option></select></div>
+    <div><label for="property">GS property</label><select id="property"><option value="">Any</option></select></div>
+    <div><label for="phase">Stage</label><select id="phase"><option value="">Any</option></select></div>
+    <div><label for="hook">Runs at</label><select id="hook"><option value="">Any</option></select></div>
+    <div><label for="kind">Kind</label><select id="kind"><option value="">Any</option><option>mechanical</option><option>judgment</option><option>hybrid</option></select></div>
+    <div><label for="cost">Cost</label><select id="cost"><option value="">Any</option><option>low</option><option>medium</option><option>high</option></select></div>
+    <div><label for="model">Model class</label><select id="model"><option value="">Any</option><option value="small-local">small-local</option><option value="mid">mid</option><option value="frontier">frontier</option></select></div>
+    <div><label for="status">Status</label><select id="status"><option value="">Any</option><option>approved</option><option>proposed</option></select></div>
+  </div>
+  <p class="note">Model class hides gates marked as possibly redundant for that class. Those marks are hypotheses unless the gate says "observed".</p>
+  <div id="count" aria-live="polite"></div>
+  <div id="list"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const FIELDS = ["stack","property","phase","hook","kind","cost","model","status"];
+let GATES = [];
+
+function fillSelect(id, values) {
+  const el = $(id);
+  [...new Set(values.filter(Boolean))].sort().forEach((v) => { const o = document.createElement("option"); o.textContent = v; o.value = v; el.appendChild(o); });
+}
+function matches(g, f) {
+  if (f.q) {
+    const hay = [g.id, g.title, g.description, ...(g.tags||[]), ...(g.keywords||[])].join(" ").toLowerCase();
+    if (!f.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
+  }
+  if (f.stack) { const t = (g.tags||[]).map((x)=>x.toUpperCase()); if (!(t.includes(f.stack.toUpperCase()) || t.includes("ANY") || t.includes("UNIVERSAL"))) return false; }
+  if (f.property && g.gsProperty !== f.property) return false;
+  if (f.phase && g.phase !== f.phase) return false;
+  if (f.hook && g.hook !== f.hook) return false;
+  if (f.kind && g.kind !== f.kind) return false;
+  if (f.cost && g.cost !== f.cost) return false;
+  if (f.status && g.status !== f.status) return false;
+  if (f.model && (g.modelApplicability?.mayBeRedundantFor||[]).includes(f.model)) return false;
+  return true;
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function card(g) {
+  const d = el("article", "gate");
+  const h = el("h2"); h.appendChild(document.createTextNode(g.title));
+  d.appendChild(h);
+  const link = el("a", "id", g.id); link.href = "https://github.com/pragma-works/quality-gates/blob/master/" + g.path; d.appendChild(link);
+  d.appendChild(el("p", null, (g.description || "").trim().split(/(?<=\.)\s/)[0]));
+  const chips = el("div", "chips");
+  [g.gsProperty, g.phase, g.hook, g.kind, g.cost && ("cost " + g.cost), g.status, ...(g.tags||[])].filter(Boolean).forEach((c) => chips.appendChild(el("span", "chip", c)));
+  d.appendChild(chips);
+  const m = g.modelApplicability;
+  if (m) {
+    const parts = [];
+    if (m.recommendedFor) parts.push("Recommended for: " + m.recommendedFor.join(", "));
+    if (m.mayBeRedundantFor?.length) parts.push("May be redundant for: " + m.mayBeRedundantFor.join(", "));
+    if (m.evidence) parts.push("Evidence: " + m.evidence);
+    if (m.reviewBy) parts.push("Review by " + m.reviewBy);
+    d.appendChild(el("p", "note", parts.join(" · ")));
+  }
+  if (g.command || g.agentGuidance) {
+    const det = el("details"); det.appendChild(el("summary", null, "Check and notes for assistants"));
+    if (g.command) det.appendChild(el("pre", null, g.command.trim()));
+    if (g.agentGuidance) for (const [k, v] of Object.entries(g.agentGuidance)) det.appendChild(el("p", "note", k + ": " + v));
+    d.appendChild(det);
+  }
+  return d;
+}
+function render() {
+  const f = { q: $("q").value.trim() }; FIELDS.forEach((k) => f[k] = $(k).value);
+  const hits = GATES.filter((g) => matches(g, f));
+  $("count").textContent = hits.length + " of " + GATES.length + " gates";
+  const list = $("list"); list.replaceChildren(...hits.map(card));
+  const p = new URLSearchParams(); if (f.q) p.set("q", f.q); FIELDS.forEach((k) => f[k] && p.set(k, f[k]));
+  history.replaceState(null, "", p.toString() ? "?" + p : location.pathname);
+}
+fetch("index.json").then((r) => r.json()).then((idx) => {
+  GATES = idx.gates;
+  fillSelect("stack", idx.tags);
+  fillSelect("property", GATES.map((g) => g.gsProperty));
+  fillSelect("phase", GATES.map((g) => g.phase));
+  fillSelect("hook", GATES.map((g) => g.hook));
+  const p = new URLSearchParams(location.search);
+  if (p.get("q")) $("q").value = p.get("q"); FIELDS.forEach((k) => p.get(k) && ($(k).value = p.get(k)));
+  ["q", ...FIELDS].forEach((id) => $(id).addEventListener("input", render));
+  render();
+}).catch(() => { $("count").textContent = "Could not load index.json."; });
+</script>
+</body>
+</html>

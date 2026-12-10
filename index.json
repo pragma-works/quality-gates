@@ -996,6 +996,37 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "mechanical",
+      "cost": "low",
+      "costNote": "One lint run over the source files; no tokens.",
+      "projectTypes": [
+        "web-app",
+        "api",
+        "cli",
+        "library"
+      ],
+      "keywords": [
+        "function size",
+        "single responsibility",
+        "readability",
+        "lint"
+      ],
+      "agentGuidance": {
+        "whenToApply": "The project is JavaScript or TypeScript and already uses ESLint, or can add it.",
+        "howToVerify": "Run the command; it must exit 0. Then open the longest function it allowed and check it still does one thing.",
+        "doNot": "Do not raise the limit or split a function mechanically just to pass; if the limit is wrong for the project, say so to the person.",
+        "askThePersonWhen": "The project has generated code or long data tables that legitimately exceed the limit."
+      },
+      "modelApplicability": {
+        "mayBeRedundantFor": [
+          "frontier"
+        ],
+        "evidence": "hypothesis",
+        "basis": "Not measured. The expectation is that newer models write shorter functions unprompted; the retirement test below would show whether that holds for this project.",
+        "lastReviewed": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      },
+      "retirementTest": "Run 20 representative tasks with the gate switched off and count the functions over 50 lines. If a full set of runs produces none, the gate is a candidate to move to optional for that model class.",
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/code-quality/function-length-max-50.yaml"
@@ -1073,6 +1104,36 @@
       "likelihood": "high",
       "impact": "critical",
       "confidence": "high",
+      "kind": "judgment",
+      "cost": "medium",
+      "costNote": "A person's review time on each pull request to a protected branch.",
+      "projectTypes": [
+        "any"
+      ],
+      "keywords": [
+        "review",
+        "approval",
+        "branch protection",
+        "ratification",
+        "human in the loop"
+      ],
+      "agentGuidance": {
+        "whenToApply": "Any project where an AI assistant opens or prepares pull requests to a protected branch.",
+        "howToVerify": "Check that branch protection requires a review from someone other than the author, and that an AI-authored pull request cannot be merged without it.",
+        "doNot": "Never approve or merge your own pull request, and never change the branch protection or the manifest to get around the review.",
+        "askThePersonWhen": "The project has a single maintainer and the solo mode in the manifest is being considered."
+      },
+      "modelApplicability": {
+        "recommendedFor": [
+          "small-local",
+          "mid",
+          "frontier"
+        ],
+        "evidence": "hypothesis",
+        "basis": "Not measured, and not a capability question. The gate exists so that a person ratifies direction, which a stronger model does not replace.",
+        "lastReviewed": "2026-12-10",
+        "reviewBy": "2027-06-10"
+      },
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
@@ -1683,6 +1744,36 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "cost": "low",
+      "costNote": "A search over the staged diff; no tokens.",
+      "projectTypes": [
+        "any"
+      ],
+      "keywords": [
+        "credentials",
+        "api key",
+        "token",
+        "password",
+        "leak"
+      ],
+      "agentGuidance": {
+        "whenToApply": "Always, on every commit, in every project.",
+        "howToVerify": "Stage a file that contains a fake key such as password = abcdef123 and confirm the commit is refused; then remove it.",
+        "doNot": "Do not weaken the pattern to silence a false positive; move the value to an environment variable, or add a narrow, reviewed exception.",
+        "askThePersonWhen": "A flagged value turns out to be a real credential. It is already compromised and the person must rotate it."
+      },
+      "modelApplicability": {
+        "recommendedFor": [
+          "small-local",
+          "mid",
+          "frontier"
+        ],
+        "evidence": "hypothesis",
+        "basis": "Not measured. The gate protects against a credential reaching version control, whoever or whatever wrote the code, so we do not expect any class of model to remove the need.",
+        "lastReviewed": "2026-12-10",
+        "reviewBy": "2027-06-10"
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/security/no-hardcoded-secrets.yaml"

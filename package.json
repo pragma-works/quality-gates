@@ -7,7 +7,8 @@
   "scripts": {
     "validate": "node scripts/validate.js",
     "build": "node scripts/build-index.js",
-    "check": "node scripts/validate.js && node scripts/build-index.js && git diff --exit-code index.json"
+    "check": "node scripts/validate.js && node scripts/build-index.js && git diff --exit-code index.json",
+    "find": "node scripts/find.js"
   },
   "dependencies": {
     "ajv": "^8.20.0",

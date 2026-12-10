@@ -205,6 +205,131 @@
     "checkSpec": {},
     "remediation": {},
     "layers": {},
-    "convergence": {}
+    "convergence": {},
+    "kind": {
+      "enum": [
+        "mechanical",
+        "judgment",
+        "hybrid"
+      ],
+      "description": "mechanical: a command or tool decides, no interpretation. judgment: a person (or a reviewer with a rubric) decides. hybrid: a tool narrows, a person decides."
+    },
+    "cost": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "description": "Cost of running the check once: low = seconds and no tokens; medium = minutes or some tokens; high = long run or a person's time."
+    },
+    "costNote": {
+      "type": "string",
+      "description": "Free text: what the cost is made of (CI minutes, tokens, reviewer time)."
+    },
+    "projectTypes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "web-app",
+          "api",
+          "cli",
+          "library",
+          "data-pipeline",
+          "ml",
+          "infrastructure",
+          "mobile",
+          "simulation",
+          "documentation",
+          "any"
+        ]
+      },
+      "description": "Kinds of project the gate is meant for. 'any' if it does not depend on it."
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Extra search words that are not in the title or tags."
+    },
+    "agentGuidance": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Short notes for an AI assistant that is choosing or running the gate.",
+      "properties": {
+        "whenToApply": {
+          "type": "string"
+        },
+        "howToVerify": {
+          "type": "string"
+        },
+        "doNot": {
+          "type": "string"
+        },
+        "askThePersonWhen": {
+          "type": "string"
+        }
+      }
+    },
+    "modelApplicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Which kinds of model the gate matters for. Model names change fast, so the main fields use capability classes; named models go in assessedWith with a date.",
+      "properties": {
+        "recommendedFor": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "small-local",
+              "mid",
+              "frontier"
+            ]
+          },
+          "description": "Classes of model for which running the gate is recommended."
+        },
+        "mayBeRedundantFor": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "small-local",
+              "mid",
+              "frontier"
+            ]
+          },
+          "description": "Classes of model for which the gate may no longer be needed. Empty or absent means: still needed for all."
+        },
+        "evidence": {
+          "enum": [
+            "observed",
+            "hypothesis"
+          ],
+          "description": "observed: someone ran the models with and without the gate and recorded the result. hypothesis: a reasoned expectation, not measured."
+        },
+        "basis": {
+          "type": "string",
+          "description": "What the claim rests on: the run, the date, the sample; or why it is only a hypothesis."
+        },
+        "assessedWith": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Named models and the month they were assessed, e.g. 'model-name (2026-12)'."
+        },
+        "lastReviewed": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "reviewBy": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Date by which the claim should be re-checked."
+        }
+      }
+    },
+    "retirementTest": {
+      "type": "string",
+      "description": "How to find out if the gate is still needed: run a set of tasks with the gate off and count what it would have caught."
+    }
   }
 }
