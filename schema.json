@@ -34,51 +34,23 @@
     },
     "category": {
       "type": "string",
-      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-      "description": "The topic. For gates under gates/, equal to the folder name."
+      "description": "The topic. For gates under gates/, equal to the folder name. Value must exist in taxonomies/topic.yaml."
     },
     "gsProperty": {
-      "enum": [
-        "self-describing",
-        "bounded",
-        "verifiable",
-        "defended",
-        "auditable",
-        "composable",
-        "executable"
-      ]
+      "type": "string",
+      "description": "Value must exist in taxonomies/gs-property.yaml."
     },
     "phase": {
-      "enum": [
-        "development",
-        "pre-commit",
-        "integration",
-        "pre-release",
-        "deployment",
-        "continuous"
-      ]
+      "type": "string",
+      "description": "Value must exist in taxonomies/phase.yaml."
     },
     "hook": {
-      "enum": [
-        "pre-commit",
-        "commit-msg",
-        "pre-push",
-        "pull-request",
-        "pre-release",
-        "release",
-        "post-deploy",
-        "post-run",
-        "close-cycle"
-      ]
+      "type": "string",
+      "description": "Value must exist in taxonomies/hook.yaml."
     },
     "implementation": {
-      "enum": [
-        "cli",
-        "logic",
-        "mcp",
-        "process",
-        "tooled"
-      ]
+      "type": "string",
+      "description": "Value must exist in taxonomies/implementation.yaml."
     },
     "check": {
       "type": "string",
@@ -105,9 +77,9 @@
       "minItems": 1,
       "items": {
         "type": "string",
-        "pattern": "^[A-Z0-9][A-Z0-9-]*$"
+        "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$"
       },
-      "description": "Upper case. ANY when the gate does not depend on a language or tool."
+      "description": "Upper case. Each tag must exist in taxonomies/tag.yaml. ANY when the gate does not depend on a language or tool."
     },
     "blocking": {
       "type": "boolean"
@@ -152,41 +124,51 @@
     "provenance": {
       "type": "object",
       "additionalProperties": false,
+      "required": [
+        "experiment",
+        "finding"
+      ],
+      "description": "Where the failure behind the gate was seen. Anonymized.",
       "properties": {
         "experiment": {
-          "type": "string"
+          "type": "string",
+          "description": "Identifier of the experiment or pilot."
         },
         "finding": {
+          "type": "string",
+          "description": "What happened, as a pattern."
+        },
+        "discovered_in": {
           "type": "string"
         },
         "external_tool": {
-          "type": "string"
-        },
-        "discovered_in": {
           "type": "string"
         }
       }
     },
     "owasp_asvs_level": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 3
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "description": "OWASP ASVS level the gate supports."
     },
     "status": {
-      "enum": [
-        "proposed",
-        "approved",
-        "deprecated"
-      ]
+      "type": "string",
+      "description": "Value must exist in taxonomies/status.yaml."
     },
     "approvedAt": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date a maintainer approved it."
     },
     "contributor": {
       "type": "string"
     },
     "deprecatedAt": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     },
     "deprecationReason": {
       "type": "string"
@@ -195,32 +177,216 @@
       "type": "string"
     },
     "os": {
-      "description": "Legacy optional field: operating systems the check applies to."
-    },
-    "tools": {},
-    "references": {},
-    "source": {},
-    "addedAt": {},
-    "severity": {},
-    "checkSpec": {},
-    "remediation": {},
-    "layers": {},
-    "convergence": {},
-    "kind": {
       "enum": [
-        "mechanical",
-        "judgment",
-        "hybrid"
+        "cross-platform",
+        "linux",
+        "macos",
+        "windows"
       ],
-      "description": "mechanical: a command or tool decides, no interpretation. judgment: a person (or a reviewer with a rubric) decides. hybrid: a tool narrows, a person decides."
+      "description": "Operating systems the check applies to."
+    },
+    "tools": {
+      "type": "array",
+      "description": "Tools the check needs.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "purpose",
+          "category",
+          "required"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "installCommand": {
+            "type": "string",
+            "description": "A command or a link to install instructions."
+          },
+          "category": {
+            "enum": [
+              "cli",
+              "binary",
+              "mcp",
+              "library",
+              "service"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https?://"
+      },
+      "description": "Links to documentation for the tools or rules involved."
+    },
+    "source": {
+      "enum": [
+        "registry",
+        "contributed",
+        "maintainers"
+      ],
+      "description": "Where the gate came from: the older registry, a contributor, or the maintainers."
+    },
+    "addedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}Z)?$",
+      "description": "Date the gate entered the library."
+    },
+    "severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "description": "How the failure is reported."
+    },
+    "checkSpec": {
+      "description": "Structured form of the check for tools. Either one object with a type, or a list of probes.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "manifest": {
+              "type": "string"
+            },
+            "rules": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "description"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "probe": {},
+              "fail_message": {
+                "type": "string"
+              },
+              "pass_message": {
+                "type": "string"
+              },
+              "fallback": {}
+            }
+          }
+        }
+      ]
+    },
+    "remediation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "steps"
+      ],
+      "description": "Steps to fix a failure, written as prompts an assistant can follow.",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "prompt"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "layers": {
+      "type": "array",
+      "description": "GS levels the gate belongs to.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "layer",
+          "description"
+        ],
+        "properties": {
+          "layer": {
+            "enum": [
+              "L1",
+              "L2",
+              "L3",
+              "L4",
+              "L5"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "when": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "convergence": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Five yes/no properties of a good gate.",
+      "properties": {
+        "prescriptive": {
+          "type": "boolean"
+        },
+        "agnostic": {
+          "type": "boolean"
+        },
+        "healthy": {
+          "type": "boolean"
+        },
+        "deterministic": {
+          "type": "boolean"
+        },
+        "convergent": {
+          "type": "boolean"
+        }
+      }
+    },
+    "kind": {
+      "description": "mechanical: a command or tool decides, no interpretation. judgment: a person (or a reviewer with a rubric) decides. hybrid: a tool narrows, a person decides. Value must exist in taxonomies/kind.yaml.",
+      "type": "string"
     },
     "cost": {
-      "enum": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "description": "Cost of running the check once: low = seconds and no tokens; medium = minutes or some tokens; high = long run or a person's time."
+      "description": "Cost of running the check once: low = seconds and no tokens; medium = minutes or some tokens; high = long run or a person's time. Value must exist in taxonomies/cost.yaml.",
+      "type": "string"
     },
     "costNote": {
       "type": "string",
@@ -229,21 +395,9 @@
     "projectTypes": {
       "type": "array",
       "items": {
-        "enum": [
-          "web-app",
-          "api",
-          "cli",
-          "library",
-          "data-pipeline",
-          "ml",
-          "infrastructure",
-          "mobile",
-          "simulation",
-          "documentation",
-          "any"
-        ]
+        "type": "string"
       },
-      "description": "Kinds of project the gate is meant for. 'any' if it does not depend on it."
+      "description": "Each value must exist in taxonomies/project-type.yaml."
     },
     "keywords": {
       "type": "array",
@@ -279,31 +433,22 @@
         "recommendedFor": {
           "type": "array",
           "items": {
-            "enum": [
-              "small-local",
-              "mid",
-              "frontier"
-            ]
+            "type": "string"
           },
-          "description": "Classes of model for which running the gate is recommended."
+          "uniqueItems": true,
+          "description": "Each value must exist in taxonomies/model-class.yaml."
         },
         "mayBeRedundantFor": {
           "type": "array",
           "items": {
-            "enum": [
-              "small-local",
-              "mid",
-              "frontier"
-            ]
+            "type": "string"
           },
-          "description": "Classes of model for which the gate may no longer be needed. Empty or absent means: still needed for all."
+          "uniqueItems": true,
+          "description": "Each value must exist in taxonomies/model-class.yaml."
         },
         "evidence": {
-          "enum": [
-            "observed",
-            "hypothesis"
-          ],
-          "description": "observed: someone ran the models with and without the gate and recorded the result. hypothesis: a reasoned expectation, not measured."
+          "type": "string",
+          "description": "Must exist in taxonomies/evidence-level.yaml."
         },
         "basis": {
           "type": "string",

@@ -1,0 +1,26 @@
+# The seven GS properties. A gate supports exactly one. Fixed by the method; changed only with the method.
+field: gsProperty
+description: The seven GS properties. A gate supports exactly one. Fixed by the method; changed only with the method.
+curated: false
+values:
+  - id: self-describing
+    definition: The project states what it is and how it works in files an assistant can read.
+    status: active
+  - id: bounded
+    definition: Each part has declared limits on what it may touch or grow into.
+    status: active
+  - id: verifiable
+    definition: Correctness can be decided by a check that runs, not by opinion.
+    status: active
+  - id: defended
+    definition: A control stops a known failure from reaching the next stage.
+    status: active
+  - id: auditable
+    definition: Who changed what, when and why can be answered from the repository.
+    status: active
+  - id: composable
+    definition: Parts can be combined or replaced without rewriting the rest.
+    status: active
+  - id: executable
+    definition: The project can be built, run and tested from a clean clone with documented steps.
+    status: active

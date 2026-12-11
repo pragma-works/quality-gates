@@ -23,7 +23,15 @@ const gates = [...walk(join(ROOT, "gates")), ...walk(join(ROOT, "domains"))]
   .map((f) => ({ ...yaml.load(readFileSync(f, "utf8")), path: relative(ROOT, f).split(sep).join("/") }))
   .sort((a, b) => a.id.localeCompare(b.id));
 
+const tagTable = yaml.load(readFileSync(join(ROOT, "taxonomies", "tag.yaml"), "utf8")).values;
+const tagFacets = Object.fromEntries(tagTable.map((t) => [t.id, t.facet]));
 const tags = [...new Set(gates.flatMap((g) => g.tags || []))].sort();
-const index = { libraryVersion: pkg.version, gateCount: gates.length, tags, gates };
+// Each gate also gets its tags grouped by facet, so a search can ask for "language" or "framework" separately.
+for (const g of gates) {
+  const facets = {};
+  for (const t of g.tags || []) (facets[tagFacets[t] || "other"] ||= []).push(t);
+  g.facets = facets;
+}
+const index = { libraryVersion: pkg.version, gateCount: gates.length, tags, tagFacets, gates };
 writeFileSync(join(ROOT, "index.json"), JSON.stringify(index, null, 2) + "\n");
 console.log(`index.json written: ${gates.length} gates, ${tags.length} tags`);

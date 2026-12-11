@@ -31,6 +31,25 @@ function walk(d) {
   return out;
 }
 
+// Controlled vocabularies: taxonomies/*.yaml. A gate may only use values listed there.
+const TAX = {};
+for (const f of readdirSync(join(ROOT, "taxonomies")).filter((x) => x.endsWith(".yaml"))) {
+  const t = yaml.load(readFileSync(join(ROOT, "taxonomies", f), "utf8"));
+  const seen = new Set();
+  for (const v of t.values) {
+    if (seen.has(v.id)) { console.error(`error: taxonomies/${f}: duplicate id "${v.id}"`); process.exit(1); }
+    seen.add(v.id);
+    if (!v.definition) { console.error(`error: taxonomies/${f}: "${v.id}" has no definition`); process.exit(1); }
+    if (v.status === "deprecated" && !v.replacedBy && f !== "tag.yaml") { console.error(`error: taxonomies/${f}: deprecated "${v.id}" needs replacedBy`); process.exit(1); }
+  }
+  TAX[basename(f, ".yaml")] = new Map(t.values.map((v) => [v.id, v]));
+}
+function checkTax(rel, taxName, value, field) {
+  const e = TAX[taxName].get(value);
+  if (!e) errors.push(`${rel}: ${field} "${value}" is not in taxonomies/${taxName}.yaml (add it there with a definition, or use an existing value)`);
+  else if (e.status === "deprecated") warnings.push(`${rel}: ${field} "${value}" is deprecated${e.replacedBy ? "; use " + e.replacedBy : ""}`);
+}
+
 const files = [...walk(join(ROOT, "gates")), ...walk(join(ROOT, "domains"))];
 const errors = [], warnings = [], ids = new Map();
 
@@ -42,6 +61,23 @@ for (const f of files) {
   if (!validate(g)) {
     for (const e of validate.errors) errors.push(`${rel}: ${e.instancePath || "(root)"} ${e.message}`);
     continue;
+  }
+  checkTax(rel, "gs-property", g.gsProperty, "gsProperty");
+  checkTax(rel, "phase", g.phase, "phase");
+  checkTax(rel, "hook", g.hook, "hook");
+  checkTax(rel, "status", g.status, "status");
+  checkTax(rel, "topic", g.category, "category");
+  if (g.implementation) checkTax(rel, "implementation", g.implementation, "implementation");
+  if (g.kind) checkTax(rel, "kind", g.kind, "kind");
+  if (g.cost) checkTax(rel, "cost", g.cost, "cost");
+  for (const t of g.tags || []) checkTax(rel, "tag", t, "tag");
+  for (const t of g.projectTypes || []) checkTax(rel, "project-type", t, "projectTypes");
+  const ma = g.modelApplicability;
+  if (ma) {
+    for (const t of ma.recommendedFor || []) checkTax(rel, "model-class", t, "modelApplicability.recommendedFor");
+    for (const t of ma.mayBeRedundantFor || []) checkTax(rel, "model-class", t, "modelApplicability.mayBeRedundantFor");
+    if (ma.evidence) checkTax(rel, "evidence-level", ma.evidence, "modelApplicability.evidence");
+    if (ma.evidence === "observed" && !ma.basis) errors.push(`${rel}: modelApplicability.evidence is "observed" but basis is empty`);
   }
   if (basename(f, ".yaml") !== g.id) errors.push(`${rel}: file name must equal id "${g.id}"`);
   if (ids.has(g.id)) errors.push(`${rel}: id "${g.id}" is also used in ${ids.get(g.id)}`);

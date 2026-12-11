@@ -1,0 +1,20 @@
+# How the check is carried out.
+field: implementation
+description: How the check is carried out.
+curated: false
+values:
+  - id: cli
+    definition: A command-line tool or script exits 0 or non-zero.
+    status: active
+  - id: logic
+    definition: Logic inside the project's own code or tests.
+    status: active
+  - id: mcp
+    definition: Through a tool server the assistant calls.
+    status: active
+  - id: process
+    definition: A procedure people follow; no automatic decision.
+    status: active
+  - id: tooled
+    definition: A named third-party tool or service runs it.
+    status: active

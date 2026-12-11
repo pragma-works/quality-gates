@@ -1,0 +1,164 @@
+# Search tags. Each has a facet (language, framework, tool, runtime, domain, project-type, concept, scope) so the search can group them. Curated: a new tag needs a facet and a definition.
+field: tags
+description: >-
+  Search tags. Each has a facet (language, framework, tool, runtime, domain, project-type, concept, scope) so
+  the search can group them. Curated: a new tag needs a facet and a definition.
+curated: true
+values:
+  - id: ANY
+    definition: The gate does not depend on a language or tool.
+    status: active
+    facet: scope
+  - id: UNIVERSAL
+    definition: Same meaning as ANY. Kept because 23 gates use it.
+    status: deprecated
+    facet: scope
+    replacedBy: ANY
+  - id: JAVASCRIPT
+    definition: JavaScript.
+    status: active
+    facet: language
+  - id: TYPESCRIPT
+    definition: TypeScript.
+    status: active
+    facet: language
+  - id: PYTHON
+    definition: Python.
+    status: active
+    facet: language
+  - id: NODE
+    definition: The Node.js runtime.
+    status: active
+    facet: runtime
+  - id: WEB-REACT
+    definition: React web applications.
+    status: active
+    facet: framework
+  - id: WEB-NEXT
+    definition: Next.js applications.
+    status: active
+    facet: framework
+  - id: EXPRESS
+    definition: The Express server framework.
+    status: active
+    facet: framework
+  - id: FASTIFY
+    definition: The Fastify server framework.
+    status: active
+    facet: framework
+  - id: ESLINT
+    definition: The ESLint linter.
+    status: active
+    facet: tool
+  - id: JEST
+    definition: The Jest test runner.
+    status: active
+    facet: tool
+  - id: STRYKER
+    definition: The Stryker mutation-testing tool.
+    status: active
+    facet: tool
+  - id: DOCKER
+    definition: Docker containers.
+    status: active
+    facet: tool
+  - id: NPM
+    definition: The npm package manager.
+    status: active
+    facet: tool
+  - id: FINTECH
+    definition: Financial software.
+    status: active
+    facet: domain
+  - id: HEALTHCARE
+    definition: Health-care software.
+    status: active
+    facet: domain
+  - id: HIPAA
+    definition: US health-data privacy rules.
+    status: active
+    facet: domain
+  - id: SOC2
+    definition: SOC 2 controls.
+    status: active
+    facet: domain
+  - id: WEB3
+    definition: Blockchain and smart-contract software.
+    status: active
+    facet: domain
+  - id: ACADEMIC-PAPER
+    definition: Academic or technical papers.
+    status: active
+    facet: domain
+  - id: API
+    definition: A service other programs call.
+    status: active
+    facet: project-type
+  - id: REST
+    definition: REST-style web APIs.
+    status: active
+    facet: project-type
+  - id: CLI
+    definition: Command-line tools.
+    status: active
+    facet: project-type
+  - id: LIBRARY
+    definition: Importable packages.
+    status: active
+    facet: project-type
+  - id: DATA-PIPELINE
+    definition: Data processing jobs.
+    status: active
+    facet: project-type
+  - id: ML
+    definition: Machine-learning systems.
+    status: active
+    facet: project-type
+  - id: INFRA
+    definition: Infrastructure and operations.
+    status: active
+    facet: project-type
+  - id: DATABASE
+    definition: Systems with a database.
+    status: active
+    facet: project-type
+  - id: SIMULATION
+    definition: Simulations and backtests.
+    status: active
+    facet: project-type
+  - id: WEB-STATIC
+    definition: Static web sites.
+    status: active
+    facet: project-type
+  - id: STATE-MACHINE
+    definition: Code organised as states and transitions.
+    status: active
+    facet: concept
+  - id: ANTI-DRIFT
+    definition: Keeping code and documents in agreement.
+    status: active
+    facet: concept
+  - id: CASCADE
+    definition: Documents derived from one source, in a tree.
+    status: active
+    facet: concept
+  - id: GOVERNANCE
+    definition: Rules about who decides.
+    status: active
+    facet: concept
+  - id: HUMAN-IN-THE-LOOP
+    definition: A person must approve.
+    status: active
+    facet: concept
+  - id: BRANCH-PROTECTION
+    definition: Repository rules on protected branches.
+    status: active
+    facet: concept
+  - id: DOCUMENTATION
+    definition: Written project documents.
+    status: active
+    facet: concept
+  - id: MUTATION-TESTING
+    definition: Judging tests by whether they catch injected faults.
+    status: active
+    facet: concept

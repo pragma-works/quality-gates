@@ -1,0 +1,38 @@
+# Kinds of project a gate is meant for.
+field: projectTypes
+description: Kinds of project a gate is meant for.
+curated: true
+values:
+  - id: web-app
+    definition: A user-facing web application.
+    status: active
+  - id: api
+    definition: A service other programs call over a network.
+    status: active
+  - id: cli
+    definition: A command-line tool.
+    status: active
+  - id: library
+    definition: A package other projects import.
+    status: active
+  - id: data-pipeline
+    definition: Scheduled or streaming data processing.
+    status: active
+  - id: ml
+    definition: A machine-learning system.
+    status: active
+  - id: infrastructure
+    definition: Infrastructure as code, deployment and operations.
+    status: active
+  - id: mobile
+    definition: A mobile application.
+    status: active
+  - id: simulation
+    definition: A simulation or backtesting system.
+    status: active
+  - id: documentation
+    definition: A project whose product is documents or writing.
+    status: active
+  - id: any
+    definition: Does not depend on the kind of project.
+    status: active

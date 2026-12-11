@@ -1,0 +1,14 @@
+# Life of a gate in the library.
+field: status
+description: Life of a gate in the library.
+curated: false
+values:
+  - id: proposed
+    definition: Sent by someone and not yet adopted by the maintainers.
+    status: active
+  - id: approved
+    definition: A maintainer read it, ran its check and accepted it. A decision by the maintainers, not a certification.
+    status: active
+  - id: deprecated
+    definition: Kept for reference; see DEPRECATED.md.
+    status: active

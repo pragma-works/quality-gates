@@ -42,6 +42,47 @@
     "WEB-STATIC",
     "WEB3"
   ],
+  "tagFacets": {
+    "ANY": "scope",
+    "UNIVERSAL": "scope",
+    "JAVASCRIPT": "language",
+    "TYPESCRIPT": "language",
+    "PYTHON": "language",
+    "NODE": "runtime",
+    "WEB-REACT": "framework",
+    "WEB-NEXT": "framework",
+    "EXPRESS": "framework",
+    "FASTIFY": "framework",
+    "ESLINT": "tool",
+    "JEST": "tool",
+    "STRYKER": "tool",
+    "DOCKER": "tool",
+    "NPM": "tool",
+    "FINTECH": "domain",
+    "HEALTHCARE": "domain",
+    "HIPAA": "domain",
+    "SOC2": "domain",
+    "WEB3": "domain",
+    "ACADEMIC-PAPER": "domain",
+    "API": "project-type",
+    "REST": "project-type",
+    "CLI": "project-type",
+    "LIBRARY": "project-type",
+    "DATA-PIPELINE": "project-type",
+    "ML": "project-type",
+    "INFRA": "project-type",
+    "DATABASE": "project-type",
+    "SIMULATION": "project-type",
+    "WEB-STATIC": "project-type",
+    "STATE-MACHINE": "concept",
+    "ANTI-DRIFT": "concept",
+    "CASCADE": "concept",
+    "GOVERNANCE": "concept",
+    "HUMAN-IN-THE-LOOP": "concept",
+    "BRANCH-PROTECTION": "concept",
+    "DOCUMENTATION": "concept",
+    "MUTATION-TESTING": "concept"
+  },
   "gates": [
     {
       "id": "aave-health-factor-floor",
@@ -62,7 +103,15 @@
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
-      "path": "domains/finance/aave-health-factor-floor.yaml"
+      "path": "domains/finance/aave-health-factor-floor.yaml",
+      "facets": {
+        "domain": [
+          "FINTECH"
+        ],
+        "project-type": [
+          "SIMULATION"
+        ]
+      }
     },
     {
       "id": "adr-files-emitted",
@@ -82,7 +131,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/documentation/adr-files-emitted.yaml"
+      "path": "gates/documentation/adr-files-emitted.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "api-error-envelope-resource-scoped",
@@ -108,7 +162,12 @@
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
-      "path": "gates/api/api-error-envelope-resource-scoped.yaml"
+      "path": "gates/api/api-error-envelope-resource-scoped.yaml",
+      "facets": {
+        "project-type": [
+          "API"
+        ]
+      }
     },
     {
       "id": "api-nullable-field-coercion",
@@ -134,7 +193,12 @@
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
-      "path": "gates/api/api-nullable-field-coercion.yaml"
+      "path": "gates/api/api-nullable-field-coercion.yaml",
+      "facets": {
+        "project-type": [
+          "API"
+        ]
+      }
     },
     {
       "id": "atomic-component-structure",
@@ -159,7 +223,13 @@
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
-      "path": "gates/component-architecture/atomic-component-structure.yaml"
+      "path": "gates/component-architecture/atomic-component-structure.yaml",
+      "facets": {
+        "framework": [
+          "WEB-REACT",
+          "WEB-NEXT"
+        ]
+      }
     },
     {
       "id": "audit-log-on-pii-access",
@@ -192,7 +262,22 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
-      "path": "gates/security/audit-log-on-pii-access.yaml"
+      "path": "gates/security/audit-log-on-pii-access.yaml",
+      "facets": {
+        "project-type": [
+          "INFRA",
+          "API"
+        ],
+        "domain": [
+          "HIPAA",
+          "SOC2",
+          "FINTECH",
+          "HEALTHCARE"
+        ],
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "bootstrap-bypass-detection",
@@ -213,7 +298,15 @@
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
-      "path": "domains/finance/bootstrap-bypass-detection.yaml"
+      "path": "domains/finance/bootstrap-bypass-detection.yaml",
+      "facets": {
+        "domain": [
+          "FINTECH"
+        ],
+        "concept": [
+          "STATE-MACHINE"
+        ]
+      }
     },
     {
       "id": "cae-version-parity",
@@ -241,7 +334,13 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
-      "path": "gates/environment-hygiene/cae-version-parity.yaml"
+      "path": "gates/environment-hygiene/cae-version-parity.yaml",
+      "facets": {
+        "project-type": [
+          "INFRA",
+          "API"
+        ]
+      }
     },
     {
       "id": "claim-scope-calibration",
@@ -261,7 +360,12 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/research-writing/claim-scope-calibration.yaml"
+      "path": "gates/research-writing/claim-scope-calibration.yaml",
+      "facets": {
+        "domain": [
+          "ACADEMIC-PAPER"
+        ]
+      }
     },
     {
       "id": "codeseeker-duplicate-detection",
@@ -299,7 +403,12 @@
       "status": "proposed",
       "source": "registry",
       "addedAt": "2026-03-19T20:00:00Z",
-      "path": "gates/code-quality/codeseeker-duplicate-detection.yaml"
+      "path": "gates/code-quality/codeseeker-duplicate-detection.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "codeseeker-orphan-detection",
@@ -337,7 +446,12 @@
       "status": "proposed",
       "source": "registry",
       "addedAt": "2026-03-19T20:00:00Z",
-      "path": "gates/code-quality/codeseeker-orphan-detection.yaml"
+      "path": "gates/code-quality/codeseeker-orphan-detection.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "codeseeker-semantic-search-before-grep",
@@ -375,7 +489,12 @@
       "status": "proposed",
       "source": "registry",
       "addedAt": "2026-03-19T20:00:00Z",
-      "path": "gates/environment-hygiene/codeseeker-semantic-search-before-grep.yaml"
+      "path": "gates/environment-hygiene/codeseeker-semantic-search-before-grep.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "conflict-of-interest-disclosure",
@@ -395,7 +514,12 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/research-writing/conflict-of-interest-disclosure.yaml"
+      "path": "gates/research-writing/conflict-of-interest-disclosure.yaml",
+      "facets": {
+        "domain": [
+          "ACADEMIC-PAPER"
+        ]
+      }
     },
     {
       "id": "container-image-no-critical-cve",
@@ -417,7 +541,15 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/security/container-image-no-critical-cve.yaml"
+      "path": "gates/security/container-image-no-critical-cve.yaml",
+      "facets": {
+        "tool": [
+          "DOCKER"
+        ],
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "content-security-policy-set",
@@ -448,7 +580,20 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
-      "path": "gates/security/content-security-policy-set.yaml"
+      "path": "gates/security/content-security-policy-set.yaml",
+      "facets": {
+        "project-type": [
+          "INFRA",
+          "API"
+        ],
+        "framework": [
+          "WEB-REACT",
+          "WEB-NEXT"
+        ],
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "contract-tests-against-live-env",
@@ -471,7 +616,16 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/api-contracts/contract-tests-against-live-env.yaml"
+      "path": "gates/api-contracts/contract-tests-against-live-env.yaml",
+      "facets": {
+        "project-type": [
+          "API",
+          "REST"
+        ],
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "conventional-commits",
@@ -492,7 +646,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/universal/conventional-commits.yaml"
+      "path": "gates/universal/conventional-commits.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "coverage-threshold-80",
@@ -515,7 +674,16 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/test-quality/coverage-threshold-80.yaml"
+      "path": "gates/test-quality/coverage-threshold-80.yaml",
+      "facets": {
+        "language": [
+          "JAVASCRIPT",
+          "TYPESCRIPT"
+        ],
+        "tool": [
+          "JEST"
+        ]
+      }
     },
     {
       "id": "cyclomatic-complexity-max-10",
@@ -535,7 +703,12 @@
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
-      "path": "gates/code-quality/cyclomatic-complexity-max-10.yaml"
+      "path": "gates/code-quality/cyclomatic-complexity-max-10.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "db-migrations-reversible",
@@ -557,7 +730,15 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/deployment/db-migrations-reversible.yaml"
+      "path": "gates/deployment/db-migrations-reversible.yaml",
+      "facets": {
+        "project-type": [
+          "DATABASE"
+        ],
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "dependency-audit",
@@ -578,7 +759,12 @@
       "status": "approved",
       "approvedAt": "2026-03-01",
       "contributor": "jghiringhelli",
-      "path": "gates/universal/dependency-audit.yaml"
+      "path": "gates/universal/dependency-audit.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "design-doc-required",
@@ -634,7 +820,12 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
-      "path": "gates/documentation/design-doc-required.yaml"
+      "path": "gates/documentation/design-doc-required.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "design-token-enforcement",
@@ -660,7 +851,16 @@
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
-      "path": "gates/design-system/design-token-enforcement.yaml"
+      "path": "gates/design-system/design-token-enforcement.yaml",
+      "facets": {
+        "framework": [
+          "WEB-REACT",
+          "WEB-NEXT"
+        ],
+        "project-type": [
+          "WEB-STATIC"
+        ]
+      }
     },
     {
       "id": "doc-cascade-required",
@@ -739,7 +939,14 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
-      "path": "gates/documentation/doc-cascade-required.yaml"
+      "path": "gates/documentation/doc-cascade-required.yaml",
+      "facets": {
+        "concept": [
+          "DOCUMENTATION",
+          "ANTI-DRIFT",
+          "CASCADE"
+        ]
+      }
     },
     {
       "id": "docker-compose-defined",
@@ -760,7 +967,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/deployment/docker-compose-defined.yaml"
+      "path": "gates/deployment/docker-compose-defined.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "docker-container-reuse",
@@ -798,7 +1010,12 @@
       "status": "proposed",
       "source": "registry",
       "addedAt": "2026-03-19T20:00:00Z",
-      "path": "gates/environment-hygiene/docker-container-reuse.yaml"
+      "path": "gates/environment-hygiene/docker-container-reuse.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "docker-service-boundaries",
@@ -820,7 +1037,15 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/deployment/docker-service-boundaries.yaml"
+      "path": "gates/deployment/docker-service-boundaries.yaml",
+      "facets": {
+        "tool": [
+          "DOCKER"
+        ],
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "env-vars-documented",
@@ -841,7 +1066,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/environment-hygiene/env-vars-documented.yaml"
+      "path": "gates/environment-hygiene/env-vars-documented.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "environment-variables-config",
@@ -861,7 +1091,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/environment-hygiene/environment-variables-config.yaml"
+      "path": "gates/environment-hygiene/environment-variables-config.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "experimental-design-standards",
@@ -881,7 +1116,12 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/research-writing/experimental-design-standards.yaml"
+      "path": "gates/research-writing/experimental-design-standards.yaml",
+      "facets": {
+        "domain": [
+          "ACADEMIC-PAPER"
+        ]
+      }
     },
     {
       "id": "extension-manifest-committed",
@@ -902,7 +1142,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/build-correctness/extension-manifest-committed.yaml"
+      "path": "gates/build-correctness/extension-manifest-committed.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "external-render-snapshot",
@@ -927,7 +1172,12 @@
       "status": "approved",
       "approvedAt": "2026-06-08",
       "contributor": "jghiringhelli",
-      "path": "gates/test-quality/external-render-snapshot.yaml"
+      "path": "gates/test-quality/external-render-snapshot.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "file-length-max-300",
@@ -950,7 +1200,16 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/code-quality/file-length-max-300.yaml"
+      "path": "gates/code-quality/file-length-max-300.yaml",
+      "facets": {
+        "language": [
+          "JAVASCRIPT",
+          "TYPESCRIPT"
+        ],
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "findmany-deterministic-order",
@@ -975,7 +1234,12 @@
       "status": "approved",
       "approvedAt": "2026-06-08",
       "contributor": "jghiringhelli",
-      "path": "gates/api-contracts/findmany-deterministic-order.yaml"
+      "path": "gates/api-contracts/findmany-deterministic-order.yaml",
+      "facets": {
+        "project-type": [
+          "API"
+        ]
+      }
     },
     {
       "id": "function-length-max-50",
@@ -1029,7 +1293,16 @@
       "retirementTest": "Run 20 representative tasks with the gate switched off and count the functions over 50 lines. If a full set of runs produces none, the gate is a candidate to move to optional for that model class.",
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/code-quality/function-length-max-50.yaml"
+      "path": "gates/code-quality/function-length-max-50.yaml",
+      "facets": {
+        "language": [
+          "JAVASCRIPT",
+          "TYPESCRIPT"
+        ],
+        "tool": [
+          "ESLINT"
+        ]
+      }
     },
     {
       "id": "health-endpoint-responds",
@@ -1051,7 +1324,15 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/deployment/health-endpoint-responds.yaml"
+      "path": "gates/deployment/health-endpoint-responds.yaml",
+      "facets": {
+        "project-type": [
+          "API"
+        ],
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "human-judgment-required",
@@ -1137,7 +1418,14 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
-      "path": "gates/governance/human-judgment-required.yaml"
+      "path": "gates/governance/human-judgment-required.yaml",
+      "facets": {
+        "concept": [
+          "GOVERNANCE",
+          "HUMAN-IN-THE-LOOP",
+          "BRANCH-PROTECTION"
+        ]
+      }
     },
     {
       "id": "hurl-contract-tests-pass",
@@ -1162,7 +1450,12 @@
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
-      "path": "gates/api/hurl-contract-tests-pass.yaml"
+      "path": "gates/api/hurl-contract-tests-pass.yaml",
+      "facets": {
+        "project-type": [
+          "API"
+        ]
+      }
     },
     {
       "id": "internal-consistency",
@@ -1182,7 +1475,12 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/research-writing/internal-consistency.yaml"
+      "path": "gates/research-writing/internal-consistency.yaml",
+      "facets": {
+        "domain": [
+          "ACADEMIC-PAPER"
+        ]
+      }
     },
     {
       "id": "jest-no-failed-tests",
@@ -1205,7 +1503,16 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/test-quality/jest-no-failed-tests.yaml"
+      "path": "gates/test-quality/jest-no-failed-tests.yaml",
+      "facets": {
+        "language": [
+          "JAVASCRIPT",
+          "TYPESCRIPT"
+        ],
+        "tool": [
+          "JEST"
+        ]
+      }
     },
     {
       "id": "jsdoc-public-functions",
@@ -1227,7 +1534,13 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/code-quality/jsdoc-public-functions.yaml"
+      "path": "gates/code-quality/jsdoc-public-functions.yaml",
+      "facets": {
+        "language": [
+          "TYPESCRIPT",
+          "JAVASCRIPT"
+        ]
+      }
     },
     {
       "id": "llm-output-replay-fixture",
@@ -1253,7 +1566,13 @@
       "status": "approved",
       "approvedAt": "2026-06-08",
       "contributor": "jghiringhelli",
-      "path": "gates/test-quality/llm-output-replay-fixture.yaml"
+      "path": "gates/test-quality/llm-output-replay-fixture.yaml",
+      "facets": {
+        "project-type": [
+          "ML",
+          "DATA-PIPELINE"
+        ]
+      }
     },
     {
       "id": "lp-range-entry-guard",
@@ -1274,7 +1593,15 @@
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
-      "path": "domains/finance/lp-range-entry-guard.yaml"
+      "path": "domains/finance/lp-range-entry-guard.yaml",
+      "facets": {
+        "domain": [
+          "FINTECH"
+        ],
+        "project-type": [
+          "SIMULATION"
+        ]
+      }
     },
     {
       "id": "lte-anonymized-data",
@@ -1311,7 +1638,16 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
-      "path": "gates/environment-hygiene/lte-anonymized-data.yaml"
+      "path": "gates/environment-hygiene/lte-anonymized-data.yaml",
+      "facets": {
+        "project-type": [
+          "INFRA"
+        ],
+        "domain": [
+          "HIPAA",
+          "SOC2"
+        ]
+      }
     },
     {
       "id": "lte-ephemeral-infra",
@@ -1338,7 +1674,12 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
-      "path": "gates/environment-hygiene/lte-ephemeral-infra.yaml"
+      "path": "gates/environment-hygiene/lte-ephemeral-infra.yaml",
+      "facets": {
+        "project-type": [
+          "INFRA"
+        ]
+      }
     },
     {
       "id": "max-function-parameters",
@@ -1361,7 +1702,16 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/code-quality/max-function-parameters.yaml"
+      "path": "gates/code-quality/max-function-parameters.yaml",
+      "facets": {
+        "language": [
+          "JAVASCRIPT",
+          "TYPESCRIPT"
+        ],
+        "tool": [
+          "ESLINT"
+        ]
+      }
     },
     {
       "id": "monetary-precision-no-float",
@@ -1382,7 +1732,13 @@
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
-      "path": "domains/finance/monetary-precision-no-float.yaml"
+      "path": "domains/finance/monetary-precision-no-float.yaml",
+      "facets": {
+        "domain": [
+          "FINTECH",
+          "WEB3"
+        ]
+      }
     },
     {
       "id": "mutation-idempotency-declared",
@@ -1407,7 +1763,12 @@
       "status": "approved",
       "approvedAt": "2026-06-08",
       "contributor": "jghiringhelli",
-      "path": "gates/api-contracts/mutation-idempotency-declared.yaml"
+      "path": "gates/api-contracts/mutation-idempotency-declared.yaml",
+      "facets": {
+        "project-type": [
+          "API"
+        ]
+      }
     },
     {
       "id": "mutation-score-threshold",
@@ -1431,7 +1792,19 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/test-quality/mutation-score-threshold.yaml"
+      "path": "gates/test-quality/mutation-score-threshold.yaml",
+      "facets": {
+        "language": [
+          "JAVASCRIPT",
+          "TYPESCRIPT"
+        ],
+        "tool": [
+          "STRYKER"
+        ],
+        "concept": [
+          "MUTATION-TESTING"
+        ]
+      }
     },
     {
       "id": "mutation-testing",
@@ -1451,7 +1824,12 @@
       "status": "approved",
       "approvedAt": "2026-03-01",
       "contributor": "jghiringhelli",
-      "path": "gates/universal/mutation-testing.yaml"
+      "path": "gates/universal/mutation-testing.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "nextjs-api-routes-covered",
@@ -1472,7 +1850,15 @@
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
-      "path": "gates/api-contracts/nextjs-api-routes-covered.yaml"
+      "path": "gates/api-contracts/nextjs-api-routes-covered.yaml",
+      "facets": {
+        "framework": [
+          "WEB-NEXT"
+        ],
+        "project-type": [
+          "API"
+        ]
+      }
     },
     {
       "id": "nextjs-build-passes",
@@ -1492,7 +1878,12 @@
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
-      "path": "gates/build-correctness/nextjs-build-passes.yaml"
+      "path": "gates/build-correctness/nextjs-build-passes.yaml",
+      "facets": {
+        "framework": [
+          "WEB-NEXT"
+        ]
+      }
     },
     {
       "id": "nextjs-bundle-size-budget",
@@ -1512,7 +1903,12 @@
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
-      "path": "gates/performance/nextjs-bundle-size-budget.yaml"
+      "path": "gates/performance/nextjs-bundle-size-budget.yaml",
+      "facets": {
+        "framework": [
+          "WEB-NEXT"
+        ]
+      }
     },
     {
       "id": "nextjs-no-raw-img",
@@ -1532,7 +1928,12 @@
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
-      "path": "gates/performance/nextjs-no-raw-img.yaml"
+      "path": "gates/performance/nextjs-no-raw-img.yaml",
+      "facets": {
+        "framework": [
+          "WEB-NEXT"
+        ]
+      }
     },
     {
       "id": "no-any-type",
@@ -1553,7 +1954,12 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/type-safety/no-any-type.yaml"
+      "path": "gates/type-safety/no-any-type.yaml",
+      "facets": {
+        "language": [
+          "TYPESCRIPT"
+        ]
+      }
     },
     {
       "id": "no-circular-dependencies",
@@ -1574,7 +1980,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/code-quality/no-circular-dependencies.yaml"
+      "path": "gates/code-quality/no-circular-dependencies.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "no-console-log-production",
@@ -1597,7 +2008,16 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/code-quality/no-console-log-production.yaml"
+      "path": "gates/code-quality/no-console-log-production.yaml",
+      "facets": {
+        "language": [
+          "JAVASCRIPT",
+          "TYPESCRIPT"
+        ],
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "no-cross-tier-urls",
@@ -1626,7 +2046,16 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
-      "path": "gates/environment-hygiene/no-cross-tier-urls.yaml"
+      "path": "gates/environment-hygiene/no-cross-tier-urls.yaml",
+      "facets": {
+        "project-type": [
+          "INFRA",
+          "API"
+        ],
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "no-debug-routes-in-production",
@@ -1649,7 +2078,16 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/security/no-debug-routes-in-production.yaml"
+      "path": "gates/security/no-debug-routes-in-production.yaml",
+      "facets": {
+        "project-type": [
+          "API",
+          "REST"
+        ],
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "no-direct-db-in-routes",
@@ -1675,7 +2113,23 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/component-architecture/no-direct-db-in-routes.yaml"
+      "path": "gates/component-architecture/no-direct-db-in-routes.yaml",
+      "facets": {
+        "runtime": [
+          "NODE"
+        ],
+        "language": [
+          "TYPESCRIPT",
+          "JAVASCRIPT"
+        ],
+        "project-type": [
+          "API"
+        ],
+        "framework": [
+          "EXPRESS",
+          "FASTIFY"
+        ]
+      }
     },
     {
       "id": "no-duplicate-string-literals",
@@ -1701,7 +2155,12 @@
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
-      "path": "gates/code-quality/no-duplicate-string-literals.yaml"
+      "path": "gates/code-quality/no-duplicate-string-literals.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "no-duplicated-code-in-diff",
@@ -1725,7 +2184,19 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/code-quality/no-duplicated-code-in-diff.yaml"
+      "path": "gates/code-quality/no-duplicated-code-in-diff.yaml",
+      "facets": {
+        "language": [
+          "JAVASCRIPT",
+          "TYPESCRIPT"
+        ],
+        "runtime": [
+          "NODE"
+        ],
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "no-hardcoded-secrets",
@@ -1776,7 +2247,12 @@
       },
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/security/no-hardcoded-secrets.yaml"
+      "path": "gates/security/no-hardcoded-secrets.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "no-localhost-hardcoded",
@@ -1797,7 +2273,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/environment-hygiene/no-localhost-hardcoded.yaml"
+      "path": "gates/environment-hygiene/no-localhost-hardcoded.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "no-prod-relay-in-nonprod",
@@ -1826,7 +2307,16 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
-      "path": "gates/environment-hygiene/no-prod-relay-in-nonprod.yaml"
+      "path": "gates/environment-hygiene/no-prod-relay-in-nonprod.yaml",
+      "facets": {
+        "project-type": [
+          "INFRA",
+          "API"
+        ],
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "no-redundant-deploy-pipelines",
@@ -1847,7 +2337,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/deployment/no-redundant-deploy-pipelines.yaml"
+      "path": "gates/deployment/no-redundant-deploy-pipelines.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "no-unused-exports-dead-code",
@@ -1870,7 +2365,16 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/code-quality/no-unused-exports-dead-code.yaml"
+      "path": "gates/code-quality/no-unused-exports-dead-code.yaml",
+      "facets": {
+        "language": [
+          "JAVASCRIPT",
+          "TYPESCRIPT"
+        ],
+        "runtime": [
+          "NODE"
+        ]
+      }
     },
     {
       "id": "node-esm-cjs-safe-imports",
@@ -1897,7 +2401,14 @@
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
-      "path": "gates/api/node-esm-cjs-safe-imports.yaml"
+      "path": "gates/api/node-esm-cjs-safe-imports.yaml",
+      "facets": {
+        "project-type": [
+          "CLI",
+          "API",
+          "LIBRARY"
+        ]
+      }
     },
     {
       "id": "notation-audit",
@@ -1917,7 +2428,12 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/research-writing/notation-audit.yaml"
+      "path": "gates/research-writing/notation-audit.yaml",
+      "facets": {
+        "domain": [
+          "ACADEMIC-PAPER"
+        ]
+      }
     },
     {
       "id": "npm-audit-no-high-cve",
@@ -1941,7 +2457,19 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/security/npm-audit-no-high-cve.yaml"
+      "path": "gates/security/npm-audit-no-high-cve.yaml",
+      "facets": {
+        "runtime": [
+          "NODE"
+        ],
+        "tool": [
+          "NPM"
+        ],
+        "language": [
+          "JAVASCRIPT",
+          "TYPESCRIPT"
+        ]
+      }
     },
     {
       "id": "optimizer-journal-versioning",
@@ -1962,7 +2490,15 @@
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
-      "path": "domains/finance/optimizer-journal-versioning.yaml"
+      "path": "domains/finance/optimizer-journal-versioning.yaml",
+      "facets": {
+        "domain": [
+          "FINTECH"
+        ],
+        "project-type": [
+          "SIMULATION"
+        ]
+      }
     },
     {
       "id": "owasp-l1-static",
@@ -1983,7 +2519,12 @@
       "status": "approved",
       "approvedAt": "2026-03-01",
       "contributor": "jghiringhelli",
-      "path": "gates/universal/owasp-l1-static.yaml"
+      "path": "gates/universal/owasp-l1-static.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "package-manager-check-before-install",
@@ -2009,7 +2550,12 @@
       "status": "proposed",
       "source": "registry",
       "addedAt": "2026-03-19T20:00:00Z",
-      "path": "gates/environment-hygiene/package-manager-check-before-install.yaml"
+      "path": "gates/environment-hygiene/package-manager-check-before-install.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "pii-masking-in-logs",
@@ -2042,7 +2588,22 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
-      "path": "gates/security/pii-masking-in-logs.yaml"
+      "path": "gates/security/pii-masking-in-logs.yaml",
+      "facets": {
+        "project-type": [
+          "INFRA",
+          "API"
+        ],
+        "domain": [
+          "HIPAA",
+          "SOC2",
+          "FINTECH",
+          "HEALTHCARE"
+        ],
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "playwright-ui-smoke-test",
@@ -2065,7 +2626,19 @@
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
-      "path": "gates/universal/playwright-ui-smoke-test.yaml"
+      "path": "gates/universal/playwright-ui-smoke-test.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ],
+        "framework": [
+          "WEB-REACT"
+        ],
+        "project-type": [
+          "WEB-STATIC",
+          "API"
+        ]
+      }
     },
     {
       "id": "pnl-decomposition",
@@ -2086,7 +2659,15 @@
       "status": "approved",
       "approvedAt": "2026-03-01",
       "contributor": "jghiringhelli",
-      "path": "domains/finance/pnl-decomposition.yaml"
+      "path": "domains/finance/pnl-decomposition.yaml",
+      "facets": {
+        "domain": [
+          "FINTECH"
+        ],
+        "project-type": [
+          "SIMULATION"
+        ]
+      }
     },
     {
       "id": "prd-change-control",
@@ -2114,7 +2695,15 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
-      "path": "gates/environment-hygiene/prd-change-control.yaml"
+      "path": "gates/environment-hygiene/prd-change-control.yaml",
+      "facets": {
+        "project-type": [
+          "INFRA"
+        ],
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "private-key-log-prevention",
@@ -2135,7 +2724,13 @@
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
-      "path": "domains/finance/private-key-log-prevention.yaml"
+      "path": "domains/finance/private-key-log-prevention.yaml",
+      "facets": {
+        "domain": [
+          "FINTECH",
+          "WEB3"
+        ]
+      }
     },
     {
       "id": "python-dependencies-pinned",
@@ -2157,7 +2752,15 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/environment-hygiene/python-dependencies-pinned.yaml"
+      "path": "gates/environment-hygiene/python-dependencies-pinned.yaml",
+      "facets": {
+        "language": [
+          "PYTHON"
+        ],
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "react-accessibility-axe",
@@ -2178,7 +2781,13 @@
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
-      "path": "gates/accessibility/react-accessibility-axe.yaml"
+      "path": "gates/accessibility/react-accessibility-axe.yaml",
+      "facets": {
+        "framework": [
+          "WEB-REACT",
+          "WEB-NEXT"
+        ]
+      }
     },
     {
       "id": "react-component-types-required",
@@ -2199,7 +2808,13 @@
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
-      "path": "gates/type-safety/react-component-types-required.yaml"
+      "path": "gates/type-safety/react-component-types-required.yaml",
+      "facets": {
+        "framework": [
+          "WEB-REACT",
+          "WEB-NEXT"
+        ]
+      }
     },
     {
       "id": "react-no-direct-dom",
@@ -2220,7 +2835,13 @@
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
-      "path": "gates/code-quality/react-no-direct-dom.yaml"
+      "path": "gates/code-quality/react-no-direct-dom.yaml",
+      "facets": {
+        "framework": [
+          "WEB-REACT",
+          "WEB-NEXT"
+        ]
+      }
     },
     {
       "id": "readme-setup-section",
@@ -2241,7 +2862,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/documentation/readme-setup-section.yaml"
+      "path": "gates/documentation/readme-setup-section.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "register-consistency",
@@ -2262,7 +2888,12 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/research-writing/register-consistency.yaml"
+      "path": "gates/research-writing/register-consistency.yaml",
+      "facets": {
+        "domain": [
+          "ACADEMIC-PAPER"
+        ]
+      }
     },
     {
       "id": "regression-fixture-on-bugfix",
@@ -2287,7 +2918,12 @@
       "status": "approved",
       "approvedAt": "2026-06-08",
       "contributor": "jghiringhelli",
-      "path": "gates/test-quality/regression-fixture-on-bugfix.yaml"
+      "path": "gates/test-quality/regression-fixture-on-bugfix.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "responsive-strategy-adr",
@@ -2313,7 +2949,16 @@
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
-      "path": "gates/responsive-design/responsive-strategy-adr.yaml"
+      "path": "gates/responsive-design/responsive-strategy-adr.yaml",
+      "facets": {
+        "framework": [
+          "WEB-REACT",
+          "WEB-NEXT"
+        ],
+        "project-type": [
+          "WEB-STATIC"
+        ]
+      }
     },
     {
       "id": "rollback-plan-documented",
@@ -2334,7 +2979,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/deployment/rollback-plan-documented.yaml"
+      "path": "gates/deployment/rollback-plan-documented.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "runtime-version-pinned",
@@ -2355,7 +3005,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/environment-hygiene/runtime-version-pinned.yaml"
+      "path": "gates/environment-hygiene/runtime-version-pinned.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "security-headers-present",
@@ -2384,7 +3039,16 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
-      "path": "gates/security/security-headers-present.yaml"
+      "path": "gates/security/security-headers-present.yaml",
+      "facets": {
+        "project-type": [
+          "INFRA",
+          "API"
+        ],
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "simulation-engine-health",
@@ -2405,7 +3069,15 @@
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
-      "path": "domains/finance/simulation-engine-health.yaml"
+      "path": "domains/finance/simulation-engine-health.yaml",
+      "facets": {
+        "domain": [
+          "FINTECH"
+        ],
+        "project-type": [
+          "SIMULATION"
+        ]
+      }
     },
     {
       "id": "simulation-lp-fee-nonzero",
@@ -2426,7 +3098,15 @@
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
-      "path": "domains/finance/simulation-lp-fee-nonzero.yaml"
+      "path": "domains/finance/simulation-lp-fee-nonzero.yaml",
+      "facets": {
+        "domain": [
+          "FINTECH"
+        ],
+        "project-type": [
+          "SIMULATION"
+        ]
+      }
     },
     {
       "id": "smoke-test-passes",
@@ -2447,7 +3127,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/deployment/smoke-test-passes.yaml"
+      "path": "gates/deployment/smoke-test-passes.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "sonarqube-quality-gate-ok",
@@ -2473,7 +3158,12 @@
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
-      "path": "gates/code-quality/sonarqube-quality-gate-ok.yaml"
+      "path": "gates/code-quality/sonarqube-quality-gate-ok.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "spec-response-field-asserted",
@@ -2498,7 +3188,12 @@
       "status": "approved",
       "approvedAt": "2026-06-08",
       "contributor": "jghiringhelli",
-      "path": "gates/api-contracts/spec-response-field-asserted.yaml"
+      "path": "gates/api-contracts/spec-response-field-asserted.yaml",
+      "facets": {
+        "project-type": [
+          "API"
+        ]
+      }
     },
     {
       "id": "state-direct-mutation-prevention",
@@ -2519,7 +3214,15 @@
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
-      "path": "domains/finance/state-direct-mutation-prevention.yaml"
+      "path": "domains/finance/state-direct-mutation-prevention.yaml",
+      "facets": {
+        "domain": [
+          "FINTECH"
+        ],
+        "concept": [
+          "STATE-MACHINE"
+        ]
+      }
     },
     {
       "id": "tls-enforced",
@@ -2540,7 +3243,12 @@
       "generalizable": true,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/security/tls-enforced.yaml"
+      "path": "gates/security/tls-enforced.yaml",
+      "facets": {
+        "scope": [
+          "ANY"
+        ]
+      }
     },
     {
       "id": "tsc-no-emit-exits-zero",
@@ -2561,7 +3269,12 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/type-safety/tsc-no-emit-exits-zero.yaml"
+      "path": "gates/type-safety/tsc-no-emit-exits-zero.yaml",
+      "facets": {
+        "language": [
+          "TYPESCRIPT"
+        ]
+      }
     },
     {
       "id": "typescript-strict-mode",
@@ -2582,7 +3295,12 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/type-safety/typescript-strict-mode.yaml"
+      "path": "gates/type-safety/typescript-strict-mode.yaml",
+      "facets": {
+        "language": [
+          "TYPESCRIPT"
+        ]
+      }
     },
     {
       "id": "ux-pattern-docs-present",
@@ -2608,7 +3326,16 @@
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
-      "path": "gates/ux-consistency/ux-pattern-docs-present.yaml"
+      "path": "gates/ux-consistency/ux-pattern-docs-present.yaml",
+      "facets": {
+        "framework": [
+          "WEB-REACT",
+          "WEB-NEXT"
+        ],
+        "project-type": [
+          "WEB-STATIC"
+        ]
+      }
     },
     {
       "id": "vocabulary-stability",
@@ -2628,7 +3355,12 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
-      "path": "gates/research-writing/vocabulary-stability.yaml"
+      "path": "gates/research-writing/vocabulary-stability.yaml",
+      "facets": {
+        "domain": [
+          "ACADEMIC-PAPER"
+        ]
+      }
     },
     {
       "id": "vol-unit-confusion",
@@ -2649,7 +3381,15 @@
       "status": "approved",
       "approvedAt": "2026-03-01",
       "contributor": "jghiringhelli",
-      "path": "domains/finance/vol-unit-confusion.yaml"
+      "path": "domains/finance/vol-unit-confusion.yaml",
+      "facets": {
+        "domain": [
+          "FINTECH"
+        ],
+        "project-type": [
+          "SIMULATION"
+        ]
+      }
     },
     {
       "id": "vscode-extension-deduplication",
@@ -2687,7 +3427,12 @@
       "status": "proposed",
       "source": "registry",
       "addedAt": "2026-03-19T20:00:00Z",
-      "path": "gates/environment-hygiene/vscode-extension-deduplication.yaml"
+      "path": "gates/environment-hygiene/vscode-extension-deduplication.yaml",
+      "facets": {
+        "scope": [
+          "UNIVERSAL"
+        ]
+      }
     },
     {
       "id": "walk-forward-validation",
@@ -2708,7 +3453,15 @@
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
-      "path": "domains/finance/walk-forward-validation.yaml"
+      "path": "domains/finance/walk-forward-validation.yaml",
+      "facets": {
+        "domain": [
+          "FINTECH"
+        ],
+        "project-type": [
+          "SIMULATION"
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,14 @@
+# Who decides pass or fail.
+field: kind
+description: Who decides pass or fail.
+curated: false
+values:
+  - id: mechanical
+    definition: A command or tool decides. No interpretation.
+    status: active
+  - id: judgment
+    definition: A person, or a reviewer with a rubric, decides.
+    status: active
+  - id: hybrid
+    definition: A tool narrows the question and a person decides.
+    status: active

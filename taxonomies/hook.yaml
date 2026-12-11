@@ -1,0 +1,32 @@
+# The exact moment at which the check runs.
+field: hook
+description: The exact moment at which the check runs.
+curated: false
+values:
+  - id: pre-commit
+    definition: Git pre-commit hook.
+    status: active
+  - id: commit-msg
+    definition: Git commit-msg hook, sees the message.
+    status: active
+  - id: pre-push
+    definition: Git pre-push hook.
+    status: active
+  - id: pull-request
+    definition: CI check on a pull request.
+    status: active
+  - id: pre-release
+    definition: Before tagging or publishing a release.
+    status: active
+  - id: release
+    definition: At release time.
+    status: active
+  - id: post-deploy
+    definition: After a deployment, against the running system.
+    status: active
+  - id: post-run
+    definition: After a run of a simulation or job finishes.
+    status: active
+  - id: close-cycle
+    definition: At the end of a work cycle, when the assistant closes its task.
+    status: active

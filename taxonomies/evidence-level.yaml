@@ -1,0 +1,11 @@
+# How well a claim about models is supported.
+field: modelApplicability.evidence
+description: How well a claim about models is supported.
+curated: false
+values:
+  - id: observed
+    definition: Someone ran the models with and without the gate and recorded the result.
+    status: active
+  - id: hypothesis
+    definition: A reasoned expectation that has not been measured.
+    status: active

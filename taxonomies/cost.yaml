@@ -1,0 +1,14 @@
+# Cost of running the check once.
+field: cost
+description: Cost of running the check once.
+curated: false
+values:
+  - id: low
+    definition: Seconds, no model tokens, no person.
+    status: active
+  - id: medium
+    definition: Minutes, or some model tokens, or a short human review.
+    status: active
+  - id: high
+    definition: A long run, many tokens, or substantial human time.
+    status: active

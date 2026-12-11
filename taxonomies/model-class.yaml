@@ -1,0 +1,16 @@
+# Capability classes of model. Named models change in months; classes change slowly. Curated: reclassifications are reviewed.
+field: modelApplicability.recommendedFor / mayBeRedundantFor
+description: >-
+  Capability classes of model. Named models change in months; classes change slowly. Curated:
+  reclassifications are reviewed.
+curated: true
+values:
+  - id: small-local
+    definition: Small models that run on the person's own machine.
+    status: active
+  - id: mid
+    definition: General hosted models below the frontier.
+    status: active
+  - id: frontier
+    definition: The most capable models available at the time of the review (see lastReviewed).
+    status: active

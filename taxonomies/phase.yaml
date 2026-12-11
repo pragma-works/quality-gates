@@ -1,0 +1,23 @@
+# Stage of the software life cycle at which the gate matters.
+field: phase
+description: Stage of the software life cycle at which the gate matters.
+curated: false
+values:
+  - id: development
+    definition: While code is being written.
+    status: active
+  - id: pre-commit
+    definition: Immediately before a change is recorded.
+    status: active
+  - id: integration
+    definition: When changes from several people or agents are combined.
+    status: active
+  - id: pre-release
+    definition: Before a release is cut.
+    status: active
+  - id: deployment
+    definition: While a release is being put into an environment.
+    status: active
+  - id: continuous
+    definition: Runs repeatedly after release, on a schedule or event.
+    status: active
