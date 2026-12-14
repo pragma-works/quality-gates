@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "
 import { join, relative, dirname, sep } from "path";
 import { fileURLToPath } from "url";
 import yaml from "js-yaml";
+import { fill, recommendedValues } from "./metrics.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
@@ -39,6 +40,12 @@ for (const g of gates) {
   g.group = groupOf[g.category] || "other";
   g.runs = g.kind === "judgment" || (!g.kind && g.implementation === "process") ? "judgment"
     : g.command ? "ready" : g.implementation || g.kind ? "needs-tool" : "unclassified";
+}
+// command is runnable as published (recommended numbers); commandTemplate keeps the placeholders.
+for (const g of gates) {
+  if (!g.command?.includes("{{")) continue;
+  g.commandTemplate = g.command;
+  g.command = fill(g.command, recommendedValues(g));
 }
 const runs = {};
 for (const g of gates) runs[g.runs] = (runs[g.runs] || 0) + 1;

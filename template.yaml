@@ -14,6 +14,9 @@ implementation: cli             # cli | logic | mcp | process | tooled
 check: >
   Steps a person or a tool can follow without interpretation.
 command: your-command --flags  # optional: exits 0 on pass, non-zero on fail
+# metrics:                        # what the gate measures; the number is only a recommendation
+#   - { name: max-lines, recommended: 300, unit: lines, better: lower }
+# Use {{max-lines}} in command; a project overrides the number in gates.config.yaml.
 passCriterion: A yes or a no statement. Not "review required".
 failureMessage: What the person sees when it fails.
 fixHint: The first thing to try.

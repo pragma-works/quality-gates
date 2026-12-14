@@ -5,6 +5,7 @@ import { join, relative, dirname, basename, sep } from "path";
 import { fileURLToPath } from "url";
 import yaml from "js-yaml";
 import Ajv from "ajv";
+import { metricErrors } from "./metrics.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const schema = JSON.parse(readFileSync(join(ROOT, "schema.json"), "utf8"));
@@ -85,6 +86,7 @@ for (const f of files) {
     if (ma.evidence) checkTax(rel, "evidence-level", ma.evidence, "modelApplicability.evidence");
     if (ma.evidence === "observed" && !ma.basis) errors.push(`${rel}: modelApplicability.evidence is "observed" but basis is empty`);
   }
+  for (const e of metricErrors(g)) errors.push(`${rel}: ${e}`);
   if (!g.kind && !g.command && !g.implementation) unclassified++;
   if (basename(f, ".yaml") !== g.id) errors.push(`${rel}: file name must equal id "${g.id}"`);
   if (ids.has(g.id)) errors.push(`${rel}: id "${g.id}" is also used in ${ids.get(g.id)}`);

@@ -1,5 +1,5 @@
 id: function-length-max-50
-title: Function length does not exceed 50 lines
+title: Function length stays under the project's limit (recommended 50 lines)
 description: >-
   No function or method body exceeds 50 lines of code. A function longer than 50 lines is doing more
   than one thing. Single Responsibility applies at the function level: a 200-line function is a
@@ -15,11 +15,13 @@ phase: development
 hook: pull-request
 implementation: cli
 check: >-
-  Run: npx eslint --rule '{"max-lines-per-function": ["error", {"max": 50, "skipBlankLines": true,
+  Run: npx eslint --rule '{"max-lines-per-function": ["error", {"max": {{max-lines}}, "skipBlankLines": true,
   "skipComments": true}]}' 'src/**/*.ts' 'src/**/*.js'
 command: >-
-  npx eslint --rule '{"max-lines-per-function": ["error", {"max": 50, "skipBlankLines": true,
+  npx eslint --rule '{"max-lines-per-function": ["error", {"max": {{max-lines}}, "skipBlankLines": true,
   "skipComments": true}]}' 'src/**/*.ts' 'src/**/*.js'
+metrics:
+  - { name: max-lines, recommended: 50, unit: lines, better: lower }
 passCriterion: The command exits with code 0.
 tags:
   - JAVASCRIPT

@@ -16,9 +16,11 @@ check: >
   extract .version or X-App-Version header - GET {cae.url}{cae.health ?? '/health'} → extract
   .version or X-App-Version header Assert both versions match exactly (semver equality). This check
   runs as a post-deploy gate, not pre-commit.
+metrics:
+  - { name: max-response-seconds, recommended: 5, unit: seconds, better: lower }
 passCriterion: >
   CAE health endpoint reports the same version as PRD health endpoint. Both endpoints respond within
-  5 seconds.
+  max-response-seconds.
 failureMessage: >
   CAE is running a different version than PRD. Customers testing integrations against CAE may
   encounter API behavior that differs from production. Deploy the same version to CAE before

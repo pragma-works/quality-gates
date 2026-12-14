@@ -1,5 +1,5 @@
 id: nextjs-bundle-size-budget
-title: Next.js — First-Load JS Bundle ≤ 200kB per Page
+title: Next.js first-load JS per page stays within budget (recommended 200 kB)
 description: >
   The first-load JavaScript bundle for any page must not exceed 200kB (gzipped). This covers shared
   chunks + page-specific chunks shown in `next build` output. Exceeding this threshold reliably
@@ -19,8 +19,10 @@ check: >
     - Dynamic import for non-critical sections: next/dynamic with { ssr: false }
     - Tree-shake icon libraries: import { IconName } from 'lib/Icon' not from 'lib'
     - Code-split large optional components (date pickers, rich text editors, charts)
+metrics:
+  - { name: max-first-load-kb, recommended: 200, unit: kB, better: lower }
 passCriterion: >
-  Every route shows First Load JS ≤ 200kB in `next build` output. size-limit CI check exits 0 (when
+  Every route shows First Load JS within max-first-load-kb in `next build` output. size-limit CI check exits 0 (when
   configured). Any route exceeding the budget has an approved exception in .gs/gates/exceptions.json
   with owner, justification, and a remediation target date.
 tags:

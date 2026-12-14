@@ -1,5 +1,5 @@
 id: npm-audit-no-high-cve
-title: No high-severity CVEs
+title: No npm vulnerabilities at or above the project's severity (recommended high)
 description: >-
   npm audit --audit-level=high exits 0. A high-severity CVE in a dependency is a security boundary
   violation that exists regardless of whether it has been exploited. The Defended property requires
@@ -10,8 +10,10 @@ gsProperty: defended
 phase: development
 hook: pre-commit
 implementation: cli
-check: "Run: npm audit --audit-level=high"
-command: npm audit --audit-level=high
+check: "Run: npm audit --audit-level={{min-severity}}"
+command: npm audit --audit-level={{min-severity}}
+metrics:
+  - { name: min-severity, recommended: high, allowed: [low, moderate, high, critical] }
 passCriterion: The command exits with code 0.
 tags:
   - NODE

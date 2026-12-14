@@ -1,5 +1,5 @@
 id: coverage-threshold-80
-title: Line coverage ≥ 80%
+title: Line coverage meets the project's minimum (recommended 80%)
 description: >-
   Test line coverage is at or above 80% for the entire project. Coverage is not a quality metric —
   it is a derivability metric. Code that has no tests cannot be verified; behavior that cannot be
@@ -13,7 +13,9 @@ phase: development
 hook: pull-request
 implementation: cli
 check: "Run: jest --coverage --coverageThreshold '{\"global\":{\"lines\":80}}'"
-command: jest --coverage --coverageThreshold '{"global":{"lines":80}}'
+command: jest --coverage --coverageThreshold '{"global":{"lines":{{min-line-coverage}}}}'
+metrics:
+  - { name: min-line-coverage, recommended: 80, unit: percent, better: higher }
 passCriterion: The command exits with code 0.
 tags:
   - JAVASCRIPT

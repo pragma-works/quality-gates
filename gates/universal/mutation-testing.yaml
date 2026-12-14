@@ -11,10 +11,12 @@ check: >
   Run mutation testing on changed files. Inject synthetic bugs: operator replacement (== to !=, + to
   -, < to <=), boundary inversion (off-by-one), and return value mutation (return null, return
   empty). If tests don't catch the injected bug, the test suite is checking the wrong things.
-  Minimum score 80% on changed files. Tools: Stryker (JS/TS), PITest (Java), mutmut (Python),
+  Compare the score on changed files with min-score-changed. Tools: Stryker (JS/TS), PITest (Java), mutmut (Python),
   cargo-mutants (Rust).
+metrics:
+  - { name: min-score-changed, recommended: 80, unit: percent, better: higher }
 passCriterion: >
-  MSI >= 80% on changed files. No surviving mutants in critical path code (auth, permissions,
+  MSI on changed files at or above min-score-changed. No surviving mutants in critical path code (auth, permissions,
   financial calculations).
 tags:
   - UNIVERSAL

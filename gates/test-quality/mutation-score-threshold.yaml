@@ -1,5 +1,5 @@
 id: mutation-score-threshold
-title: Mutation score (MSI) at or above 65%
+title: Mutation score meets the project's minimum (recommended 65%)
 description: >-
   The Stryker mutation testing score (Mutation Score Indicator) is at or above 65% for the full
   project, and at or above 70% for changed files on a pull request. Line coverage measures whether
@@ -17,6 +17,9 @@ hook: pull-request
 implementation: cli
 check: "Run: npx stryker run"
 command: npx stryker run
+metrics:
+  - { name: min-score-project, recommended: 65, unit: percent, better: higher }
+  - { name: min-score-changed, recommended: 70, unit: percent, better: higher }
 passCriterion: The command exits with code 0.
 tags:
   - JAVASCRIPT
@@ -31,4 +34,4 @@ concern: mutation-score
 relation:
   type: variantOf
   target: mutation-testing
-  note: The thresholds differ (65 on pull requests, 80 before release); decide whether they are one gate with a parameter.
+  note: Same metric as the target; the numbers are local. Candidate to merge into one gate that runs at both moments.

@@ -1,5 +1,5 @@
 id: file-length-max-300
-title: Source file length does not exceed 300 lines
+title: Source file length stays under the project's limit (recommended 300 lines)
 description: >-
   No TypeScript or JavaScript source file exceeds 300 lines. File length is a proxy for
   single-responsibility compliance: a 500-line file almost certainly contains multiple conceptual
@@ -19,15 +19,17 @@ check: >-
   fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)])}const
   files=walk('src').filter(f=>/\.(ts|js|tsx|jsx)$/.test(f)&&!/\.(test|spec)\.(ts|js|tsx|jsx)$/.test(f));let
   fail=false;files.forEach(f=>{const
-  lines=fs.readFileSync(f,'utf8').split('\n').length;if(lines>300){console.error(f+': '+lines+'
-  lines (max 300)');fail=true;}});process.exit(fail?1:0)"
+  lines=fs.readFileSync(f,'utf8').split('\n').length;if(lines>{{max-lines}}){console.error(f+': '+lines+'
+  lines (max {{max-lines}})');fail=true;}});console.log('longest source file: '+Math.max(0,...files.map(f=>fs.readFileSync(f,'utf8').split('\n').length))+' lines (limit {{max-lines}})');process.exit(fail?1:0)"
 command: >-
   node -e "const fs=require('fs'),path=require('path');function walk(dir){return
   fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)])}const
   files=walk('src').filter(f=>/\.(ts|js|tsx|jsx)$/.test(f)&&!/\.(test|spec)\.(ts|js|tsx|jsx)$/.test(f));let
   fail=false;files.forEach(f=>{const
-  lines=fs.readFileSync(f,'utf8').split('\n').length;if(lines>300){console.error(f+': '+lines+'
-  lines (max 300)');fail=true;}});process.exit(fail?1:0)"
+  lines=fs.readFileSync(f,'utf8').split('\n').length;if(lines>{{max-lines}}){console.error(f+': '+lines+'
+  lines (max {{max-lines}})');fail=true;}});console.log('longest source file: '+Math.max(0,...files.map(f=>fs.readFileSync(f,'utf8').split('\n').length))+' lines (limit {{max-lines}})');process.exit(fail?1:0)"
+metrics:
+  - { name: max-lines, recommended: 300, unit: lines, better: lower }
 passCriterion: The command exits with code 0.
 tags:
   - JAVASCRIPT

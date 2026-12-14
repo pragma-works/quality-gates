@@ -14,13 +14,15 @@ os: cross-platform
 check: |
   At end of each development cycle (before close_cycle completes):
   1. Run CodeSeeker duplicate detection scan on the codebase
-  2. Review results: any pair with semantic similarity > 0.85 is a candidate for deduplication
+  2. Review results: any pair with semantic similarity above max-similarity is a candidate for deduplication
   3. For each duplicate pair:
      - Confirm they solve the same problem (not just syntactically similar)
      - Consolidate into a shared utility
      - Update all call sites
   4. Commit the deduplication before marking cycle complete
-passCriterion: No semantically duplicate code blocks with similarity > 0.85 remain in the codebase.
+metrics:
+  - { name: max-similarity, recommended: 0.85, better: lower }
+passCriterion: No semantically duplicate code blocks with similarity above max-similarity remain in the codebase.
 failureMessage: Semantically duplicate code detected. Consolidate before closing the cycle.
 fixHint: Use codeseeker_duplicates to identify pairs. Extract shared logic to a utility. Update call sites.
 tools:

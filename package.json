@@ -9,7 +9,9 @@
     "build": "node scripts/build-index.js",
     "check": "node scripts/validate.js && node scripts/build-index.js && git diff --exit-code index.json",
     "find": "node scripts/find.js",
-    "overlap": "node scripts/overlap.js"
+    "overlap": "node scripts/overlap.js",
+    "gate": "node scripts/run-gate.js",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "ajv": "^8.20.0",

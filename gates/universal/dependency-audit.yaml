@@ -13,6 +13,8 @@ check: >
   direct dependencies. See tools-registry.yaml for ecosystem-specific commands: - Node.js: npm audit
   --audit-level=high - Python: pip-audit --severity high - Rust: cargo audit --deny warnings - Go:
   govulncheck ./... - Java: dependency-check --failBuildOnCVSS 7
+metrics:
+  - { name: min-severity, recommended: high, allowed: [low, moderate, high, critical] }
 passCriterion: >
   Zero HIGH/CRITICAL CVEs in direct dependencies. All transitive CVEs triaged with documented
   disposition (accepted, remediated, or suppressed with reason).

@@ -26,6 +26,12 @@ No git? Open an [issue with the gate form](.github/ISSUE_TEMPLATE/propose-a-gate
 
 A new gate enters as `status: proposed`. A maintainer sets `approved` after reading it and running its check.
 
+## Numbers are recommendations
+
+A gate defines what is measured. Any limit in it is a suggestion: declare it under `metrics` with a `recommended` value and use `{{name}}` in `command`, never a fixed number.
+
+Each project picks its own numbers in `gates.config.yaml` at its root (see [`gates.config.example.yaml`](gates.config.example.yaml)). From the project root, `node <library>/scripts/run-gate.js <id>` runs the gate with them; add `--print` to see the command without running it.
+
 ## Large changes
 
 For a change that touches many gates, the schema or the structure, open an issue first and wait for an answer. Small changes can go straight to a pull request.

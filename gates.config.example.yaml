@@ -1,0 +1,9 @@
+# Copy to gates.config.yaml at your project's root and keep only what you want to change.
+# Anything not listed here uses the gate's recommended value.
+gates:
+  file-length-max-300:
+    max-lines: 400
+  coverage-threshold-80:
+    min-line-coverage: 70
+  npm-audit-no-high-cve:
+    min-severity: critical

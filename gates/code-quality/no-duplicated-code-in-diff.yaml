@@ -19,10 +19,12 @@ hook: pull-request
 implementation: cli
 check: >-
   Run: FILES=$(git diff --name-only origin/main...HEAD -- '*.ts' '*.js'); [ -z "$FILES" ] || npx
-  jscpd $FILES --threshold $(cat .gs/jscpd-baseline 2>/dev/null || echo 10)
+  jscpd $FILES --threshold $(cat .gs/jscpd-baseline 2>/dev/null || echo {{max-duplication-percent}})
 command: >-
   FILES=$(git diff --name-only origin/main...HEAD -- '*.ts' '*.js'); [ -z "$FILES" ] || npx jscpd
-  $FILES --threshold $(cat .gs/jscpd-baseline 2>/dev/null || echo 10)
+  $FILES --threshold $(cat .gs/jscpd-baseline 2>/dev/null || echo {{max-duplication-percent}})
+metrics:
+  - { name: max-duplication-percent, recommended: 10, unit: percent, better: lower }
 passCriterion: The command exits with code 0.
 tags:
   - JAVASCRIPT

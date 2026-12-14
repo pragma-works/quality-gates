@@ -1,5 +1,5 @@
 id: cyclomatic-complexity-max-10
-title: Cyclomatic Complexity — Maximum 10 Per Function
+title: Cyclomatic complexity per function stays under the project's limit (recommended 10)
 description: >
   No function may have a cyclomatic complexity greater than 10. Complexity above 10 indicates a
   function that is doing too much, is hard to test completely, and is difficult for an AI to reason
@@ -11,12 +11,14 @@ phase: development
 hook: pre-commit
 check: |
   Run ESLint with complexity rule:
-    eslint --rule '{"complexity": ["error", 10]}' src/
+    eslint --rule '{"complexity": ["error", <max-complexity>]}' src/
   Or configure in .eslintrc:
-    "complexity": ["error", 10]
+    "complexity": ["error", <max-complexity>]
   Fix violations by decomposing the function into smaller, single-purpose functions.
+metrics:
+  - { name: max-complexity, recommended: 10, better: lower }
 passCriterion: |
-  Zero functions with cyclomatic complexity > 10. eslint with complexity rule exits 0.
+  Zero functions with cyclomatic complexity above max-complexity. eslint with complexity rule exits 0.
 tags:
   - UNIVERSAL
 generalizable: true

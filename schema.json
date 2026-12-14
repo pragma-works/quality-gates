@@ -487,6 +487,23 @@
       "type": "string",
       "description": "How to find out if the gate is still needed: run a set of tasks with the gate off and count what it would have caught."
     },
+    "metrics": {
+      "type": "array",
+      "minItems": 1,
+      "description": "What the gate measures. The number is a recommendation; a project overrides it in gates.config.yaml.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "recommended"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "recommended": { "type": ["number", "string"] },
+          "unit": { "type": "string" },
+          "better": { "enum": ["lower", "higher"] },
+          "allowed": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "minItems": 1 }
+        }
+      }
+    },
     "concern": {
       "type": "string",
       "description": "The one thing this gate is about. Many gates can share a concern. Listed in taxonomies/concern.yaml."

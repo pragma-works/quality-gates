@@ -338,7 +338,15 @@
       "hook": "release",
       "implementation": "cli",
       "check": "When both a cae and a prd environment are declared in gates.config.yaml with health check URLs, compare the version field from each health endpoint: - GET {prd.url}{prd.health ?? '/health'} → extract .version or X-App-Version header - GET {cae.url}{cae.health ?? '/health'} → extract .version or X-App-Version header Assert both versions match exactly (semver equality). This check runs as a post-deploy gate, not pre-commit.\n",
-      "passCriterion": "CAE health endpoint reports the same version as PRD health endpoint. Both endpoints respond within 5 seconds.\n",
+      "metrics": [
+        {
+          "name": "max-response-seconds",
+          "recommended": 5,
+          "unit": "seconds",
+          "better": "lower"
+        }
+      ],
+      "passCriterion": "CAE health endpoint reports the same version as PRD health endpoint. Both endpoints respond within max-response-seconds.\n",
       "failureMessage": "CAE is running a different version than PRD. Customers testing integrations against CAE may encounter API behavior that differs from production. Deploy the same version to CAE before declaring the release complete.\n",
       "fixHint": "Run your CAE deployment pipeline with the same artifact/tag as the PRD deployment. CAE should be the last step of the PRD deploy pipeline.\n",
       "tags": [
@@ -401,8 +409,15 @@
       "phase": "pre-release",
       "hook": "close-cycle",
       "os": "cross-platform",
-      "check": "At end of each development cycle (before close_cycle completes):\n1. Run CodeSeeker duplicate detection scan on the codebase\n2. Review results: any pair with semantic similarity > 0.85 is a candidate for deduplication\n3. For each duplicate pair:\n   - Confirm they solve the same problem (not just syntactically similar)\n   - Consolidate into a shared utility\n   - Update all call sites\n4. Commit the deduplication before marking cycle complete\n",
-      "passCriterion": "No semantically duplicate code blocks with similarity > 0.85 remain in the codebase.",
+      "check": "At end of each development cycle (before close_cycle completes):\n1. Run CodeSeeker duplicate detection scan on the codebase\n2. Review results: any pair with semantic similarity above max-similarity is a candidate for deduplication\n3. For each duplicate pair:\n   - Confirm they solve the same problem (not just syntactically similar)\n   - Consolidate into a shared utility\n   - Update all call sites\n4. Commit the deduplication before marking cycle complete\n",
+      "metrics": [
+        {
+          "name": "max-similarity",
+          "recommended": 0.85,
+          "better": "lower"
+        }
+      ],
+      "passCriterion": "No semantically duplicate code blocks with similarity above max-similarity remain in the codebase.",
       "failureMessage": "Semantically duplicate code detected. Consolidate before closing the cycle.",
       "fixHint": "Use codeseeker_duplicates to identify pairs. Extract shared logic to a utility. Update call sites.",
       "tools": [
@@ -696,7 +711,7 @@
     },
     {
       "id": "coverage-threshold-80",
-      "title": "Line coverage ≥ 80%",
+      "title": "Line coverage meets the project's minimum (recommended 80%)",
       "description": "Test line coverage is at or above 80% for the entire project. Coverage is not a quality metric — it is a derivability metric. Code that has no tests cannot be verified; behavior that cannot be verified cannot be specified; a specification with unverifiable behavior is incomplete. 80% is the minimum threshold at which the Verifiable property can be claimed. Critical paths (auth, financial calculations, data pipelines) require 95%+ coverage enforced separately. This gate blocks merge when the overall threshold is not met.",
       "category": "test-quality",
       "gsProperty": "verifiable",
@@ -705,6 +720,14 @@
       "implementation": "cli",
       "check": "Run: jest --coverage --coverageThreshold '{\"global\":{\"lines\":80}}'",
       "command": "jest --coverage --coverageThreshold '{\"global\":{\"lines\":80}}'",
+      "metrics": [
+        {
+          "name": "min-line-coverage",
+          "recommended": 80,
+          "unit": "percent",
+          "better": "higher"
+        }
+      ],
       "passCriterion": "The command exits with code 0.",
       "tags": [
         "JAVASCRIPT",
@@ -726,18 +749,26 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "ready"
+      "runs": "ready",
+      "commandTemplate": "jest --coverage --coverageThreshold '{\"global\":{\"lines\":{{min-line-coverage}}}}'"
     },
     {
       "id": "cyclomatic-complexity-max-10",
-      "title": "Cyclomatic Complexity — Maximum 10 Per Function",
+      "title": "Cyclomatic complexity per function stays under the project's limit (recommended 10)",
       "description": "No function may have a cyclomatic complexity greater than 10. Complexity above 10 indicates a function that is doing too much, is hard to test completely, and is difficult for an AI to reason about correctly. This is a direct enforcement of the Bounded property: each function has a limited, understandable decision space.\n",
       "category": "code-quality",
       "gsProperty": "bounded",
       "phase": "development",
       "hook": "pre-commit",
-      "check": "Run ESLint with complexity rule:\n  eslint --rule '{\"complexity\": [\"error\", 10]}' src/\nOr configure in .eslintrc:\n  \"complexity\": [\"error\", 10]\nFix violations by decomposing the function into smaller, single-purpose functions.\n",
-      "passCriterion": "Zero functions with cyclomatic complexity > 10. eslint with complexity rule exits 0.\n",
+      "check": "Run ESLint with complexity rule:\n  eslint --rule '{\"complexity\": [\"error\", <max-complexity>]}' src/\nOr configure in .eslintrc:\n  \"complexity\": [\"error\", <max-complexity>]\nFix violations by decomposing the function into smaller, single-purpose functions.\n",
+      "metrics": [
+        {
+          "name": "max-complexity",
+          "recommended": 10,
+          "better": "lower"
+        }
+      ],
+      "passCriterion": "Zero functions with cyclomatic complexity above max-complexity. eslint with complexity rule exits 0.\n",
       "tags": [
         "UNIVERSAL"
       ],
@@ -797,6 +828,18 @@
       "hook": "pre-commit",
       "owasp_asvs_level": 1,
       "check": "Run the project's ecosystem audit tool before every commit. Block on HIGH or CRITICAL CVEs in direct dependencies. See tools-registry.yaml for ecosystem-specific commands: - Node.js: npm audit --audit-level=high - Python: pip-audit --severity high - Rust: cargo audit --deny warnings - Go: govulncheck ./... - Java: dependency-check --failBuildOnCVSS 7\n",
+      "metrics": [
+        {
+          "name": "min-severity",
+          "recommended": "high",
+          "allowed": [
+            "low",
+            "moderate",
+            "high",
+            "critical"
+          ]
+        }
+      ],
       "passCriterion": "Zero HIGH/CRITICAL CVEs in direct dependencies. All transitive CVEs triaged with documented disposition (accepted, remediated, or suppressed with reason).\n",
       "tags": [
         "UNIVERSAL"
@@ -1253,15 +1296,23 @@
     },
     {
       "id": "file-length-max-300",
-      "title": "Source file length does not exceed 300 lines",
+      "title": "Source file length stays under the project's limit (recommended 300 lines)",
       "description": "No TypeScript or JavaScript source file exceeds 300 lines. File length is a proxy for single-responsibility compliance: a 500-line file almost certainly contains multiple conceptual concerns. At 300 lines, a human reader can hold the entire file in working memory without paging — above that, the cognitive overhead of understanding the module increases non-linearly. The 300-line limit applies to production source only; test files are excluded since comprehensive test suites are legitimately verbose. Files that approach the limit are a signal to split by responsibility: model from service, handler from controller, pure functions from side-effecting orchestration.",
       "category": "code-quality",
       "gsProperty": "bounded",
       "phase": "development",
       "hook": "pre-commit",
       "implementation": "cli",
-      "check": "Run: node -e \"const fs=require('fs'),path=require('path');function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)])}const files=walk('src').filter(f=>/\\.(ts|js|tsx|jsx)$/.test(f)&&!/\\.(test|spec)\\.(ts|js|tsx|jsx)$/.test(f));let fail=false;files.forEach(f=>{const lines=fs.readFileSync(f,'utf8').split('\\n').length;if(lines>300){console.error(f+': '+lines+' lines (max 300)');fail=true;}});process.exit(fail?1:0)\"",
-      "command": "node -e \"const fs=require('fs'),path=require('path');function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)])}const files=walk('src').filter(f=>/\\.(ts|js|tsx|jsx)$/.test(f)&&!/\\.(test|spec)\\.(ts|js|tsx|jsx)$/.test(f));let fail=false;files.forEach(f=>{const lines=fs.readFileSync(f,'utf8').split('\\n').length;if(lines>300){console.error(f+': '+lines+' lines (max 300)');fail=true;}});process.exit(fail?1:0)\"",
+      "check": "Run: node -e \"const fs=require('fs'),path=require('path');function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)])}const files=walk('src').filter(f=>/\\.(ts|js|tsx|jsx)$/.test(f)&&!/\\.(test|spec)\\.(ts|js|tsx|jsx)$/.test(f));let fail=false;files.forEach(f=>{const lines=fs.readFileSync(f,'utf8').split('\\n').length;if(lines>{{max-lines}}){console.error(f+': '+lines+' lines (max {{max-lines}})');fail=true;}});console.log('longest source file: '+Math.max(0,...files.map(f=>fs.readFileSync(f,'utf8').split('\\n').length))+' lines (limit {{max-lines}})');process.exit(fail?1:0)\"",
+      "command": "node -e \"const fs=require('fs'),path=require('path');function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)])}const files=walk('src').filter(f=>/\\.(ts|js|tsx|jsx)$/.test(f)&&!/\\.(test|spec)\\.(ts|js|tsx|jsx)$/.test(f));let fail=false;files.forEach(f=>{const lines=fs.readFileSync(f,'utf8').split('\\n').length;if(lines>300){console.error(f+': '+lines+' lines (max 300)');fail=true;}});console.log('longest source file: '+Math.max(0,...files.map(f=>fs.readFileSync(f,'utf8').split('\\n').length))+' lines (limit 300)');process.exit(fail?1:0)\"",
+      "metrics": [
+        {
+          "name": "max-lines",
+          "recommended": 300,
+          "unit": "lines",
+          "better": "lower"
+        }
+      ],
       "passCriterion": "The command exits with code 0.",
       "tags": [
         "JAVASCRIPT",
@@ -1283,7 +1334,8 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "ready"
+      "runs": "ready",
+      "commandTemplate": "node -e \"const fs=require('fs'),path=require('path');function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)])}const files=walk('src').filter(f=>/\\.(ts|js|tsx|jsx)$/.test(f)&&!/\\.(test|spec)\\.(ts|js|tsx|jsx)$/.test(f));let fail=false;files.forEach(f=>{const lines=fs.readFileSync(f,'utf8').split('\\n').length;if(lines>{{max-lines}}){console.error(f+': '+lines+' lines (max {{max-lines}})');fail=true;}});console.log('longest source file: '+Math.max(0,...files.map(f=>fs.readFileSync(f,'utf8').split('\\n').length))+' lines (limit {{max-lines}})');process.exit(fail?1:0)\""
     },
     {
       "id": "findmany-deterministic-order",
@@ -1319,15 +1371,23 @@
     },
     {
       "id": "function-length-max-50",
-      "title": "Function length does not exceed 50 lines",
+      "title": "Function length stays under the project's limit (recommended 50 lines)",
       "description": "No function or method body exceeds 50 lines of code. A function longer than 50 lines is doing more than one thing. Single Responsibility applies at the function level: a 200-line function is a module masquerading as a function, with hidden dependencies between its parts and no clean abstraction boundary. Long functions are the primary cause of untestable code — they cannot be unit-tested without also testing everything else they do. The 50-line limit is enforced via the ESLint max-lines-per-function rule, which excludes comment lines and blank lines from the count. Functions that consistently need 60+ lines signal missing helper functions or missing abstractions.",
       "category": "code-quality",
       "gsProperty": "bounded",
       "phase": "development",
       "hook": "pull-request",
       "implementation": "cli",
-      "check": "Run: npx eslint --rule '{\"max-lines-per-function\": [\"error\", {\"max\": 50, \"skipBlankLines\": true, \"skipComments\": true}]}' 'src/**/*.ts' 'src/**/*.js'",
+      "check": "Run: npx eslint --rule '{\"max-lines-per-function\": [\"error\", {\"max\": {{max-lines}}, \"skipBlankLines\": true, \"skipComments\": true}]}' 'src/**/*.ts' 'src/**/*.js'",
       "command": "npx eslint --rule '{\"max-lines-per-function\": [\"error\", {\"max\": 50, \"skipBlankLines\": true, \"skipComments\": true}]}' 'src/**/*.ts' 'src/**/*.js'",
+      "metrics": [
+        {
+          "name": "max-lines",
+          "recommended": 50,
+          "unit": "lines",
+          "better": "lower"
+        }
+      ],
       "passCriterion": "The command exits with code 0.",
       "tags": [
         "JAVASCRIPT",
@@ -1380,7 +1440,8 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "ready"
+      "runs": "ready",
+      "commandTemplate": "npx eslint --rule '{\"max-lines-per-function\": [\"error\", {\"max\": {{max-lines}}, \"skipBlankLines\": true, \"skipComments\": true}]}' 'src/**/*.ts' 'src/**/*.js'"
     },
     {
       "id": "health-endpoint-responds",
@@ -1876,7 +1937,7 @@
     },
     {
       "id": "mutation-score-threshold",
-      "title": "Mutation score (MSI) at or above 65%",
+      "title": "Mutation score meets the project's minimum (recommended 65%)",
       "description": "The Stryker mutation testing score (Mutation Score Indicator) is at or above 65% for the full project, and at or above 70% for changed files on a pull request. Line coverage measures whether tests run through code; mutation score measures whether tests verify behavior. An 80% covered codebase can have a 40% mutation score — tests execute the code but assert nothing meaningful about it. Surviving mutants are missing assertions: the code was changed (operator flipped, boundary shifted, branch inverted) and no test failed. This gate is the definitive check for test quality, not just test quantity. 65% is the minimum viable threshold; critical paths (auth, financial logic, data pipelines) must be enforced separately at 90%+ via per-module stryker configuration.",
       "category": "test-quality",
       "gsProperty": "verifiable",
@@ -1885,6 +1946,20 @@
       "implementation": "cli",
       "check": "Run: npx stryker run",
       "command": "npx stryker run",
+      "metrics": [
+        {
+          "name": "min-score-project",
+          "recommended": 65,
+          "unit": "percent",
+          "better": "higher"
+        },
+        {
+          "name": "min-score-changed",
+          "recommended": 70,
+          "unit": "percent",
+          "better": "higher"
+        }
+      ],
       "passCriterion": "The command exits with code 0.",
       "tags": [
         "JAVASCRIPT",
@@ -1900,7 +1975,7 @@
       "relation": {
         "type": "variantOf",
         "target": "mutation-testing",
-        "note": "The thresholds differ (65 on pull requests, 80 before release); decide whether they are one gate with a parameter."
+        "note": "Same metric as the target; the numbers are local. Candidate to merge into one gate that runs at both moments."
       },
       "path": "gates/test-quality/mutation-score-threshold.yaml",
       "facets": {
@@ -1926,8 +2001,16 @@
       "gsProperty": "verifiable",
       "phase": "pre-release",
       "hook": "pre-release",
-      "check": "Run mutation testing on changed files. Inject synthetic bugs: operator replacement (== to !=, + to -, < to <=), boundary inversion (off-by-one), and return value mutation (return null, return empty). If tests don't catch the injected bug, the test suite is checking the wrong things. Minimum score 80% on changed files. Tools: Stryker (JS/TS), PITest (Java), mutmut (Python), cargo-mutants (Rust).\n",
-      "passCriterion": "MSI >= 80% on changed files. No surviving mutants in critical path code (auth, permissions, financial calculations).\n",
+      "check": "Run mutation testing on changed files. Inject synthetic bugs: operator replacement (== to !=, + to -, < to <=), boundary inversion (off-by-one), and return value mutation (return null, return empty). If tests don't catch the injected bug, the test suite is checking the wrong things. Compare the score on changed files with min-score-changed. Tools: Stryker (JS/TS), PITest (Java), mutmut (Python), cargo-mutants (Rust).\n",
+      "metrics": [
+        {
+          "name": "min-score-changed",
+          "recommended": 80,
+          "unit": "percent",
+          "better": "higher"
+        }
+      ],
+      "passCriterion": "MSI on changed files at or above min-score-changed. No surviving mutants in critical path code (auth, permissions, financial calculations).\n",
       "tags": [
         "UNIVERSAL"
       ],
@@ -2006,14 +2089,22 @@
     },
     {
       "id": "nextjs-bundle-size-budget",
-      "title": "Next.js — First-Load JS Bundle ≤ 200kB per Page",
+      "title": "Next.js first-load JS per page stays within budget (recommended 200 kB)",
       "description": "The first-load JavaScript bundle for any page must not exceed 200kB (gzipped). This covers shared chunks + page-specific chunks shown in `next build` output. Exceeding this threshold reliably degrades Time-to-Interactive on mobile networks and LCP on slow connections — both Core Web Vitals that affect SEO ranking and user experience on low-end devices.\n",
       "category": "performance",
       "gsProperty": "verifiable",
       "phase": "pre-release",
       "hook": "pre-release",
       "check": "1. Run `next build` and check the \"First Load JS\" column — any page exceeding 200kB is a violation. 2. For automated CI enforcement: add to package.json:\n     \"size-limit\": [{ \"limit\": \"200 kB\", \"path\": \".next/static/chunks/pages/**/*.js\" }]\n   Run: npx size-limit (exits 1 on violation).\n3. To investigate: ANALYZE=true next build (requires @next/bundle-analyzer). Common fixes for over-budget pages:\n  - Dynamic import for non-critical sections: next/dynamic with { ssr: false }\n  - Tree-shake icon libraries: import { IconName } from 'lib/Icon' not from 'lib'\n  - Code-split large optional components (date pickers, rich text editors, charts)\n",
-      "passCriterion": "Every route shows First Load JS ≤ 200kB in `next build` output. size-limit CI check exits 0 (when configured). Any route exceeding the budget has an approved exception in .gs/gates/exceptions.json with owner, justification, and a remediation target date.\n",
+      "metrics": [
+        {
+          "name": "max-first-load-kb",
+          "recommended": 200,
+          "unit": "kB",
+          "better": "lower"
+        }
+      ],
+      "passCriterion": "Every route shows First Load JS within max-first-load-kb in `next build` output. size-limit CI check exits 0 (when configured). Any route exceeding the budget has an approved exception in .gs/gates/exceptions.json with owner, justification, and a remediation target date.\n",
       "tags": [
         "WEB-NEXT"
       ],
@@ -2308,8 +2399,16 @@
       "phase": "development",
       "hook": "pull-request",
       "implementation": "cli",
-      "check": "Run: FILES=$(git diff --name-only origin/main...HEAD -- '*.ts' '*.js'); [ -z \"$FILES\" ] || npx jscpd $FILES --threshold $(cat .gs/jscpd-baseline 2>/dev/null || echo 10)",
+      "check": "Run: FILES=$(git diff --name-only origin/main...HEAD -- '*.ts' '*.js'); [ -z \"$FILES\" ] || npx jscpd $FILES --threshold $(cat .gs/jscpd-baseline 2>/dev/null || echo {{max-duplication-percent}})",
       "command": "FILES=$(git diff --name-only origin/main...HEAD -- '*.ts' '*.js'); [ -z \"$FILES\" ] || npx jscpd $FILES --threshold $(cat .gs/jscpd-baseline 2>/dev/null || echo 10)",
+      "metrics": [
+        {
+          "name": "max-duplication-percent",
+          "recommended": 10,
+          "unit": "percent",
+          "better": "lower"
+        }
+      ],
       "passCriterion": "The command exits with code 0.",
       "tags": [
         "JAVASCRIPT",
@@ -2335,7 +2434,8 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "ready"
+      "runs": "ready",
+      "commandTemplate": "FILES=$(git diff --name-only origin/main...HEAD -- '*.ts' '*.js'); [ -z \"$FILES\" ] || npx jscpd $FILES --threshold $(cat .gs/jscpd-baseline 2>/dev/null || echo {{max-duplication-percent}})"
     },
     {
       "id": "no-hardcoded-secrets",
@@ -2590,15 +2690,27 @@
     },
     {
       "id": "npm-audit-no-high-cve",
-      "title": "No high-severity CVEs",
+      "title": "No npm vulnerabilities at or above the project's severity (recommended high)",
       "description": "npm audit --audit-level=high exits 0. A high-severity CVE in a dependency is a security boundary violation that exists regardless of whether it has been exploited. The Defended property requires that security gates are present and passing — not advisory. This gate blocks the commit until the vulnerability is resolved or explicitly overridden with documented justification.",
       "category": "security",
       "gsProperty": "defended",
       "phase": "development",
       "hook": "pre-commit",
       "implementation": "cli",
-      "check": "Run: npm audit --audit-level=high",
+      "check": "Run: npm audit --audit-level={{min-severity}}",
       "command": "npm audit --audit-level=high",
+      "metrics": [
+        {
+          "name": "min-severity",
+          "recommended": "high",
+          "allowed": [
+            "low",
+            "moderate",
+            "high",
+            "critical"
+          ]
+        }
+      ],
       "passCriterion": "The command exits with code 0.",
       "tags": [
         "NODE",
@@ -2629,7 +2741,8 @@
         ]
       },
       "group": "security",
-      "runs": "ready"
+      "runs": "ready",
+      "commandTemplate": "npm audit --audit-level={{min-severity}}"
     },
     {
       "id": "optimizer-journal-versioning",
@@ -2782,7 +2895,15 @@
       "phase": "deployment",
       "hook": "post-deploy",
       "check": "Write a Playwright script (scripts/smoke-test.js or tests/smoke/ui.spec.ts) that: 1. Navigates to the live URL with { waitUntil: \"networkidle\" } 2. Waits for async data to resolve (waitForFunction on a data-populated element) 3. Asserts critical elements: page title/heading, primary data section populated,\n   no error messages visible (target specific error elements, not body.textContent\n   which includes script source), navigation present\n4. Takes a full-page screenshot and saves it as an artifact 5. Exits with code 1 on any assertion failure Run against staging before promotion, and against production within 5 minutes of deploy. Add to CI as a post-deploy step. Tool: Playwright (playwright.dev) — language-agnostic, works with any web UI.\n",
-      "passCriterion": "All element assertions pass. Screenshot artifact saved and visually confirms the page renders correctly. Script exits 0. Total run time < 60 seconds. No blank sections, no error messages, no spinner/loading states still active after the wait-for-data step.\n",
+      "metrics": [
+        {
+          "name": "max-run-seconds",
+          "recommended": 60,
+          "unit": "seconds",
+          "better": "lower"
+        }
+      ],
+      "passCriterion": "All element assertions pass. Screenshot artifact saved and visually confirms the page renders correctly. Script exits 0. Total run time under max-run-seconds. No blank sections, no error messages, no spinner/loading states still active after the wait-for-data step.\n",
       "tags": [
         "UNIVERSAL",
         "WEB-REACT",

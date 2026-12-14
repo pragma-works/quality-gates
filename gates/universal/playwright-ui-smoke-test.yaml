@@ -21,9 +21,11 @@ check: >
   failure Run against staging before promotion, and against production within 5 minutes of deploy.
   Add to CI as a post-deploy step. Tool: Playwright (playwright.dev) — language-agnostic, works with
   any web UI.
+metrics:
+  - { name: max-run-seconds, recommended: 60, unit: seconds, better: lower }
 passCriterion: >
   All element assertions pass. Screenshot artifact saved and visually confirms the page renders
-  correctly. Script exits 0. Total run time < 60 seconds. No blank sections, no error messages, no
+  correctly. Script exits 0. Total run time under max-run-seconds. No blank sections, no error messages, no
   spinner/loading states still active after the wait-for-data step.
 tags:
   - UNIVERSAL
