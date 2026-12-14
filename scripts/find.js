@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Search the library from the command line. Reads index.json (run `npm run build` first if you changed a gate).
-// Usage: npm run find -- [--text word] [--stack TAG] [--property name] [--phase name] [--hook name]
+// Usage: npm run find -- [--text word] [--stack TAG] [--property name] [--group name] [--hook name]
+//                        [--runs ready|needs-tool|judgment|unclassified] [--concern name]
 //                        [--kind mechanical|judgment|hybrid] [--cost low|medium|high] [--status approved]
 //                        [--model small-local|mid|frontier] [--json]
 // Gates tagged ANY always match a --stack filter. --model hides gates marked as possibly redundant for that class.
@@ -29,8 +30,10 @@ const hits = index.gates.filter((g) => {
     if (!(t.includes(opt.stack.toUpperCase()) || t.includes("ANY") || t.includes("UNIVERSAL"))) return false;
   }
   if (opt.property && g.gsProperty !== opt.property) return false;
-  if (opt.phase && g.phase !== opt.phase) return false;
-  if (opt.hook && g.hook !== opt.hook) return false;
+  if (opt.group && g.group !== opt.group) return false;
+  if (opt.runs && g.runs !== opt.runs) return false;
+  if (opt.concern && g.concern !== opt.concern) return false;
+  if (opt.hook && ![g.hook].flat().includes(opt.hook)) return false;
   if (opt.kind && g.kind !== opt.kind) return false;
   if (opt.cost && g.cost !== opt.cost) return false;
   if (opt.status && g.status !== opt.status) return false;
@@ -40,6 +43,6 @@ const hits = index.gates.filter((g) => {
 
 if (opt.json) console.log(JSON.stringify(hits.map((g) => g.id)));
 else {
-  for (const g of hits) console.log(`${g.id}  [${g.gsProperty}, ${g.hook}${g.kind ? ", " + g.kind : ""}${g.cost ? ", cost " + g.cost : ""}]  ${g.title}`);
+  for (const g of hits) console.log(`${g.id}  [${g.gsProperty}, ${[g.hook].flat().join("+")}, ${g.runs}${g.kind ? ", " + g.kind : ""}${g.cost ? ", cost " + g.cost : ""}]  ${g.title}`);
   console.log(`\n${hits.length} of ${index.gateCount} gates`);
 }

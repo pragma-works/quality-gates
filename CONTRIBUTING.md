@@ -19,7 +19,8 @@ Anyone can propose a gate or improve one. Maintainers decide what is approved, a
 2. Fill the required fields. The check must be something a person or a tool can follow without interpretation. The pass criterion must be a yes or a no.
 3. Add `evidence`: one real failure this gate would have caught, written as a pattern. "It seems useful" is not evidence.
 4. Run `npm install` and then `npm run check`. It validates the file and rebuilds `index.json`.
-5. Open a pull request titled `gate: <id>`. The checks tell you what is missing.
+5. See whether a gate already covers it: `npm run overlap -- gates/<topic>/<id>.yaml`. If yours repeats, varies or is part of another, say so with `relation` (or add `--mark`) and send it anyway. The tool only proposes; a maintainer decides.
+6. Open a pull request titled `gate: <id>`. The checks tell you what is missing.
 
 No git? Open an [issue with the gate form](.github/ISSUE_TEMPLATE/propose-a-gate.yml) and a maintainer will turn it into a file.
 

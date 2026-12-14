@@ -1,6 +1,12 @@
 {
   "libraryVersion": "1.0.0",
   "gateCount": 103,
+  "runs": {
+    "unclassified": 37,
+    "judgment": 11,
+    "needs-tool": 19,
+    "ready": 36
+  },
   "tags": [
     "ACADEMIC-PAPER",
     "ANTI-DRIFT",
@@ -111,7 +117,9 @@
         "project-type": [
           "SIMULATION"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "unclassified"
     },
     {
       "id": "adr-files-emitted",
@@ -136,7 +144,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "docs-and-governance",
+      "runs": "judgment"
     },
     {
       "id": "api-error-envelope-resource-scoped",
@@ -167,7 +177,9 @@
         "project-type": [
           "API"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "api-nullable-field-coercion",
@@ -198,7 +210,9 @@
         "project-type": [
           "API"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "atomic-component-structure",
@@ -229,7 +243,9 @@
           "WEB-REACT",
           "WEB-NEXT"
         ]
-      }
+      },
+      "group": "interface",
+      "runs": "needs-tool"
     },
     {
       "id": "audit-log-on-pii-access",
@@ -277,7 +293,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "security",
+      "runs": "needs-tool"
     },
     {
       "id": "bootstrap-bypass-detection",
@@ -306,7 +324,9 @@
         "concept": [
           "STATE-MACHINE"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "cae-version-parity",
@@ -340,7 +360,9 @@
           "INFRA",
           "API"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "needs-tool"
     },
     {
       "id": "claim-scope-calibration",
@@ -365,7 +387,9 @@
         "domain": [
           "ACADEMIC-PAPER"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "judgment"
     },
     {
       "id": "codeseeker-duplicate-detection",
@@ -408,7 +432,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "needs-tool"
     },
     {
       "id": "codeseeker-orphan-detection",
@@ -451,7 +477,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "needs-tool"
     },
     {
       "id": "codeseeker-semantic-search-before-grep",
@@ -494,7 +522,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "needs-tool"
     },
     {
       "id": "conflict-of-interest-disclosure",
@@ -519,7 +549,9 @@
         "domain": [
           "ACADEMIC-PAPER"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "judgment"
     },
     {
       "id": "container-image-no-critical-cve",
@@ -549,7 +581,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "security",
+      "runs": "ready"
     },
     {
       "id": "content-security-policy-set",
@@ -580,6 +614,7 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
+      "concern": "http-security-headers",
       "path": "gates/security/content-security-policy-set.yaml",
       "facets": {
         "project-type": [
@@ -593,7 +628,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "security",
+      "runs": "needs-tool"
     },
     {
       "id": "contract-tests-against-live-env",
@@ -625,7 +662,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "conventional-commits",
@@ -634,7 +673,7 @@
       "category": "universal",
       "gsProperty": "auditable",
       "phase": "development",
-      "hook": "pre-commit",
+      "hook": "commit-msg",
       "implementation": "cli",
       "check": "Run: echo \"$1\" | grep -Eq '^(feat|fix|refactor|docs|test|chore|perf|ci)(\\(.+\\))?: .{1,72}$' || exit 1",
       "command": "echo \"$1\" | grep -Eq '^(feat|fix|refactor|docs|test|chore|perf|ci)(\\(.+\\))?: .{1,72}$' || exit 1",
@@ -651,7 +690,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "docs-and-governance",
+      "runs": "ready"
     },
     {
       "id": "coverage-threshold-80",
@@ -683,7 +724,9 @@
         "tool": [
           "JEST"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "cyclomatic-complexity-max-10",
@@ -708,7 +751,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "db-migrations-reversible",
@@ -738,7 +783,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "ready"
     },
     {
       "id": "dependency-audit",
@@ -759,12 +806,15 @@
       "status": "approved",
       "approvedAt": "2026-03-01",
       "contributor": "jghiringhelli",
+      "concern": "dependency-vulnerabilities",
       "path": "gates/universal/dependency-audit.yaml",
       "facets": {
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "security",
+      "runs": "unclassified"
     },
     {
       "id": "design-doc-required",
@@ -825,7 +875,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "docs-and-governance",
+      "runs": "needs-tool"
     },
     {
       "id": "design-token-enforcement",
@@ -860,7 +912,9 @@
         "project-type": [
           "WEB-STATIC"
         ]
-      }
+      },
+      "group": "interface",
+      "runs": "needs-tool"
     },
     {
       "id": "doc-cascade-required",
@@ -946,7 +1000,9 @@
           "ANTI-DRIFT",
           "CASCADE"
         ]
-      }
+      },
+      "group": "docs-and-governance",
+      "runs": "unclassified"
     },
     {
       "id": "docker-compose-defined",
@@ -972,7 +1028,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "ready"
     },
     {
       "id": "docker-container-reuse",
@@ -1015,7 +1073,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "needs-tool"
     },
     {
       "id": "docker-service-boundaries",
@@ -1045,7 +1105,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "ready"
     },
     {
       "id": "env-vars-documented",
@@ -1071,7 +1133,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "ready"
     },
     {
       "id": "environment-variables-config",
@@ -1096,7 +1160,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "judgment"
     },
     {
       "id": "experimental-design-standards",
@@ -1121,7 +1187,9 @@
         "domain": [
           "ACADEMIC-PAPER"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "judgment"
     },
     {
       "id": "extension-manifest-committed",
@@ -1147,7 +1215,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "ready"
     },
     {
       "id": "external-render-snapshot",
@@ -1177,7 +1247,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "file-length-max-300",
@@ -1209,7 +1281,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "findmany-deterministic-order",
@@ -1239,7 +1313,9 @@
         "project-type": [
           "API"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "function-length-max-50",
@@ -1302,7 +1378,9 @@
         "tool": [
           "ESLINT"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "health-endpoint-responds",
@@ -1332,7 +1410,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "ready"
     },
     {
       "id": "human-judgment-required",
@@ -1425,7 +1505,9 @@
           "HUMAN-IN-THE-LOOP",
           "BRANCH-PROTECTION"
         ]
-      }
+      },
+      "group": "docs-and-governance",
+      "runs": "judgment"
     },
     {
       "id": "hurl-contract-tests-pass",
@@ -1455,7 +1537,9 @@
         "project-type": [
           "API"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "internal-consistency",
@@ -1480,7 +1564,9 @@
         "domain": [
           "ACADEMIC-PAPER"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "judgment"
     },
     {
       "id": "jest-no-failed-tests",
@@ -1512,7 +1598,9 @@
         "tool": [
           "JEST"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "jsdoc-public-functions",
@@ -1540,7 +1628,9 @@
           "TYPESCRIPT",
           "JAVASCRIPT"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "llm-output-replay-fixture",
@@ -1572,7 +1662,9 @@
           "ML",
           "DATA-PIPELINE"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "lp-range-entry-guard",
@@ -1601,7 +1693,9 @@
         "project-type": [
           "SIMULATION"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "unclassified"
     },
     {
       "id": "lte-anonymized-data",
@@ -1647,7 +1741,9 @@
           "HIPAA",
           "SOC2"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "needs-tool"
     },
     {
       "id": "lte-ephemeral-infra",
@@ -1679,7 +1775,9 @@
         "project-type": [
           "INFRA"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "needs-tool"
     },
     {
       "id": "max-function-parameters",
@@ -1711,7 +1809,9 @@
         "tool": [
           "ESLINT"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "monetary-precision-no-float",
@@ -1738,7 +1838,9 @@
           "FINTECH",
           "WEB3"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "unclassified"
     },
     {
       "id": "mutation-idempotency-declared",
@@ -1768,7 +1870,9 @@
         "project-type": [
           "API"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "mutation-score-threshold",
@@ -1792,6 +1896,12 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
+      "concern": "mutation-score",
+      "relation": {
+        "type": "variantOf",
+        "target": "mutation-testing",
+        "note": "The thresholds differ (65 on pull requests, 80 before release); decide whether they are one gate with a parameter."
+      },
       "path": "gates/test-quality/mutation-score-threshold.yaml",
       "facets": {
         "language": [
@@ -1804,7 +1914,9 @@
         "concept": [
           "MUTATION-TESTING"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "mutation-testing",
@@ -1824,12 +1936,15 @@
       "status": "approved",
       "approvedAt": "2026-03-01",
       "contributor": "jghiringhelli",
+      "concern": "mutation-score",
       "path": "gates/universal/mutation-testing.yaml",
       "facets": {
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "nextjs-api-routes-covered",
@@ -1858,7 +1973,9 @@
         "project-type": [
           "API"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "nextjs-build-passes",
@@ -1883,7 +2000,9 @@
         "framework": [
           "WEB-NEXT"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "unclassified"
     },
     {
       "id": "nextjs-bundle-size-budget",
@@ -1908,7 +2027,9 @@
         "framework": [
           "WEB-NEXT"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "nextjs-no-raw-img",
@@ -1933,7 +2054,9 @@
         "framework": [
           "WEB-NEXT"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "no-any-type",
@@ -1959,7 +2082,9 @@
         "language": [
           "TYPESCRIPT"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "no-circular-dependencies",
@@ -1985,7 +2110,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "no-console-log-production",
@@ -2017,7 +2144,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "no-cross-tier-urls",
@@ -2055,7 +2184,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "needs-tool"
     },
     {
       "id": "no-debug-routes-in-production",
@@ -2087,7 +2218,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "security",
+      "runs": "ready"
     },
     {
       "id": "no-direct-db-in-routes",
@@ -2129,7 +2262,9 @@
           "EXPRESS",
           "FASTIFY"
         ]
-      }
+      },
+      "group": "interface",
+      "runs": "ready"
     },
     {
       "id": "no-duplicate-string-literals",
@@ -2160,7 +2295,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "no-duplicated-code-in-diff",
@@ -2196,7 +2333,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "no-hardcoded-secrets",
@@ -2252,7 +2391,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "security",
+      "runs": "ready"
     },
     {
       "id": "no-localhost-hardcoded",
@@ -2278,7 +2419,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "ready"
     },
     {
       "id": "no-prod-relay-in-nonprod",
@@ -2316,7 +2459,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "needs-tool"
     },
     {
       "id": "no-redundant-deploy-pipelines",
@@ -2342,7 +2487,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "ready"
     },
     {
       "id": "no-unused-exports-dead-code",
@@ -2374,7 +2521,9 @@
         "runtime": [
           "NODE"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "node-esm-cjs-safe-imports",
@@ -2408,7 +2557,9 @@
           "API",
           "LIBRARY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "unclassified"
     },
     {
       "id": "notation-audit",
@@ -2433,7 +2584,9 @@
         "domain": [
           "ACADEMIC-PAPER"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "judgment"
     },
     {
       "id": "npm-audit-no-high-cve",
@@ -2457,6 +2610,11 @@
       "generalizable": false,
       "status": "approved",
       "contributor": "jghiringhelli",
+      "concern": "dependency-vulnerabilities",
+      "relation": {
+        "type": "variantOf",
+        "target": "dependency-audit"
+      },
       "path": "gates/security/npm-audit-no-high-cve.yaml",
       "facets": {
         "runtime": [
@@ -2469,7 +2627,9 @@
           "JAVASCRIPT",
           "TYPESCRIPT"
         ]
-      }
+      },
+      "group": "security",
+      "runs": "ready"
     },
     {
       "id": "optimizer-journal-versioning",
@@ -2498,7 +2658,9 @@
         "project-type": [
           "SIMULATION"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "owasp-l1-static",
@@ -2524,7 +2686,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "security",
+      "runs": "unclassified"
     },
     {
       "id": "package-manager-check-before-install",
@@ -2555,7 +2719,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "judgment"
     },
     {
       "id": "pii-masking-in-logs",
@@ -2603,7 +2769,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "security",
+      "runs": "needs-tool"
     },
     {
       "id": "playwright-ui-smoke-test",
@@ -2638,7 +2806,9 @@
           "WEB-STATIC",
           "API"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "unclassified"
     },
     {
       "id": "pnl-decomposition",
@@ -2667,7 +2837,9 @@
         "project-type": [
           "SIMULATION"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "unclassified"
     },
     {
       "id": "prd-change-control",
@@ -2703,7 +2875,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "needs-tool"
     },
     {
       "id": "private-key-log-prevention",
@@ -2730,7 +2904,9 @@
           "FINTECH",
           "WEB3"
         ]
-      }
+      },
+      "group": "security",
+      "runs": "unclassified"
     },
     {
       "id": "python-dependencies-pinned",
@@ -2760,7 +2936,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "ready"
     },
     {
       "id": "react-accessibility-axe",
@@ -2787,7 +2965,9 @@
           "WEB-REACT",
           "WEB-NEXT"
         ]
-      }
+      },
+      "group": "interface",
+      "runs": "unclassified"
     },
     {
       "id": "react-component-types-required",
@@ -2814,7 +2994,9 @@
           "WEB-REACT",
           "WEB-NEXT"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "react-no-direct-dom",
@@ -2841,7 +3023,9 @@
           "WEB-REACT",
           "WEB-NEXT"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "readme-setup-section",
@@ -2867,7 +3051,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "docs-and-governance",
+      "runs": "ready"
     },
     {
       "id": "register-consistency",
@@ -2893,7 +3079,9 @@
         "domain": [
           "ACADEMIC-PAPER"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "ready"
     },
     {
       "id": "regression-fixture-on-bugfix",
@@ -2923,7 +3111,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "responsive-strategy-adr",
@@ -2958,7 +3148,9 @@
         "project-type": [
           "WEB-STATIC"
         ]
-      }
+      },
+      "group": "interface",
+      "runs": "needs-tool"
     },
     {
       "id": "rollback-plan-documented",
@@ -2984,7 +3176,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "ready"
     },
     {
       "id": "runtime-version-pinned",
@@ -3010,7 +3204,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "ready"
     },
     {
       "id": "security-headers-present",
@@ -3039,6 +3235,7 @@
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
+      "concern": "http-security-headers",
       "path": "gates/security/security-headers-present.yaml",
       "facets": {
         "project-type": [
@@ -3048,7 +3245,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "security",
+      "runs": "needs-tool"
     },
     {
       "id": "simulation-engine-health",
@@ -3077,7 +3276,9 @@
         "project-type": [
           "SIMULATION"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "unclassified"
     },
     {
       "id": "simulation-lp-fee-nonzero",
@@ -3106,7 +3307,9 @@
         "project-type": [
           "SIMULATION"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "unclassified"
     },
     {
       "id": "smoke-test-passes",
@@ -3132,7 +3335,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "ready"
     },
     {
       "id": "sonarqube-quality-gate-ok",
@@ -3163,7 +3368,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "spec-response-field-asserted",
@@ -3193,7 +3400,9 @@
         "project-type": [
           "API"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "state-direct-mutation-prevention",
@@ -3222,7 +3431,9 @@
         "concept": [
           "STATE-MACHINE"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "unclassified"
     },
     {
       "id": "tls-enforced",
@@ -3248,7 +3459,9 @@
         "scope": [
           "ANY"
         ]
-      }
+      },
+      "group": "security",
+      "runs": "ready"
     },
     {
       "id": "tsc-no-emit-exits-zero",
@@ -3274,7 +3487,9 @@
         "language": [
           "TYPESCRIPT"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "typescript-strict-mode",
@@ -3300,7 +3515,9 @@
         "language": [
           "TYPESCRIPT"
         ]
-      }
+      },
+      "group": "code-and-tests",
+      "runs": "ready"
     },
     {
       "id": "ux-pattern-docs-present",
@@ -3335,7 +3552,9 @@
         "project-type": [
           "WEB-STATIC"
         ]
-      }
+      },
+      "group": "interface",
+      "runs": "judgment"
     },
     {
       "id": "vocabulary-stability",
@@ -3360,7 +3579,9 @@
         "domain": [
           "ACADEMIC-PAPER"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "judgment"
     },
     {
       "id": "vol-unit-confusion",
@@ -3389,7 +3610,9 @@
         "project-type": [
           "SIMULATION"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "unclassified"
     },
     {
       "id": "vscode-extension-deduplication",
@@ -3432,7 +3655,9 @@
         "scope": [
           "UNIVERSAL"
         ]
-      }
+      },
+      "group": "delivery-and-environment",
+      "runs": "needs-tool"
     },
     {
       "id": "walk-forward-validation",
@@ -3461,7 +3686,9 @@
         "project-type": [
           "SIMULATION"
         ]
-      }
+      },
+      "group": "domains",
+      "runs": "unclassified"
     }
   ]
 }

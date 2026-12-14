@@ -1,0 +1,14 @@
+# What a gate is about. Many gates point to one concern; that is how overlap stays visible.
+field: concern
+description: What a gate is about. Open table; a new value is accepted with a warning and curated later.
+curated: false
+values:
+  - id: mutation-score
+    definition: The tests notice faults planted in the code.
+    status: active
+  - id: dependency-vulnerabilities
+    definition: Third-party code with known vulnerabilities does not get in.
+    status: active
+  - id: http-security-headers
+    definition: A public service sends the headers that protect its visitors.
+    status: active

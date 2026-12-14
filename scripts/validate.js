@@ -44,14 +44,18 @@ for (const f of readdirSync(join(ROOT, "taxonomies")).filter((x) => x.endsWith("
   }
   TAX[basename(f, ".yaml")] = new Map(t.values.map((v) => [v.id, v]));
 }
+// Open lists: a new value is a warning, so a team never waits for approval to label its stack.
+const OPEN = new Set(["tag", "concern"]);
 function checkTax(rel, taxName, value, field) {
   const e = TAX[taxName].get(value);
-  if (!e) errors.push(`${rel}: ${field} "${value}" is not in taxonomies/${taxName}.yaml (add it there with a definition, or use an existing value)`);
+  if (!e && OPEN.has(taxName)) warnings.push(`${rel}: new ${field} "${value}"; a maintainer will add it to taxonomies/${taxName}.yaml or map it`);
+  else if (!e) errors.push(`${rel}: ${field} "${value}" is not in taxonomies/${taxName}.yaml (add it there with a definition, or use an existing value)`);
   else if (e.status === "deprecated") warnings.push(`${rel}: ${field} "${value}" is deprecated${e.replacedBy ? "; use " + e.replacedBy : ""}`);
 }
 
 const files = [...walk(join(ROOT, "gates")), ...walk(join(ROOT, "domains"))];
-const errors = [], warnings = [], ids = new Map();
+const errors = [], warnings = [], ids = new Map(), relations = new Map();
+let unclassified = 0;
 
 for (const f of files) {
   const rel = relative(ROOT, f).split(sep).join("/");
@@ -63,8 +67,10 @@ for (const f of files) {
     continue;
   }
   checkTax(rel, "gs-property", g.gsProperty, "gsProperty");
-  checkTax(rel, "phase", g.phase, "phase");
-  checkTax(rel, "hook", g.hook, "hook");
+  if (g.phase) checkTax(rel, "phase", g.phase, "phase");
+  for (const h of [g.hook].flat()) checkTax(rel, "hook", h, "hook");
+  if (g.concern) checkTax(rel, "concern", g.concern, "concern");
+  if (g.relation) relations.set(g.id, { rel, ...g.relation, status: g.status });
   checkTax(rel, "status", g.status, "status");
   checkTax(rel, "topic", g.category, "category");
   if (g.implementation) checkTax(rel, "implementation", g.implementation, "implementation");
@@ -79,6 +85,7 @@ for (const f of files) {
     if (ma.evidence) checkTax(rel, "evidence-level", ma.evidence, "modelApplicability.evidence");
     if (ma.evidence === "observed" && !ma.basis) errors.push(`${rel}: modelApplicability.evidence is "observed" but basis is empty`);
   }
+  if (!g.kind && !g.command && !g.implementation) unclassified++;
   if (basename(f, ".yaml") !== g.id) errors.push(`${rel}: file name must equal id "${g.id}"`);
   if (ids.has(g.id)) errors.push(`${rel}: id "${g.id}" is also used in ${ids.get(g.id)}`);
   ids.set(g.id, rel);
@@ -93,6 +100,16 @@ for (const f of files) {
   } catch { /* reported above */ }
 }
 
+for (const [id, r] of relations) {
+  if (!ids.has(r.target)) errors.push(`${r.rel}: relation target "${r.target}" does not exist`);
+  if (r.type === "duplicateOf" && r.status === "approved") warnings.push(`${r.rel}: approved but marked as a duplicate; merge it or deprecate it`);
+  const seen = new Set([id]);
+  for (let t = r.target; t; t = relations.get(t)?.target) {
+    if (seen.has(t)) { errors.push(`${r.rel}: relation loops back to "${t}"`); break; }
+    seen.add(t);
+  }
+}
+if (unclassified) warnings.push(`${unclassified} gates do not say whether they run alone or need judgment (no command, implementation or kind)`);
 for (const w of warnings) console.warn(`warning: ${w}`);
 if (errors.length) {
   for (const e of errors) console.error(`error: ${e}`);

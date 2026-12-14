@@ -27,6 +27,15 @@ values:
   - id: post-run
     definition: After a run of a simulation or job finishes.
     status: active
+  - id: agent-session
+    definition: While the assistant works, before it commits or ends the session.
+    status: active
+  - id: scheduled
+    definition: On a timer, for example a nightly evaluation.
+    status: active
+  - id: manual
+    definition: Run on demand, for example to save CI cost.
+    status: active
   - id: close-cycle
     definition: At the end of a work cycle, when the assistant closes its task.
     status: active

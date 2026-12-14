@@ -45,3 +45,4 @@ evidence: >
 status: approved
 approvedAt: "2026-06-11"
 contributor: jghiringhelli
+concern: http-security-headers

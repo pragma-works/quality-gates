@@ -27,3 +27,8 @@ blocking: true
 generalizable: false
 status: approved
 contributor: jghiringhelli
+concern: mutation-score
+relation:
+  type: variantOf
+  target: mutation-testing
+  note: The thresholds differ (65 on pull requests, 80 before release); decide whether they are one gate with a parameter.

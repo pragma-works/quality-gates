@@ -7,8 +7,9 @@ description: >
   One paragraph. What it checks and why it matters. A reader should know exactly what passes and what fails.
 category: security              # the topic; use the folder name
 gsProperty: verifiable          # self-describing | bounded | verifiable | defended | auditable | composable | executable
-phase: development              # development | pre-commit | integration | pre-release | deployment | continuous
-hook: pre-commit                # pre-commit | commit-msg | pre-push | pull-request | pre-release | release | post-deploy | post-run | close-cycle
+hook: pre-commit                # recommended moment, one or a list: agent-session | pre-commit | commit-msg | pre-push | pull-request | pre-release | release | post-deploy | scheduled | manual | post-run | close-cycle
+# concern: http-security-headers  # what the gate is about; many gates can share it (taxonomies/concern.yaml)
+# relation: { type: variantOf, target: other-gate-id }   # duplicateOf | variantOf | partOf
 implementation: cli             # cli | logic | mcp | process | tooled
 check: >
   Steps a person or a tool can follow without interpretation.

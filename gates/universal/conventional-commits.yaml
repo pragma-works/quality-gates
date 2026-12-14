@@ -9,7 +9,7 @@ description: >-
 category: universal
 gsProperty: auditable
 phase: development
-hook: pre-commit
+hook: commit-msg
 implementation: cli
 check: >-
   Run: echo "$1" | grep -Eq '^(feat|fix|refactor|docs|test|chore|perf|ci)(\(.+\))?: .{1,72}$' ||

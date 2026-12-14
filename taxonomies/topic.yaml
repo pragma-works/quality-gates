@@ -4,74 +4,98 @@ description: The topic of a gate; equal to its folder under gates/ (or the domai
 curated: true
 values:
   - id: accessibility
+    group: interface
     definition: Usable by people with disabilities.
     status: active
   - id: api-contracts
+    group: code-and-tests
     definition: The interface of a service matches its documented contract.
     status: active
   - id: build-correctness
+    group: delivery-and-environment
     definition: The project builds and its build output is correct.
     status: active
   - id: code-quality
+    group: code-and-tests
     definition: Size, complexity, duplication and clarity of code.
     status: active
   - id: component-architecture
+    group: interface
     definition: Structure and boundaries between components.
     status: active
   - id: data-pipeline
+    group: code-and-tests
     definition: Correctness of data processing jobs.
     status: active
   - id: deployment
+    group: delivery-and-environment
     definition: Putting a release into an environment safely.
     status: active
   - id: deployment-verification
+    group: delivery-and-environment
     definition: Checking that a deployed system behaves as expected.
     status: active
   - id: design-system
+    group: interface
     definition: Consistency with the project's design tokens and components.
     status: active
   - id: documentation
+    group: docs-and-governance
     definition: Documents exist, are current and agree with the code.
     status: active
   - id: environment-hygiene
+    group: delivery-and-environment
     definition: 'Reproducible setup: pinned versions, ignored files, no stray state.'
     status: active
   - id: financial-invariants
+    group: domains
     definition: Rules a financial system must never break.
     status: active
   - id: governance
+    group: docs-and-governance
     definition: Who may approve and merge, and under what conditions.
     status: active
   - id: operational-security
+    group: security
     definition: Security of how the system is run, not of its code.
     status: active
   - id: performance
+    group: code-and-tests
     definition: Speed and resource use stay within stated limits.
     status: active
   - id: research-writing
+    group: domains
     definition: Rigor of academic or technical writing.
     status: active
   - id: responsive-design
+    group: interface
     definition: Works across screen sizes.
     status: active
   - id: security
+    group: security
     definition: Protection of data, credentials and access.
     status: active
   - id: simulation-integrity
+    group: domains
     definition: A simulation's results can be trusted.
     status: active
   - id: state-machine-correctness
+    group: code-and-tests
     definition: States and transitions behave as specified.
     status: active
   - id: test-quality
+    group: code-and-tests
     definition: Tests are meaningful, not just present.
     status: active
   - id: type-safety
+    group: code-and-tests
     definition: Static types are used and enforced.
     status: active
   - id: ux-consistency
+    group: interface
     definition: User-interface behaviour is consistent.
     status: active
   - id: universal
+    group: docs-and-governance
     definition: Applies to every project; kept for the few gates with no better topic.
     status: active

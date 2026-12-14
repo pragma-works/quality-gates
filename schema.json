@@ -10,7 +10,6 @@
     "description",
     "category",
     "gsProperty",
-    "phase",
     "hook",
     "check",
     "passCriterion",
@@ -42,11 +41,23 @@
     },
     "phase": {
       "type": "string",
-      "description": "Value must exist in taxonomies/phase.yaml."
+      "description": "Deprecated: it rarely differs from what hook already says. Value must exist in taxonomies/phase.yaml."
     },
     "hook": {
-      "type": "string",
-      "description": "Value must exist in taxonomies/hook.yaml."
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      ],
+      "description": "When the check is recommended to run; one value or a list. Values in taxonomies/hook.yaml. Each project decides where it runs it."
     },
     "implementation": {
       "type": "string",
@@ -229,7 +240,7 @@
         "type": "string",
         "pattern": "^https?://"
       },
-      "description": "Links to documentation for the tools or rules involved."
+      "description": "Deprecated: no consumer reads it. Links to documentation for the tools or rules involved."
     },
     "source": {
       "enum": [
@@ -237,12 +248,12 @@
         "contributed",
         "maintainers"
       ],
-      "description": "Where the gate came from: the older registry, a contributor, or the maintainers."
+      "description": "Deprecated: no consumer reads it. Where the gate came from: the older registry, a contributor, or the maintainers."
     },
     "addedAt": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}Z)?$",
-      "description": "Date the gate entered the library."
+      "description": "Deprecated: no consumer reads it. Date the gate entered the library."
     },
     "severity": {
       "enum": [
@@ -250,10 +261,10 @@
         "warning",
         "error"
       ],
-      "description": "How the failure is reported."
+      "description": "Deprecated: no consumer reads it. How the failure is reported."
     },
     "checkSpec": {
-      "description": "Structured form of the check for tools. Either one object with a type, or a list of probes.",
+      "description": "Deprecated: no consumer reads it. Structured form of the check for tools. Either one object with a type, or a list of probes.",
       "oneOf": [
         {
           "type": "object",
@@ -331,7 +342,7 @@
     },
     "layers": {
       "type": "array",
-      "description": "GS levels the gate belongs to.",
+      "description": "Deprecated: no consumer reads it. GS levels the gate belongs to.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -361,7 +372,7 @@
     "convergence": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Five yes/no properties of a good gate.",
+      "description": "Deprecated: no consumer reads it. Five yes/no properties of a good gate.",
       "properties": {
         "prescriptive": {
           "type": "boolean"
@@ -475,6 +486,34 @@
     "retirementTest": {
       "type": "string",
       "description": "How to find out if the gate is still needed: run a set of tasks with the gate off and count what it would have caught."
+    },
+    "concern": {
+      "type": "string",
+      "description": "The one thing this gate is about. Many gates can share a concern. Listed in taxonomies/concern.yaml."
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "duplicateOf",
+            "variantOf",
+            "partOf"
+          ]
+        },
+        "target": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "description": "At most one link to a broader or equivalent gate."
     }
   }
 }

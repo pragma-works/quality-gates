@@ -32,6 +32,16 @@ for (const g of gates) {
   for (const t of g.tags || []) (facets[tagFacets[t] || "other"] ||= []).push(t);
   g.facets = facets;
 }
-const index = { libraryVersion: pkg.version, gateCount: gates.length, tags, tagFacets, gates };
+const topics = yaml.load(readFileSync(join(ROOT, "taxonomies", "topic.yaml"), "utf8")).values;
+const groupOf = Object.fromEntries(topics.map((t) => [t.id, t.group]));
+// runs says who decides: a shipped command, a tool to wire, a person, or not stated yet.
+for (const g of gates) {
+  g.group = groupOf[g.category] || "other";
+  g.runs = g.kind === "judgment" || (!g.kind && g.implementation === "process") ? "judgment"
+    : g.command ? "ready" : g.implementation || g.kind ? "needs-tool" : "unclassified";
+}
+const runs = {};
+for (const g of gates) runs[g.runs] = (runs[g.runs] || 0) + 1;
+const index = { libraryVersion: pkg.version, gateCount: gates.length, runs, tags, tagFacets, gates };
 writeFileSync(join(ROOT, "index.json"), JSON.stringify(index, null, 2) + "\n");
 console.log(`index.json written: ${gates.length} gates, ${tags.length} tags`);

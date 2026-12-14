@@ -22,3 +22,7 @@ blocking: true
 generalizable: false
 status: approved
 contributor: jghiringhelli
+concern: dependency-vulnerabilities
+relation:
+  type: variantOf
+  target: dependency-audit
