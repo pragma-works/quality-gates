@@ -43,16 +43,14 @@
     <div><label for="hook">Runs at</label><select id="hook"><option value="">Any</option></select></div>
     <div><label for="kind">Kind</label><select id="kind"><option value="">Any</option><option>mechanical</option><option>judgment</option><option>hybrid</option></select></div>
     <div><label for="cost">Cost</label><select id="cost"><option value="">Any</option><option>low</option><option>medium</option><option>high</option></select></div>
-    <div><label for="model">Model class</label><select id="model"><option value="">Any</option><option value="small-local">small-local</option><option value="mid">mid</option><option value="frontier">frontier</option></select></div>
     <div><label for="status">Status</label><select id="status"><option value="">Any</option><option>approved</option><option>proposed</option></select></div>
   </div>
-  <p class="note">Model class hides gates marked as possibly redundant for that class. Those marks are hypotheses unless the gate says "observed".</p>
   <div id="count" aria-live="polite"></div>
   <div id="list"></div>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
-const FIELDS = ["stack","property","group","runs","hook","kind","cost","model","status"];
+const FIELDS = ["stack","property","group","runs","hook","kind","cost","status"];
 let GATES = [];
 
 function fillSelect(id, values) {
@@ -72,7 +70,6 @@ function matches(g, f) {
   if (f.kind && g.kind !== f.kind) return false;
   if (f.cost && g.cost !== f.cost) return false;
   if (f.status && g.status !== f.status) return false;
-  if (f.model && (g.modelApplicability?.mayBeRedundantFor||[]).includes(f.model)) return false;
   return true;
 }
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -85,15 +82,6 @@ function card(g) {
   const chips = el("div", "chips");
   [g.gsProperty, g.group, ...[g.hook].flat(), g.runs, g.concern && ("concern " + g.concern), g.relation && (g.relation.type + " " + g.relation.target), g.cost && ("cost " + g.cost), g.status, ...(g.tags||[])].filter(Boolean).forEach((c) => chips.appendChild(el("span", "chip", c)));
   d.appendChild(chips);
-  const m = g.modelApplicability;
-  if (m) {
-    const parts = [];
-    if (m.recommendedFor) parts.push("Recommended for: " + m.recommendedFor.join(", "));
-    if (m.mayBeRedundantFor?.length) parts.push("May be redundant for: " + m.mayBeRedundantFor.join(", "));
-    if (m.evidence) parts.push("Evidence: " + m.evidence);
-    if (m.reviewBy) parts.push("Review by " + m.reviewBy);
-    d.appendChild(el("p", "note", parts.join(" · ")));
-  }
   if (g.command || g.agentGuidance) {
     const det = el("details"); det.appendChild(el("summary", null, "Check and notes for assistants"));
     if (g.command) det.appendChild(el("pre", null, g.command.trim()));

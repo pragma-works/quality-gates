@@ -11,8 +11,6 @@ Every field of a gate that takes a value from a list takes it from a table in th
 | `kind.yaml` | `kind` | no |
 | `cost.yaml` | `cost` | no |
 | `status.yaml` | `status` | no |
-| `evidence-level.yaml` | `modelApplicability.evidence` | no |
-| `model-class.yaml` | `modelApplicability.recommendedFor`, `mayBeRedundantFor` | yes |
 | `project-type.yaml` | `projectTypes` | yes |
 | `topic.yaml` | `category` | yes |
 | `tag.yaml` | `tags` (each with a `facet`) | yes |

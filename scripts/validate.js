@@ -79,13 +79,6 @@ for (const f of files) {
   if (g.cost) checkTax(rel, "cost", g.cost, "cost");
   for (const t of g.tags || []) checkTax(rel, "tag", t, "tag");
   for (const t of g.projectTypes || []) checkTax(rel, "project-type", t, "projectTypes");
-  const ma = g.modelApplicability;
-  if (ma) {
-    for (const t of ma.recommendedFor || []) checkTax(rel, "model-class", t, "modelApplicability.recommendedFor");
-    for (const t of ma.mayBeRedundantFor || []) checkTax(rel, "model-class", t, "modelApplicability.mayBeRedundantFor");
-    if (ma.evidence) checkTax(rel, "evidence-level", ma.evidence, "modelApplicability.evidence");
-    if (ma.evidence === "observed" && !ma.basis) errors.push(`${rel}: modelApplicability.evidence is "observed" but basis is empty`);
-  }
   for (const e of metricErrors(g)) errors.push(`${rel}: ${e}`);
   if (!g.kind && !g.command && !g.implementation) unclassified++;
   if (basename(f, ".yaml") !== g.id) errors.push(`${rel}: file name must equal id "${g.id}"`);

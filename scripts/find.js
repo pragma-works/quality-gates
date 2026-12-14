@@ -3,8 +3,8 @@
 // Usage: npm run find -- [--text word] [--stack TAG] [--property name] [--group name] [--hook name]
 //                        [--runs ready|needs-tool|judgment|unclassified] [--concern name]
 //                        [--kind mechanical|judgment|hybrid] [--cost low|medium|high] [--status approved]
-//                        [--model small-local|mid|frontier] [--json]
-// Gates tagged ANY always match a --stack filter. --model hides gates marked as possibly redundant for that class.
+//                        [--json]
+// Gates tagged ANY always match a --stack filter.
 import { readFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -37,7 +37,6 @@ const hits = index.gates.filter((g) => {
   if (opt.kind && g.kind !== opt.kind) return false;
   if (opt.cost && g.cost !== opt.cost) return false;
   if (opt.status && g.status !== opt.status) return false;
-  if (opt.model && (g.modelApplicability?.mayBeRedundantFor || []).includes(opt.model)) return false;
   return true;
 });
 

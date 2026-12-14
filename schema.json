@@ -436,53 +436,6 @@
         }
       }
     },
-    "modelApplicability": {
-      "type": "object",
-      "additionalProperties": false,
-      "description": "Which kinds of model the gate matters for. Model names change fast, so the main fields use capability classes; named models go in assessedWith with a date.",
-      "properties": {
-        "recommendedFor": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "uniqueItems": true,
-          "description": "Each value must exist in taxonomies/model-class.yaml."
-        },
-        "mayBeRedundantFor": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "uniqueItems": true,
-          "description": "Each value must exist in taxonomies/model-class.yaml."
-        },
-        "evidence": {
-          "type": "string",
-          "description": "Must exist in taxonomies/evidence-level.yaml."
-        },
-        "basis": {
-          "type": "string",
-          "description": "What the claim rests on: the run, the date, the sample; or why it is only a hypothesis."
-        },
-        "assessedWith": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "Named models and the month they were assessed, e.g. 'model-name (2026-12)'."
-        },
-        "lastReviewed": {
-          "type": "string",
-          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-        },
-        "reviewBy": {
-          "type": "string",
-          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-          "description": "Date by which the claim should be re-checked."
-        }
-      }
-    },
     "retirementTest": {
       "type": "string",
       "description": "How to find out if the gate is still needed: run a set of tasks with the gate off and count what it would have caught."
