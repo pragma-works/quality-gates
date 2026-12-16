@@ -4,8 +4,8 @@
   "runs": {
     "unclassified": 37,
     "judgment": 11,
-    "needs-tool": 19,
-    "ready": 36
+    "needs-tool": 24,
+    "ready": 31
   },
   "tags": [
     "ACADEMIC-PAPER",
@@ -679,7 +679,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "ready"
+      "runs": "needs-tool"
     },
     {
       "id": "conventional-commits",
@@ -816,7 +816,7 @@
         ]
       },
       "group": "delivery-and-environment",
-      "runs": "ready"
+      "runs": "needs-tool"
     },
     {
       "id": "dependency-audit",
@@ -1178,7 +1178,7 @@
         ]
       },
       "group": "delivery-and-environment",
-      "runs": "ready"
+      "runs": "needs-tool"
     },
     {
       "id": "environment-variables-config",
@@ -2291,7 +2291,7 @@
         ]
       },
       "group": "security",
-      "runs": "ready"
+      "runs": "needs-tool"
     },
     {
       "id": "no-direct-db-in-routes",
@@ -3427,7 +3427,7 @@
         ]
       },
       "group": "delivery-and-environment",
-      "runs": "ready"
+      "runs": "needs-tool"
     },
     {
       "id": "sonarqube-quality-gate-ok",

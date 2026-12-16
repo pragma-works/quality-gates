@@ -36,10 +36,11 @@ for (const g of gates) {
 const topics = yaml.load(readFileSync(join(ROOT, "taxonomies", "topic.yaml"), "utf8")).values;
 const groupOf = Object.fromEntries(topics.map((t) => [t.id, t.group]));
 // runs says who decides: a shipped command, a tool to wire, a person, or not stated yet.
+// A command that calls ./scripts/... needs a script the project must write, so it is not ready.
 for (const g of gates) {
   g.group = groupOf[g.category] || "other";
   g.runs = g.kind === "judgment" || (!g.kind && g.implementation === "process") ? "judgment"
-    : g.command ? "ready" : g.implementation || g.kind ? "needs-tool" : "unclassified";
+    : g.command && !/\.\/scripts\//.test(g.command) ? "ready" : g.implementation || g.kind ? "needs-tool" : "unclassified";
 }
 // command is runnable as published (recommended numbers); commandTemplate keeps the placeholders.
 for (const g of gates) {
@@ -57,14 +58,18 @@ const firstSentence = (t = "") => {
   const s = t.replace(/\s+/g, " ").trim().split(/(?<=\.)\s/)[0];
   return s.length > 160 ? s.slice(0, 157).trimEnd() + "..." : s;
 };
+const hookTable = yaml.load(readFileSync(join(ROOT, "taxonomies", "hook.yaml"), "utf8")).values;
 const slim = {
   libraryVersion: pkg.version,
   gateCount: gates.length,
-  note: "Choose from here, then read the gate file at path. Keep status approved unless the person asks for proposed. A gate tagged ANY or UNIVERSAL fits every stack.",
+  note: "Choose from here, then read the gate file at path before recommending it. Keep status approved unless the person asks for proposed. A gate tagged ANY or UNIVERSAL fits every stack. runs: ready = ships a command that runs as is; needs-tool = a tool or script must be set up; judgment = a person decides; unclassified = not stated yet, treat as needs-tool. A gate with relation is a variant or part of another; prefer the broader one unless the project uses the variant's tool.",
+  hooks: Object.fromEntries(hookTable.map((h) => [h.id, h.definition])),
+  tags,
   gates: gates.map((g) => ({
     id: g.id, summary: firstSentence(g.description), path: g.path, status: g.status,
-    property: g.gsProperty, group: g.group, tags: g.tags, hook: g.hook, runs: g.runs,
+    gsProperty: g.gsProperty, group: g.group, tags: g.tags, hook: g.hook, runs: g.runs,
     ...(g.kind && { kind: g.kind }), ...(g.concern && { concern: g.concern }),
+    ...(g.relation && { relation: `${g.relation.type}:${g.relation.target}` }),
     ...(g.metrics && { metrics: Object.fromEntries(g.metrics.map((m) => [m.name, m.recommended])) }),
   })),
 };
