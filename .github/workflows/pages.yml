@@ -22,6 +22,7 @@ jobs:
           mkdir -p _site
           cp site/index.html _site/index.html
           cp index.json _site/index.json
+          cp index-slim.json _site/index-slim.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

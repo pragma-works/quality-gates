@@ -7,7 +7,7 @@
   "scripts": {
     "validate": "node scripts/validate.js",
     "build": "node scripts/build-index.js",
-    "check": "node scripts/validate.js && node scripts/build-index.js && git diff --exit-code index.json",
+    "check": "node scripts/validate.js && node scripts/build-index.js && git diff --exit-code index.json index-slim.json",
     "find": "node scripts/find.js",
     "overlap": "node scripts/overlap.js",
     "gate": "node scripts/run-gate.js",

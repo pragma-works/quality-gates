@@ -51,4 +51,22 @@ const runs = {};
 for (const g of gates) runs[g.runs] = (runs[g.runs] || 0) + 1;
 const index = { libraryVersion: pkg.version, gateCount: gates.length, runs, tags, tagFacets, gates };
 writeFileSync(join(ROOT, "index.json"), JSON.stringify(index, null, 2) + "\n");
+
+// index-slim.json: what an assistant needs to choose gates (about 10k tokens). It then reads the one gate file at "path".
+const firstSentence = (t = "") => {
+  const s = t.replace(/\s+/g, " ").trim().split(/(?<=\.)\s/)[0];
+  return s.length > 160 ? s.slice(0, 157).trimEnd() + "..." : s;
+};
+const slim = {
+  libraryVersion: pkg.version,
+  gateCount: gates.length,
+  note: "Choose from here, then read the gate file at path. Keep status approved unless the person asks for proposed. A gate tagged ANY or UNIVERSAL fits every stack.",
+  gates: gates.map((g) => ({
+    id: g.id, summary: firstSentence(g.description), path: g.path, status: g.status,
+    property: g.gsProperty, group: g.group, tags: g.tags, hook: g.hook, runs: g.runs,
+    ...(g.kind && { kind: g.kind }), ...(g.concern && { concern: g.concern }),
+    ...(g.metrics && { metrics: Object.fromEntries(g.metrics.map((m) => [m.name, m.recommended])) }),
+  })),
+};
+writeFileSync(join(ROOT, "index-slim.json"), JSON.stringify(slim) + "\n");
 console.log(`index.json written: ${gates.length} gates, ${tags.length} tags`);
