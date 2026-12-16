@@ -17,3 +17,7 @@ jobs:
       - run: npm ci
       - name: Validate gates and check that index.json is current
         run: npm run check
+      - name: Tests (metrics, index)
+        run: npm test
+      - name: Tests (MCP server)
+        run: npm ci --prefix mcp && npm test --prefix mcp

@@ -66,3 +66,12 @@ The library has a version number (see [`CHANGELOG.md`](CHANGELOG.md) and the git
 ## License
 
 Gate texts: [CC BY 4.0](LICENSE). Scripts: [MIT](LICENSE-CODE).
+
+## For AI assistants: the MCP server
+
+`mcp/` holds a read-only [MCP](https://modelcontextprotocol.io) server with three tools: `gates_facets` (what you can filter by), `gates_search` (find gates that fit a project, each with when it fits) and `gates_get` (one gate in full, with the command filled in using the project's `gates.config.yaml`). It runs on your machine over stdio, sends nothing anywhere, and never runs a gate.
+
+```
+npm install --prefix mcp
+claude mcp add quality-gates -- node /absolute/path/to/quality-gates/mcp/server.js
+```
