@@ -29,5 +29,8 @@ tags:
   - FASTIFY
 blocking: true
 generalizable: false
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a Node or TypeScript API, such as Express or Fastify, keeps handlers in src/routes or src/controllers behind a service layer; the shipped command only detects Prisma calls, so adapt it for other clients."
 status: approved
 contributor: jghiringhelli

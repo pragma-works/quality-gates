@@ -39,6 +39,9 @@ impact: low
 confidence: high
 references:
   - https://github.com/jghiringhelli/codeseeker
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when CodeSeeker is installed as an MCP tool and a development cycle is closing; worth running where exports or modules may have no callers left and should be deleted, not commented out."
 status: proposed
 source: registry
 addedAt: "2026-03-19T20:00:00Z"

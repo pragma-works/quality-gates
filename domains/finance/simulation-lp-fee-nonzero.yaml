@@ -30,6 +30,9 @@ evidence: >
   crossed into the range, so zero fees accrued. The in-range percentage check would have caught this
   on the first post-run validation — in-range% was 0% for the entire 8,760-hour run, making the root
   cause immediately visible without manual inspection of the position bounds.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a simulation has liquidity provision enabled in its strategy config and reports fee income and in-range share, so a position stuck out of range does not go unnoticed; skip when LP is off."
 status: approved
 approvedAt: "2026-03-19"
 contributor: jghiringhelli

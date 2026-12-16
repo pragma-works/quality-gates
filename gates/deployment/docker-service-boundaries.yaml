@@ -26,5 +26,8 @@ tags:
   - ANY
 blocking: false
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a docker-compose.yml has application services whose depends_on entries point at generically named database services such as db, database or postgres, especially with several databases."
 status: approved
 contributor: jghiringhelli

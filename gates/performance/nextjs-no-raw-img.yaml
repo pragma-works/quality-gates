@@ -29,6 +29,9 @@ evidence: >
   image load) and missing WebP optimization. The next/image API is a drop-in replacement with
   identical usage. ESLint enforcement makes the rule invisible after initial adoption — it only
   fires when a developer writes a raw <img> tag, which is always a mistake in a Next.js project.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a Next.js project with ESLint renders images in components and may contain raw img elements instead of the next/image component; relies on the no-img-element lint rule."
 status: approved
 approvedAt: "2026-05-29"
 contributor: jghiringhelli

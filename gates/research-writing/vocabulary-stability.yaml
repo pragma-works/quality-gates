@@ -19,5 +19,8 @@ tags:
   - ACADEMIC-PAPER
 blocking: true
 generalizable: false
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when a paper defines technical terms or formula variables and later sections may use them with a shifted meaning, or measure a variable with a different proxy than the one defined."
 status: approved
 contributor: jghiringhelli

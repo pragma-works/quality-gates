@@ -33,6 +33,9 @@ evidence: >
   Load test environments provisioned for a performance sprint were left running for weeks after the
   sprint ended because no automated teardown existed. The environments held anonymized production
   data and accrued significant cost.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when gates.config.yaml declares an environment of class lte or marked ephemeral, or the project provisions temporary infrastructure with Terraform, Pulumi, Railway, Fly or Render and needs a teardown path."
 status: approved
 approvedAt: "2026-06-11"
 contributor: jghiringhelli

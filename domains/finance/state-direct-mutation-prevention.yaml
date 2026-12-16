@@ -35,6 +35,9 @@ evidence: >
   anti-pattern in setup — direct state assignment in fixtures masked the broken guard by never
   invoking it. The fix required both removing the direct assignment from source and replacing direct
   assignment in all test fixtures with proper factory methods.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when Python or TypeScript code implements a state machine with a trigger or _set_state method and guards, and other code or test fixtures might assign the state field directly."
 status: approved
 approvedAt: "2026-03-19"
 contributor: jghiringhelli

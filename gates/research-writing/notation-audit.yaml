@@ -19,5 +19,8 @@ tags:
   - ACADEMIC-PAPER
 blocking: true
 generalizable: false
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when a paper contains LaTeX or symbolic formulas, especially ones used for quantitative predictions or order-of-magnitude estimates that are not derived, cited or labeled as unfitted models."
 status: approved
 contributor: jghiringhelli

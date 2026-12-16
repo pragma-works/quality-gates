@@ -38,5 +38,8 @@ tags:
   - ANY
 blocking: false
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a repository has railway.toml, railway.json, vercel.json, fly.toml or render.yaml and also a .github/workflows directory, which may trigger duplicate or conflicting deployments on push."
 status: approved
 contributor: jghiringhelli

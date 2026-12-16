@@ -45,6 +45,9 @@ evidence: >
   database-level controls. Masking at the log boundary is standard (OWASP Logging Cheat Sheet) but
   easy to forget on a new log line. This gate exists because the deployment schema advertised a "PII
   logging gate" / "data masking gate" for containsPii environments while no such gate was wired.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when code writes logs in an environment that may hold personal data; look for logger, console or print calls that interpolate fields such as password, token, email or card number."
 status: approved
 approvedAt: "2026-06-11"
 contributor: jghiringhelli

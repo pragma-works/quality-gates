@@ -25,5 +25,8 @@ tags:
   - ESLINT
 blocking: true
 generalizable: false
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a JavaScript or TypeScript project runs ESLint and has functions or constructors with long positional parameter lists that would read better as a named parameter object."
 status: approved
 contributor: jghiringhelli

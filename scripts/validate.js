@@ -56,7 +56,7 @@ function checkTax(rel, taxName, value, field) {
 
 const files = [...walk(join(ROOT, "gates")), ...walk(join(ROOT, "domains"))];
 const errors = [], warnings = [], ids = new Map(), relations = new Map();
-let unclassified = 0;
+let unclassified = 0, noWhen = 0;
 
 for (const f of files) {
   const rel = relative(ROOT, f).split(sep).join("/");
@@ -81,6 +81,7 @@ for (const f of files) {
   for (const t of g.projectTypes || []) checkTax(rel, "project-type", t, "projectTypes");
   for (const e of metricErrors(g)) errors.push(`${rel}: ${e}`);
   if (!g.kind && !g.command && !g.implementation) unclassified++;
+  if (g.status === "approved" && !g.agentGuidance?.whenToApply) noWhen++;
   if (basename(f, ".yaml") !== g.id) errors.push(`${rel}: file name must equal id "${g.id}"`);
   if (ids.has(g.id)) errors.push(`${rel}: id "${g.id}" is also used in ${ids.get(g.id)}`);
   ids.set(g.id, rel);
@@ -104,6 +105,7 @@ for (const [id, r] of relations) {
     seen.add(t);
   }
 }
+if (noWhen) warnings.push(`${noWhen} approved gates have no agentGuidance.whenToApply ("Use when ..."), so an assistant cannot tell when they fit`);
 if (unclassified) warnings.push(`${unclassified} gates do not say whether they run alone or need judgment (no command, implementation or kind)`);
 for (const w of warnings) console.warn(`warning: ${w}`);
 if (errors.length) {

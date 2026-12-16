@@ -36,6 +36,9 @@ evidence: >
   but indistinguishable from valid ones without manual inspection. SHA tagging would have
   automatically invalidated all pre-fix journals on the next run, forcing a fresh optimization on
   the corrected engine.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when an optimizer (CMA-ES or Bayesian search) keeps journals between runs and records results in an audit store, so results from an older engine version must not be resumed or merged."
 status: approved
 approvedAt: "2026-03-19"
 contributor: jghiringhelli

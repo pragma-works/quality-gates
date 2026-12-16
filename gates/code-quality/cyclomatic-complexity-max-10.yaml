@@ -29,6 +29,9 @@ evidence: >
   particularly risky: the AI must track more conditional paths simultaneously and is more likely to
   miss edge cases. The threshold of 10 is the standard industry threshold (SonarQube default, ESLint
   default).
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a JavaScript or TypeScript project uses ESLint, or can add it, and has long branch-heavy functions that are hard to test completely; the complexity rule flags them."
 status: approved
 approvedAt: "2026-03-27"
 contributor: jghiringhelli

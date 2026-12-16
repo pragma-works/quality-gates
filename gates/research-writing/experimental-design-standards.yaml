@@ -20,5 +20,8 @@ tags:
   - ACADEMIC-PAPER
 blocking: true
 generalizable: false
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when a paper or report presents experimental results, especially if conditions were added after earlier runs or an AI model evaluates output produced by a similar AI model."
 status: approved
 contributor: jghiringhelli

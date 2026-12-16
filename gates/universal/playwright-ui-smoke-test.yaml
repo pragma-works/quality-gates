@@ -40,6 +40,9 @@ evidence: >
   matched the JS source code string 'Failed to load taxonomy.json' — triggering a false positive
   that masked the real check. Both bugs found and fixed before any user saw the page. Pattern holds:
   the gap between "tests pass" and "page works" is exactly what Playwright closes.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when a web UI is deployed to staging or production and needs a post-deploy Playwright check that the live page renders, its async data loads, and a full-page screenshot is saved as proof."
 status: approved
 approvedAt: "2026-03-19"
 contributor: jghiringhelli

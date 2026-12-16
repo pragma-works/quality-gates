@@ -2,9 +2,8 @@
   "libraryVersion": "1.0.0",
   "gateCount": 103,
   "runs": {
-    "unclassified": 37,
-    "judgment": 11,
-    "needs-tool": 24,
+    "needs-tool": 56,
+    "judgment": 16,
     "ready": 31
   },
   "tags": [
@@ -106,6 +105,10 @@
       ],
       "generalizable": false,
       "evidence": "Strategy ran 200 hours before liquidation. The health factor dropped to 1.03 over a 4-hour window — a gradual degradation that no aggregate post-run metric caught because the run appeared to complete normally (it liquidated at hour 200, not hour 204). A tick-level assertion at health_factor < 1.05 would have halted the run at hour 196, flagged the parameter set as unsafe, and prevented it from being accepted as a valid optimization result. The borrowing rate check would have separately caught a 48-hour window where debt existed but zero borrowing cost was recorded, inflating the PnL.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a simulation or backtest models AAVE collateral and debt tick by tick, so a run could drift toward liquidation or record debt while no borrowing cost is modeled."
+      },
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
@@ -119,7 +122,7 @@
         ]
       },
       "group": "domains",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "adr-files-emitted",
@@ -137,6 +140,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when a specification or README refers to Architecture Decision Records (for example 'see ADR-...') and each must exist as a committed file with context, options, decision and consequences."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/documentation/adr-files-emitted.yaml",
@@ -146,7 +153,7 @@
         ]
       },
       "group": "docs-and-governance",
-      "runs": "judgment"
+      "runs": "needs-tool"
     },
     {
       "id": "api-error-envelope-resource-scoped",
@@ -169,6 +176,10 @@
         "external_tool": "Hurl (gothinkster/realworld official contract suite)",
         "discovered_in": "GS Treatment v6 — spec gap, not implementation error"
       },
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when an API returns validation errors as JSON and contract tests expect them keyed by resource, as in the RealWorld (Conduit) spec; look for errors.body arrays and a formatError helper."
+      },
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
@@ -179,7 +190,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "api-nullable-field-coercion",
@@ -202,6 +213,10 @@
         "external_tool": "Hurl (gothinkster/realworld official contract suite)",
         "discovered_in": "GS Treatment v6"
       },
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when a schema declares optional string fields as nullable and PUT or PATCH handlers accept client input where an empty string could be stored instead of null at the service layer."
+      },
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
@@ -212,7 +227,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "atomic-component-structure",
@@ -234,6 +249,10 @@
       ],
       "generalizable": true,
       "evidence": "Flat component directories are the primary cause of \"component sprawl\" — AI assistants and developers create new components because the structure gives no signal about what already exists. Teams using enforced atomic design see 40-60% reduction in duplicate component creation and faster onboarding because new contributors can immediately understand the scope and reuse potential of any component.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a React or Next.js project keeps components under a components/ folder and wants Atomic Design subfolders; it checks only that files sit in a subfolder, not that the level is right."
+      },
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
@@ -275,6 +294,10 @@
       "confidence": "medium",
       "generalizable": true,
       "evidence": "Compliance regimes that permit holding PII (SOC2, HIPAA, PCI) require an access audit trail; its absence is a finding that blocks certification and cripples breach forensics. The control is invisible until an auditor or incident asks for it, so it is routinely deferred. This gate exists because the deployment schema advertised an \"audit logging gate\" for containsPii environments while no such gate was wired.\n",
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when an environment is flagged containsPii, or the data model has personal-data entities that repository or service code reads and writes, and no access audit trail exists yet."
+      },
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
@@ -295,7 +318,7 @@
         ]
       },
       "group": "security",
-      "runs": "needs-tool"
+      "runs": "judgment"
     },
     {
       "id": "bootstrap-bypass-detection",
@@ -313,6 +336,10 @@
       ],
       "generalizable": false,
       "evidence": "Recovery path pre-seeded AAVE collateral as part of crash reinstatement. _detect_positions() saw collateral > 0 and short-circuited to RUNNING state with no LP deployed and no hedge. The engine ran for 1 full year emitting zero trades and zero fee income. The bug passed all unit tests because the test fixtures used the same short-circuit: they set collateral > 0 to simulate RUNNING state, masking the fact that LP absence should have prevented that transition. Required test: assert _detect_positions() returns False when LP is missing even if collateral exists.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when a trading or LP engine has a state machine that resumes RUNNING after a crash through a position-detection function such as _detect_positions and a reinstatement path."
+      },
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
@@ -326,7 +353,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "cae-version-parity",
@@ -359,6 +386,10 @@
       "confidence": "high",
       "generalizable": true,
       "evidence": "A payment platform deployed a breaking change in the webhook signature algorithm to PRD but not CAE. A partner spent two days debugging their integration against CAE before discovering the environment mismatch. Version parity verification would have surfaced this immediately.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when gates.config.yaml declares both a cae and a prd environment with health endpoints, and customers test integrations on cae; run after a production deploy to confirm both report the same version."
+      },
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
@@ -388,6 +419,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when a research paper draft makes broad or general claims, such as that a method works in any domain, from a small case study, and extensions beyond the tested area need hedging or labeling as hypotheses."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/research-writing/claim-scope-calibration.yaml",
@@ -439,6 +474,10 @@
       "references": [
         "https://github.com/jghiringhelli/codeseeker"
       ],
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when CodeSeeker is installed as an MCP tool and the team closes work in development cycles; worth running where near-identical logic accumulates and starts to diverge."
+      },
       "status": "proposed",
       "source": "registry",
       "addedAt": "2026-03-19T20:00:00Z",
@@ -484,6 +523,10 @@
       "references": [
         "https://github.com/jghiringhelli/codeseeker"
       ],
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when CodeSeeker is installed as an MCP tool and a development cycle is closing; worth running where exports or modules may have no callers left and should be deleted, not commented out."
+      },
       "status": "proposed",
       "source": "registry",
       "addedAt": "2026-03-19T20:00:00Z",
@@ -529,6 +572,10 @@
       "references": [
         "https://github.com/jghiringhelli/codeseeker"
       ],
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when the CodeSeeker MCP server is configured in an AI session and the task involves finding existing utilities or patterns before writing new code or adding a dependency."
+      },
       "status": "proposed",
       "source": "registry",
       "addedAt": "2026-03-19T20:00:00Z",
@@ -539,7 +586,7 @@
         ]
       },
       "group": "delivery-and-environment",
-      "runs": "needs-tool"
+      "runs": "judgment"
     },
     {
       "id": "conflict-of-interest-disclosure",
@@ -557,6 +604,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when a paper's author has a relationship with a tool, product or organization central to its claims or used in all its case studies, and the disclosure may be missing or buried in the body."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/research-writing/conflict-of-interest-disclosure.yaml",
@@ -586,6 +637,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when the project builds a container image from a Dockerfile for deployment and a scanner such as Trivy, Grype or Docker Scout can run on that exact image before release."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/security/container-image-no-critical-cve.yaml",
@@ -626,6 +681,10 @@
       "confidence": "medium",
       "generalizable": true,
       "evidence": "CSP is the most effective defense-in-depth control against reflected and stored XSS, but is frequently shipped either absent or as an ineffective wildcard because a permissive policy \"works\" in the browser without warning. This gate exists because the deployment schema advertised a \"CSP gate\" for externallyAccessible environments while no such gate was wired.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when a service that serves browser content is reachable from the public internet and sets headers through middleware such as helmet or a reverse proxy; check whether a CSP exists and how permissive it is."
+      },
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
@@ -666,6 +725,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when the project has a committed contract suite (Hurl, Newman or Pact) and a staging or release-candidate environment reachable by URL, driven by a script that accepts DEPLOY_URL."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/api-contracts/contract-tests-against-live-env.yaml",
@@ -698,6 +761,10 @@
       ],
       "blocking": false,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a repository has a commit-msg hook or CI step and wants every commit message in type(scope): description form, particularly where AI agents write many of the commits."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/universal/conventional-commits.yaml",
@@ -736,6 +803,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a JavaScript or TypeScript project tests with Jest and wants a minimum line coverage enforced on pull requests; critical paths may need a stricter threshold set separately."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/test-quality/coverage-threshold-80.yaml",
@@ -774,6 +845,10 @@
       ],
       "generalizable": true,
       "evidence": "High cyclomatic complexity is consistently correlated with defect density (McCabe 1976, replicated across multiple industrial studies). Functions with complexity > 10 require exponentially more test cases for full branch coverage. In AI-assisted development, high-complexity functions are particularly risky: the AI must track more conditional paths simultaneously and is more likely to miss edge cases. The threshold of 10 is the standard industry threshold (SonarQube default, ESLint default).\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a JavaScript or TypeScript project uses ESLint, or can add it, and has long branch-heavy functions that are hard to test completely; the complexity rule flags them."
+      },
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
@@ -784,7 +859,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "db-migrations-reversible",
@@ -804,6 +879,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a project has database migrations (Flyway, Knex, TypeORM, Alembic or Prisma) and releases may need to be rolled back; relies on a project-supplied scripts/check-migration-rollbacks.sh."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/deployment/db-migrations-reversible.yaml",
@@ -846,6 +925,10 @@
       ],
       "generalizable": true,
       "evidence": "The bcrypt -> @mapbox/node-pre-gyp -> tar CVE chain is a well-known example where a conceptually dev-only dependency introduced a production CVE. Pre-commit audit would have caught this at install time. Supply chain attacks via transitive dependencies are the fastest-growing vulnerability class as of 2025.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a project has a package manifest or lockfile for Node.js, Python, Rust, Go or Java and needs known-vulnerability findings on direct dependencies checked before each commit."
+      },
       "status": "approved",
       "approvedAt": "2026-03-01",
       "contributor": "jghiringhelli",
@@ -857,7 +940,7 @@
         ]
       },
       "group": "security",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "design-doc-required",
@@ -910,6 +993,10 @@
           }
         ]
       },
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when starting feature work in a repository that keeps, or should keep, docs/PRD.md and docs/TechSpec.md, and the problem and design must be written down before production code."
+      },
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
@@ -943,6 +1030,10 @@
       ],
       "generalizable": true,
       "evidence": "Design systems fracture when raw hex values proliferate across components. Dark mode implementations break because #1a2b3c ignores prefers-color-scheme. Brand refreshes require grep-and-replace across hundreds of files instead of a single token edit. Teams using design token enforcement report 10x faster brand update rollouts and zero dark-mode contrast failures post-launch.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a web project with .tsx, .jsx, .css, .scss or .less files has a token file such as tokens.css or theme.ts and component styles must use tokens, not raw color literals, for theming or dark mode."
+      },
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
@@ -1033,6 +1124,10 @@
       "likelihood": "high",
       "impact": "high",
       "confidence": "high",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a repository uses conventional commits and a docs/manifest.yaml, and feature commits must touch a spec while fix commits must stage a regression test, to stop docs drifting from code."
+      },
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
@@ -1045,7 +1140,7 @@
         ]
       },
       "group": "docs-and-governance",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "docker-compose-defined",
@@ -1064,6 +1159,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a project needs a database, cache or queue for local development or tests and the repository root has no docker-compose.yml declaring those dependencies as named services."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/deployment/docker-compose-defined.yaml",
@@ -1108,6 +1207,10 @@
       "references": [
         "https://docs.docker.com/engine/reference/commandline/ps/"
       ],
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when a project needs a development database, cache or similar service in Docker (postgres, redis, mongo) and the machine may already run a container of that type that could be shared."
+      },
       "status": "proposed",
       "source": "registry",
       "addedAt": "2026-03-19T20:00:00Z",
@@ -1138,6 +1241,10 @@
       ],
       "blocking": false,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a docker-compose.yml has application services whose depends_on entries point at generically named database services such as db, database or postgres, especially with several databases."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/deployment/docker-service-boundaries.yaml",
@@ -1169,6 +1276,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when application source reads environment variables and the repository should list them in .env.example, a configuration doc or a README table; relies on a project-supplied scripts/check-env-docs.sh."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/environment-hygiene/env-vars-documented.yaml",
@@ -1196,6 +1307,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when reviewing code that has URLs, ports, credentials, feature flags or thresholds written directly into source, or when an artifact must run in more than one environment without edits."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/environment-hygiene/environment-variables-config.yaml",
@@ -1223,6 +1338,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when a paper or report presents experimental results, especially if conditions were added after earlier runs or an AI model evaluates output produced by a similar AI model."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/research-writing/experimental-design-standards.yaml",
@@ -1251,6 +1370,10 @@
       ],
       "blocking": false,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a repository is worked on in VS Code or by AI agents that reinstall extensions each session and .vscode/extensions.json is missing or has no recommendations; the check needs Node.js."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/build-correctness/extension-manifest-committed.yaml",
@@ -1282,6 +1405,10 @@
         "finding": "A generated document leaked raw enum labels for about three weeks; no test rendered the template output",
         "discovered_in": "field use of GS, anonymized"
       },
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when the project generates content consumed outside the app, such as PDFs, emails, CSV or JSON exports or webhook payloads, and no test freezes that rendered output against a fixture."
+      },
       "status": "approved",
       "approvedAt": "2026-06-08",
       "contributor": "jghiringhelli",
@@ -1292,7 +1419,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "judgment"
     },
     {
       "id": "file-length-max-300",
@@ -1321,6 +1448,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a JavaScript or TypeScript project keeps production code under src/ and has large multi-concern files; it needs only Node, no linter, and skips test and spec files."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/code-quality/file-length-max-300.yaml",
@@ -1357,6 +1488,10 @@
         "finding": "A query without an explicit order bound positional results to the wrong record in production",
         "discovered_in": "field use of GS, anonymized"
       },
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when code reads database results by position (indexing the first row, or pairing rows with another list), especially Prisma findMany or raw SELECT without ORDER BY, where row order matters."
+      },
       "status": "approved",
       "approvedAt": "2026-06-08",
       "contributor": "jghiringhelli",
@@ -1367,7 +1502,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "judgment"
     },
     {
       "id": "function-length-max-50",
@@ -1452,6 +1587,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a deployable API or web service is released to Kubernetes, Railway or a canary or load-balanced setup and needs an unauthenticated /health endpoint returning JSON with status and version; needs curl and jq."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/deployment/health-endpoint-responds.yaml",
@@ -1570,6 +1709,10 @@
         "finding": "v6: 6/13 Hurl tests pass; v7 hypothesis is 13/13 by closing RC1+RC2",
         "external_tool": "Hurl (gothinkster/realworld official contract suite)"
       },
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when the project implements the RealWorld (Conduit) API spec, or has a community Hurl suite, and can start a server locally so that hurl --test runs against it before a cycle closes."
+      },
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
@@ -1580,7 +1723,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "internal-consistency",
@@ -1598,6 +1741,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when reviewing a long manuscript before release for places where a section hedges, disclaims or scopes a claim and another section contradicts or relies on it without acknowledgment."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/research-writing/internal-consistency.yaml",
@@ -1628,6 +1775,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a JavaScript or TypeScript project runs its tests with Jest and the suite should be green before each commit; the run also writes a JSON result file under evidence/."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/test-quality/jest-no-failed-tests.yaml",
@@ -1661,6 +1812,10 @@
       ],
       "blocking": false,
       "generalizable": false,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a TypeScript or JavaScript project exposes public functions as a library or shared module API and uses, or can add, the eslint-plugin-jsdoc rules."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/code-quality/jsdoc-public-functions.yaml",
@@ -1694,6 +1849,10 @@
         "finding": "An endpoint failed on a real model enum value that never appeared in the synthetic test mocks",
         "discovered_in": "field use of GS, anonymized"
       },
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when the project has code that consumes language-model output, such as handlers under ai/ or pipeline/ directories, and its tests rely only on hand-written mocks of the model client."
+      },
       "status": "approved",
       "approvedAt": "2026-06-08",
       "contributor": "jghiringhelli",
@@ -1705,7 +1864,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "judgment"
     },
     {
       "id": "lp-range-entry-guard",
@@ -1723,6 +1882,10 @@
       ],
       "generalizable": false,
       "evidence": "LP deployed out of range immediately earned $0 fees for 800 hours. The entry guard is a 2-line check at position creation time — the entire class of \"out-of-range from day 1\" bugs is prevented by a single assertion that takes under a millisecond to evaluate. The fee/width correlation check would have additionally caught a fee model bug where the fee calculation used a fixed range width constant, causing wider ranges to report proportionally less fee income despite identical in-range time.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when code creates liquidity positions (add_liquidity, mint) with price ranges, or runs parameter sweeps over range width, where an out-of-range position would silently earn nothing."
+      },
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
@@ -1736,7 +1899,7 @@
         ]
       },
       "group": "domains",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "lte-anonymized-data",
@@ -1770,6 +1933,10 @@
       "confidence": "medium",
       "generalizable": true,
       "evidence": "A production database snapshot was used to seed a load test environment without anonymization. The LTE environment was accessible to the performance testing team who were contractors, resulting in a data breach notification.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when a load test environment is seeded from seed scripts, fixtures or data migrations (seed/, fixtures/, prisma seed) and real emails, phone numbers or national ID patterns could slip in."
+      },
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
@@ -1808,6 +1975,10 @@
       "confidence": "high",
       "generalizable": true,
       "evidence": "Load test environments provisioned for a performance sprint were left running for weeks after the sprint ended because no automated teardown existed. The environments held anonymized production data and accrued significant cost.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when gates.config.yaml declares an environment of class lte or marked ephemeral, or the project provisions temporary infrastructure with Terraform, Pulumi, Railway, Fly or Render and needs a teardown path."
+      },
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
@@ -1839,6 +2010,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a JavaScript or TypeScript project runs ESLint and has functions or constructors with long positional parameter lists that would read better as a named parameter object."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/code-quality/max-function-parameters.yaml",
@@ -1870,6 +2045,10 @@
       ],
       "generalizable": false,
       "evidence": "Float precision loss in an LP fee calculation caused a cumulative accounting error of $340 over 1,000 simulation hours. The error was undetectable without explicit decimal precision tracking — each individual tick calculation was off by less than $0.001, well within plausibility checks, but the error compounded consistently across 1,000,000 ticks. The root cause was a single float() cast converting a Decimal fee amount before summing it into the running total.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when Python code imports web3, eth_account or similar and computes wei, token amounts, balances or fees, where float casts or float literals could lose precision across long runs."
+      },
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
@@ -1881,7 +2060,7 @@
         ]
       },
       "group": "domains",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "mutation-idempotency-declared",
@@ -1903,6 +2082,10 @@
         "finding": "Idempotent second call rejected; no two-call contract test existed",
         "discovered_in": "field use of GS, anonymized"
       },
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when an API has POST or DELETE endpoints that clients may retry or double-submit, or free-text create endpoints that could accept near-duplicates, and no contract test calls them twice."
+      },
       "status": "approved",
       "approvedAt": "2026-06-08",
       "contributor": "jghiringhelli",
@@ -1913,7 +2096,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "judgment"
     },
     {
       "id": "mutation-score-threshold",
@@ -1949,6 +2132,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a JavaScript or TypeScript project uses, or can add, Stryker mutation testing and wants to confirm that tests assert behavior and do not only execute lines."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "concern": "mutation-score",
@@ -1996,6 +2183,10 @@
       ],
       "generalizable": true,
       "evidence": "GS experiments found 40-50% MSI on naive agent-generated test suites. Between 1-2 out of 3 agent-generated tests provide no real coverage. Explicit mutation gate consistently raises this to 80%+.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a project has an existing test suite, especially agent-generated tests, and you need evidence it catches real faults; needs a mutation tool such as Stryker, PITest, mutmut or cargo-mutants."
+      },
       "status": "approved",
       "approvedAt": "2026-03-01",
       "contributor": "jghiringhelli",
@@ -2007,7 +2198,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "nextjs-api-routes-covered",
@@ -2025,6 +2216,10 @@
       ],
       "generalizable": true,
       "evidence": "Next.js projects with WEB-NEXT+API tags have server-side route logic that E2E tests cannot isolate. A Playwright test that clicks \"Submit\" cannot verify whether a 400 response from /api/submit returns the correct error envelope format. Hurl contract tests cover the server contract directly and orthogonally from the UI, making API behavior independently verifiable.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when a Next.js project has route handlers under app/api or pages/api and uses Hurl, or could adopt it, for API contract tests kept separate from browser end-to-end tests."
+      },
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
@@ -2038,7 +2233,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "nextjs-build-passes",
@@ -2055,6 +2250,10 @@
       ],
       "generalizable": true,
       "evidence": "Next.js build errors are structurally distinct from TypeScript compiler errors: the App Router applies server/client boundary rules and RSC constraints that the TypeScript compiler alone cannot verify. Projects that pass `tsc --noEmit` regularly fail `next build` due to RSC boundary violations. Both checks are required in CI — running only one creates a false sense of correctness.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when the project is a Next.js app, especially with the App Router, server and client components, server actions or dynamic imports, where tsc alone may not reveal build failures."
+      },
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
@@ -2065,7 +2264,7 @@
         ]
       },
       "group": "delivery-and-environment",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "nextjs-bundle-size-budget",
@@ -2090,6 +2289,10 @@
       ],
       "generalizable": true,
       "evidence": "200kB is the empirical threshold above which Time-to-Interactive degrades measurably on a 4G mobile connection (Google CrUX data). `next build` reports first-load JS per route, making this trivially automatable. The most common violation: importing a full component library (recharts, Three.js, TipTap) without dynamic import splitting. One `next/dynamic` call typically reduces the affected page from 400kB to under 100kB.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a Next.js app has pages whose first-load JavaScript may grow, for instance after adding a charting or rich-text library; uses next build output or size-limit against a budget the project sets."
+      },
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
@@ -2100,7 +2303,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "nextjs-no-raw-img",
@@ -2117,6 +2320,10 @@
       ],
       "generalizable": false,
       "evidence": "Raw <img> tags in Next.js are the most reliable single cause of poor CLS scores (layout shift on image load) and missing WebP optimization. The next/image API is a drop-in replacement with identical usage. ESLint enforcement makes the rule invisible after initial adoption — it only fires when a developer writes a raw <img> tag, which is always a mistake in a Next.js project.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a Next.js project with ESLint renders images in components and may contain raw img elements instead of the next/image component; relies on the no-img-element lint rule."
+      },
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
@@ -2127,7 +2334,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "no-any-type",
@@ -2146,6 +2353,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a TypeScript project keeps source under src/ and has explicit any annotations that hide unchecked boundaries; the check is a text search of ts and tsx files that matches annotations only."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/type-safety/no-any-type.yaml",
@@ -2174,6 +2385,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a TypeScript or Node project keeps sources under src/ and modules may import each other in loops; the check runs madge through npx and needs a Node toolchain."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/code-quality/no-circular-dependencies.yaml",
@@ -2204,6 +2419,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a JavaScript or TypeScript project keeps source under src/ and should log through a logger abstraction; it needs only grep and a shell, and ignores test and spec files."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/code-quality/no-console-log-production.yaml",
@@ -2243,6 +2462,10 @@
       "confidence": "high",
       "generalizable": true,
       "evidence": "A common incident pattern: developer hardcodes staging URL during debugging, commits it, and the code ships to production pointing at the wrong environment. Seen in payment gateway integrations where the test processor URL was hardcoded and deployed to production, causing all transactions to route to the sandbox.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when gates.config.yaml lists cae or prd URLs and lower-tier code (dev, qae, lte) in src/ written in TypeScript, JavaScript or Python might hardcode those hostnames instead of reading environment variables."
+      },
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
@@ -2278,6 +2501,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when the codebase registers HTTP routes and may still carry debug, test, internal or admin paths from development; needs a project script that statically scans route registrations."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/security/no-debug-routes-in-production.yaml",
@@ -2315,6 +2542,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a Node or TypeScript API, such as Express or Fastify, keeps handlers in src/routes or src/controllers behind a service layer; the shipped command only detects Prisma calls, so adapt it for other clients."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/component-architecture/no-direct-db-in-routes.yaml",
@@ -2358,6 +2589,10 @@
         "external_tool": "SonarJS (eslint-plugin-sonarjs)",
         "discovered_in": "GS Experiment Ax v6 external validation run"
       },
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a JavaScript or TypeScript project uses ESLint and the same string value, such as a message or key, is repeated across files; it relies on the eslint-plugin-sonarjs rule."
+      },
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
@@ -2368,7 +2603,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "no-duplicated-code-in-diff",
@@ -2398,6 +2633,10 @@
       ],
       "blocking": false,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a JavaScript or TypeScript project reviews changes as pull requests against a base branch and has duplication it cannot clear now; jscpd compares changed files with a stored baseline."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/code-quality/no-duplicated-code-in-diff.yaml",
@@ -2481,6 +2720,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a TypeScript, JavaScript or Python project with code under src/ must run in Docker, CI, staging or production and may hardcode localhost in service connection code."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/environment-hygiene/no-localhost-hardcoded.yaml",
@@ -2516,6 +2759,10 @@
       "confidence": "high",
       "generalizable": true,
       "evidence": "A classic incident: a staging environment left pointing at the production email provider blasts password-reset and billing emails to the real customer list during a test run. The blast radius is external and immediate, and the misconfiguration is invisible until messages land. This gate is the enforcement half of the smtpRelay activation rule in getEnvironmentActivatedGateIds, which previously referenced a gate id that did not exist in the registry.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when gates.config.yaml declares environments with an smtpRelay setting, or non-production environments send email, SMS or notifications through a provider that could be the production one."
+      },
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
@@ -2549,6 +2796,10 @@
       ],
       "blocking": false,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a repository has railway.toml, railway.json, vercel.json, fly.toml or render.yaml and also a .github/workflows directory, which may trigger duplicate or conflicting deployments on push."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/deployment/no-redundant-deploy-pipelines.yaml",
@@ -2579,6 +2830,10 @@
       ],
       "blocking": false,
       "generalizable": false,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a JavaScript or TypeScript project has accumulated unused files, exports or dependencies and has knip entry points configured; run it as advisory until a clean run is confirmed."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/code-quality/no-unused-exports-dead-code.yaml",
@@ -2616,6 +2871,10 @@
         "finding": "v6 server started then crashed on first JWT call — tsc passed, runtime did not",
         "discovered_in": "GS Treatment v6 server startup"
       },
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when a Node or TypeScript project runs as ESM (type module or NodeNext) and imports CommonJS packages such as jsonwebtoken, bcrypt or multer by name; tsc passes but runtime can fail."
+      },
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
@@ -2628,7 +2887,7 @@
         ]
       },
       "group": "delivery-and-environment",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "notation-audit",
@@ -2646,6 +2905,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when a paper contains LaTeX or symbolic formulas, especially ones used for quantitative predictions or order-of-magnitude estimates that are not derived, cited or labeled as unfitted models."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/research-writing/notation-audit.yaml",
@@ -2689,6 +2952,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when the repository installs dependencies with npm (package.json and a lockfile) and should refuse commits while dependencies carry advisories at or above a severity the project chooses."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "concern": "dependency-vulnerabilities",
@@ -2729,6 +2996,10 @@
       ],
       "generalizable": false,
       "evidence": "130 CMA-ES optimizer runs accumulated on an engine with a known fee calculation bug. The \"optimal\" parameters discovered by the optimizer were exploiting the bug — they maximized fee income in a model where fees were overcounted by 3x. After the bug was fixed, all 130 journals were invalid but indistinguishable from valid ones without manual inspection. SHA tagging would have automatically invalidated all pre-fix journals on the next run, forcing a fresh optimization on the corrected engine.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when an optimizer (CMA-ES or Bayesian search) keeps journals between runs and records results in an audit store, so results from an older engine version must not be resumed or merged."
+      },
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
@@ -2742,7 +3013,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "owasp-l1-static",
@@ -2760,6 +3031,10 @@
       ],
       "generalizable": true,
       "evidence": "Static analysis at commit time catches ~70% of OWASP Top 10 issues before they reach code review. SQL injection and hardcoded credential patterns are reliably detected statically without running the application.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a project wants a static security analyzer on every commit to catch hardcoded secrets, injection built by string concatenation, dynamic eval and vulnerable dependencies, in a language with such a tool."
+      },
       "status": "approved",
       "approvedAt": "2026-03-01",
       "contributor": "jghiringhelli",
@@ -2770,7 +3045,7 @@
         ]
       },
       "group": "security",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "package-manager-check-before-install",
@@ -2793,6 +3068,10 @@
       "likelihood": "high",
       "impact": "low",
       "confidence": "high",
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when an AI assistant or developer is about to run an install with npm, pip, brew, choco, apt or go get, or add a runtime dependency that may already be declared or installed in another version."
+      },
       "status": "proposed",
       "source": "registry",
       "addedAt": "2026-03-19T20:00:00Z",
@@ -2833,6 +3112,10 @@
       "confidence": "medium",
       "generalizable": true,
       "evidence": "PII in plaintext logs is a top cause of reportable data exposure: the data is copied to log aggregators and error trackers that have broader access than the primary datastore, defeating the database-level controls. Masking at the log boundary is standard (OWASP Logging Cheat Sheet) but easy to forget on a new log line. This gate exists because the deployment schema advertised a \"PII logging gate\" / \"data masking gate\" for containsPii environments while no such gate was wired.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when code writes logs in an environment that may hold personal data; look for logger, console or print calls that interpolate fields such as password, token, email or card number."
+      },
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
@@ -2881,6 +3164,10 @@
       ],
       "generalizable": true,
       "evidence": "First run on genspec-portal caught two bugs invisible to unit tests: (1) Gates with multiple tags rendered once per tag — the page was visually cluttered with duplicates. Zero unit tests would catch this; it requires seeing the rendered output. (2) A naive body.textContent error check matched the JS source code string 'Failed to load taxonomy.json' — triggering a false positive that masked the real check. Both bugs found and fixed before any user saw the page. Pattern holds: the gap between \"tests pass\" and \"page works\" is exactly what Playwright closes.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when a web UI is deployed to staging or production and needs a post-deploy Playwright check that the live page renders, its async data loads, and a full-page screenshot is saved as proof."
+      },
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
@@ -2898,7 +3185,7 @@
         ]
       },
       "group": "delivery-and-environment",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "pnl-decomposition",
@@ -2916,6 +3203,10 @@
       ],
       "generalizable": false,
       "evidence": "Real DeFi simulation case: strategy ran for 1,000+ hours reporting zero PnL. Root cause was that fee_income was computed but never added to total_pnl. The strategy appeared healthy (no errors, no crashes) while silently earning nothing. P&L decomposition check would have caught this in the first test run.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when a simulation reports total P&L built from components such as fee income, price income and borrowing cost, and a component could be computed but never summed into the total."
+      },
       "status": "approved",
       "approvedAt": "2026-03-01",
       "contributor": "jghiringhelli",
@@ -2929,7 +3220,7 @@
         ]
       },
       "group": "domains",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "prd-change-control",
@@ -2954,6 +3245,10 @@
       "confidence": "high",
       "generalizable": true,
       "evidence": "A critical authentication bypass was introduced in a late-night hotfix deployed directly to production without any change control record. Post-incident review could not determine who approved the change or what testing was done. Change control gates prevent this class of incident.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when preparing a release or deploy to a prd environment, or one marked underChangeControl, in a repository that keeps ADRs in docs/adrs/, a CHANGELOG.md, ticket references in commits or RFC documents."
+      },
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
@@ -2985,6 +3280,10 @@
       ],
       "generalizable": false,
       "evidence": "An exception handler logged the full account object — including the private key field — to stdout using a generic str(account) call inside an except block. In a containerized deployment, stdout is captured by the log aggregator. The private key was present in Datadog logs for 3 weeks before it was discovered during an unrelated audit. The account had to be rotated and all associated positions transferred. A pre-commit scan for str(.*private and logger patterns would have caught the line before it was ever committed.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when code imports web3 or eth_account and handles private keys, mnemonics or wallet secrets, or the repository holds .env files that must be covered by .gitignore."
+      },
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
@@ -2996,7 +3295,7 @@
         ]
       },
       "group": "security",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "python-dependencies-pinned",
@@ -3016,6 +3315,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a repository has requirements.txt or pyproject.toml and installs must be reproducible across machines, containers and AI sessions; a poetry, uv or pdm lockfile is accepted in place of pins."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/environment-hygiene/python-dependencies-pinned.yaml",
@@ -3046,6 +3349,10 @@
       ],
       "generalizable": true,
       "evidence": "React apps routinely ship with ARIA violations invisible during implementation: missing button labels, insufficient contrast in custom theme colors, focusable elements without visible focus indicator, missing landmark roles. axe-core catches these systematically. Cost: 3 lines per test file. Cost of not catching: WCAG compliance failures in production that require emergency remediations.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a React or Next.js app has Playwright end-to-end tests and every rendered route, authenticated or not, needs an automated axe-core accessibility scan in CI before merge."
+      },
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
@@ -3057,7 +3364,7 @@
         ]
       },
       "group": "interface",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "react-component-types-required",
@@ -3075,6 +3382,10 @@
       ],
       "generalizable": true,
       "evidence": "Components without typed props are the #1 source of breaking changes invisible at compile time in React codebases. TypeScript strict mode is zero-cost to add at project setup and exponentially expensive to retrofit into existing code. Adding it as a gate at project initialization costs nothing and prevents an entire class of runtime regressions from ever entering the codebase.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a React or Next.js project uses TypeScript, or is adopting it, and components take props; the files involved are tsconfig.json with strict mode and the ESLint configuration."
+      },
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
@@ -3086,7 +3397,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "react-no-direct-dom",
@@ -3104,6 +3415,10 @@
       ],
       "generalizable": true,
       "evidence": "Direct DOM manipulation in React components is a reliable source of hydration errors in Next.js SSR, stale-closure bugs in React concurrent mode, and visual glitches on re-render. The pattern is eliminated structurally with a simple ESLint rule — no runtime cost, zero false positives in well-structured code.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a React or Next.js app has components that may call document APIs directly, such as getElementById or querySelector, instead of using refs or state."
+      },
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
@@ -3115,7 +3430,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "readme-setup-section",
@@ -3134,6 +3449,10 @@
       ],
       "blocking": false,
       "generalizable": true,
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when a repository has a README.md and new contributors or agents need runnable setup commands to get the project working locally, without relying on unwritten knowledge."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/documentation/readme-setup-section.yaml",
@@ -3162,6 +3481,10 @@
       ],
       "blocking": false,
       "generalizable": false,
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when a Markdown paper (paper.md) disclaims a theoretical frame in its opening and later sections may slip back into that frame's vocabulary, such as revolution or paradigm-shift language."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/research-writing/register-consistency.yaml",
@@ -3193,6 +3516,10 @@
         "finding": "The same sanitizer bug class recurred three times; the breaking sample was never captured as a fixture",
         "discovered_in": "field use of GS, anonymized"
       },
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when bug-fix commits follow a fix( convention or a tracker marks bugs resolved, and each fix should add a test built from the input that broke, kept as a permanent fixture."
+      },
       "status": "approved",
       "approvedAt": "2026-06-08",
       "contributor": "jghiringhelli",
@@ -3203,7 +3530,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "responsive-strategy-adr",
@@ -3226,6 +3553,10 @@
       ],
       "generalizable": true,
       "evidence": "Frontend projects without a defined responsive strategy accumulate breakpoint inconsistencies: one component breaks at 768px, another at 640px, a third at the Tailwind md: breakpoint (768px, but now a \"magic number\" rather than a decision). Mobile users hit layout issues only visible at exact viewport sizes. An ADR costs 30 minutes and prevents weeks of responsive bug triage.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a React, Next.js or static web project adds media queries, Tailwind responsive prefixes or breakpoint variables, and keeps ADRs in docs/adrs/active without a responsive strategy decision."
+      },
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
@@ -3259,6 +3590,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when preparing a production release and the repository lacks a ROLLBACK.md or runbook section, or a reviewer must judge whether someone not involved in the release could run the rollback."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/deployment/rollback-plan-documented.yaml",
@@ -3287,6 +3622,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when the repository root has none of .nvmrc, .python-version, .tool-versions or .ruby-version, and the project runs on Node.js, Python or Ruby across several developer machines or CI images."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/environment-hygiene/runtime-version-pinned.yaml",
@@ -3322,6 +3661,10 @@
       "confidence": "high",
       "generalizable": true,
       "evidence": "Public services shipped without HSTS or X-Frame-Options are a recurring source of clickjacking and SSL-strip incidents. The headers are cheap, static, and universally recommended (OWASP Secure Headers Project), yet routinely omitted because nothing fails without them — exactly the silent gap a gate closes. This gate exists because the deployment schema advertised \"security headers gate\" for externallyAccessible environments while no such gate was wired.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a service is reachable from the public internet through Express, FastAPI, Django or a reverse proxy and its responses should carry HSTS, nosniff, frame and referrer headers; checkable with curl -I."
+      },
       "status": "approved",
       "approvedAt": "2026-06-11",
       "contributor": "jghiringhelli",
@@ -3355,6 +3698,10 @@
       ],
       "generalizable": false,
       "evidence": "Engine that spent 60% of simulation time in RECOVERY state emitted zero trades while appearing to complete successfully. No exception was raised; the run output was structurally valid. The capital floor check would have caught total-loss scenarios that silently passed as completed runs. The transition count check would have flagged the frozen state machine that never left RECOVERY on the first post-run validation.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a simulation engine with ERROR or RECOVERY states runs long backtests, so a run could finish normally while stalled, looping in recovery or having lost most of its capital."
+      },
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
@@ -3368,7 +3715,7 @@
         ]
       },
       "group": "domains",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "simulation-lp-fee-nonzero",
@@ -3386,6 +3733,10 @@
       ],
       "generalizable": false,
       "evidence": "Strategy ran a full year with LP enabled and reported $0 in fees. Root cause: a bootstrap bypass had deployed the LP position out of range from day 1. The LP existed on-chain but the price never crossed into the range, so zero fees accrued. The in-range percentage check would have caught this on the first post-run validation — in-range% was 0% for the entire 8,760-hour run, making the root cause immediately visible without manual inspection of the position bounds.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a simulation has liquidity provision enabled in its strategy config and reports fee income and in-range share, so a position stuck out of range does not go unnoticed; skip when LP is off."
+      },
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
@@ -3399,7 +3750,7 @@
         ]
       },
       "group": "domains",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "smoke-test-passes",
@@ -3418,6 +3769,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a deployment target is reachable by URL and the repository has, or needs, a committed scripts/smoke-test.sh covering health, authentication and a core user journey before promotion."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/deployment/smoke-test-passes.yaml",
@@ -3450,6 +3805,10 @@
         "external_tool": "SonarQube",
         "discovered_in": "Norman Owens peer review response — external validation run"
       },
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when the project can run SonarQube or SonarCloud, locally or connected to the repository, and wants an independent static-analysis verdict before a release."
+      },
       "status": "approved",
       "approvedAt": "2026-03-27",
       "contributor": "jghiringhelli",
@@ -3460,7 +3819,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "spec-response-field-asserted",
@@ -3482,6 +3841,10 @@
         "finding": "A spec-declared response field was dropped by the backend and no contract test asserted its presence",
         "discovered_in": "field use of GS, anonymized"
       },
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when an API spec such as OpenAPI declares response fields and Hurl or integration contract tests exist, so a backend that silently drops a field could still pass unit tests."
+      },
       "status": "approved",
       "approvedAt": "2026-06-08",
       "contributor": "jghiringhelli",
@@ -3492,7 +3855,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "judgment"
     },
     {
       "id": "state-direct-mutation-prevention",
@@ -3510,6 +3873,10 @@
       ],
       "generalizable": true,
       "evidence": "Direct state assignment in test fixture setup bypassed all transition guards. The engine entered RUNNING state without any position deployed because the test set self.state = \"RUNNING\" directly, skipping the guard that verifies LP + debt + short are all present. All guard conditions in the TRANSITIONS config were skipped. The bug passed all unit tests because the tests used the same anti-pattern in setup — direct state assignment in fixtures masked the broken guard by never invoking it. The fix required both removing the direct assignment from source and replacing direct assignment in all test fixtures with proper factory methods.\n",
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when Python or TypeScript code implements a state machine with a trigger or _set_state method and guards, and other code or test fixtures might assign the state field directly."
+      },
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
@@ -3523,7 +3890,7 @@
         ]
       },
       "group": "code-and-tests",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "tls-enforced",
@@ -3542,6 +3909,10 @@
       ],
       "blocking": true,
       "generalizable": true,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a production host is deployed, including behind a platform load balancer, and its hostname is known so a plain-HTTP probe can confirm a redirect to HTTPS or a refused connection."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/security/tls-enforced.yaml",
@@ -3570,6 +3941,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a TypeScript project has a tsconfig.json and the compiler should confirm on every commit that the code type-checks; it needs tsc available on the path."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/type-safety/tsc-no-emit-exits-zero.yaml",
@@ -3598,6 +3973,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "mechanical",
+      "agentGuidance": {
+        "whenToApply": "Use when a TypeScript project's root tsconfig.json should declare strict mode itself, for example at project setup or after the compiler options change; the command reads that file directly as JSON."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/type-safety/typescript-strict-mode.yaml",
@@ -3630,6 +4009,10 @@
       ],
       "generalizable": true,
       "evidence": "Applications without shared UX pattern docs develop inconsistent error, loading, and empty state treatments across features. Users encounter different behaviours for the same interaction type in different parts of the same app — a trust-eroding inconsistency that emerges specifically from AI-assisted development where each session starts fresh without context from prior implementation decisions.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when a React, Next.js or static web project is adding page, screen, modal or table components and has no docs/patterns folder defining shared error and loading states."
+      },
       "status": "approved",
       "approvedAt": "2026-05-29",
       "contributor": "jghiringhelli",
@@ -3644,7 +4027,7 @@
         ]
       },
       "group": "interface",
-      "runs": "judgment"
+      "runs": "needs-tool"
     },
     {
       "id": "vocabulary-stability",
@@ -3662,6 +4045,10 @@
       ],
       "blocking": true,
       "generalizable": false,
+      "kind": "judgment",
+      "agentGuidance": {
+        "whenToApply": "Use when a paper defines technical terms or formula variables and later sections may use them with a shifted meaning, or measure a variable with a different proxy than the one defined."
+      },
       "status": "approved",
       "contributor": "jghiringhelli",
       "path": "gates/research-writing/vocabulary-stability.yaml",
@@ -3689,6 +4076,10 @@
       ],
       "generalizable": false,
       "evidence": "Unit confusion in vol calculations is the single most common source of both false crash triggers and missed recovery conditions in DeFi strategies. A strategy that divides an already-annualized vol by sqrt(365) is 19x off on crash detection thresholds. The bug is invisible in unit tests because the wrong value passes all plausibility checks — the check must be semantic, not numeric.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when strategy code handles volatility fields stored as percent per period and also rescales them by square root or percent factors, risking double conversion; needs the field names listed."
+      },
       "status": "approved",
       "approvedAt": "2026-03-01",
       "contributor": "jghiringhelli",
@@ -3702,7 +4093,7 @@
         ]
       },
       "group": "domains",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     },
     {
       "id": "vscode-extension-deduplication",
@@ -3737,6 +4128,10 @@
       "references": [
         "https://code.visualstudio.com/docs/editor/extension-marketplace"
       ],
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when an assistant or developer is about to install a VS Code extension through the code CLI, or the editor has duplicate versions of the same extension; .vscode/extensions.json may record required versions."
+      },
       "status": "proposed",
       "source": "registry",
       "addedAt": "2026-03-19T20:00:00Z",
@@ -3765,6 +4160,10 @@
       ],
       "generalizable": false,
       "evidence": "Optimizer tuned parameters to a 1-year bull market period. The parameter set achieved exceptional Sharpe and drawdown metrics on the training window. When deployed into a sideways market, the strategy catastrophically failed — parameters sized positions assuming sustained directional movement that never materialized. Walk-forward validation across 3 windows (bull, sideways, bear) would have shown a 2/3 failure rate and zero liquidations only in the bull window, blocking release before deployment.\n",
+      "kind": "hybrid",
+      "agentGuidance": {
+        "whenToApply": "Use when optimized strategy parameters are about to be accepted as a release candidate and could be overfit to one market regime; needs historical data spanning distinct regimes."
+      },
       "status": "approved",
       "approvedAt": "2026-03-19",
       "contributor": "jghiringhelli",
@@ -3778,7 +4177,7 @@
         ]
       },
       "group": "domains",
-      "runs": "unclassified"
+      "runs": "needs-tool"
     }
   ]
 }

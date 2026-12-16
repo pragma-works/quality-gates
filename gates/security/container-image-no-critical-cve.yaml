@@ -22,5 +22,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when the project builds a container image from a Dockerfile for deployment and a scanner such as Trivy, Grype or Docker Scout can run on that exact image before release."
 status: approved
 contributor: jghiringhelli

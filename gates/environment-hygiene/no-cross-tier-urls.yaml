@@ -36,6 +36,9 @@ evidence: >
   code ships to production pointing at the wrong environment. Seen in payment gateway integrations
   where the test processor URL was hardcoded and deployed to production, causing all transactions to
   route to the sandbox.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when gates.config.yaml lists cae or prd URLs and lower-tier code (dev, qae, lte) in src/ written in TypeScript, JavaScript or Python might hardcode those hostnames instead of reading environment variables."
 status: approved
 approvedAt: "2026-06-11"
 contributor: jghiringhelli

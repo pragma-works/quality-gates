@@ -25,6 +25,9 @@ evidence: >
   GS experiments found 40-50% MSI on naive agent-generated test suites. Between 1-2 out of 3
   agent-generated tests provide no real coverage. Explicit mutation gate consistently raises this to
   80%+.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a project has an existing test suite, especially agent-generated tests, and you need evidence it catches real faults; needs a mutation tool such as Stryker, PITest, mutmut or cargo-mutants."
 status: approved
 approvedAt: "2026-03-01"
 contributor: jghiringhelli

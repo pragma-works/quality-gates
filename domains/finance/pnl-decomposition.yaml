@@ -30,6 +30,9 @@ evidence: >
   fee_income was computed but never added to total_pnl. The strategy appeared healthy (no errors, no
   crashes) while silently earning nothing. P&L decomposition check would have caught this in the
   first test run.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when a simulation reports total P&L built from components such as fee income, price income and borrowing cost, and a component could be computed but never summed into the total."
 status: approved
 approvedAt: "2026-03-01"
 contributor: jghiringhelli

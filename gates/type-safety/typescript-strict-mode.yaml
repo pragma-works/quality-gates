@@ -26,5 +26,8 @@ tags:
   - TYPESCRIPT
 blocking: true
 generalizable: false
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a TypeScript project's root tsconfig.json should declare strict mode itself, for example at project setup or after the compiler options change; the command reads that file directly as JSON."
 status: approved
 contributor: jghiringhelli

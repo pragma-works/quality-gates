@@ -37,5 +37,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a JavaScript or TypeScript project keeps production code under src/ and has large multi-concern files; it needs only Node, no linter, and skips test and spec files."
 status: approved
 contributor: jghiringhelli

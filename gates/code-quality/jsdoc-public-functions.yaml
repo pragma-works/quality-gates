@@ -21,5 +21,8 @@ tags:
   - JAVASCRIPT
 blocking: false
 generalizable: false
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a TypeScript or JavaScript project exposes public functions as a library or shared module API and uses, or can add, the eslint-plugin-jsdoc rules."
 status: approved
 contributor: jghiringhelli

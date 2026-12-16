@@ -21,6 +21,9 @@ evidence: >
   Static analysis at commit time catches ~70% of OWASP Top 10 issues before they reach code review.
   SQL injection and hardcoded credential patterns are reliably detected statically without running
   the application.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a project wants a static security analyzer on every commit to catch hardcoded secrets, injection built by string concatenation, dynamic eval and vulnerable dependencies, in a language with such a tool."
 status: approved
 approvedAt: "2026-03-01"
 contributor: jghiringhelli

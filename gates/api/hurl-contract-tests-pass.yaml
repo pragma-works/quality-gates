@@ -28,6 +28,9 @@ provenance:
   experiment: ax-v7
   finding: "v6: 6/13 Hurl tests pass; v7 hypothesis is 13/13 by closing RC1+RC2"
   external_tool: Hurl (gothinkster/realworld official contract suite)
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when the project implements the RealWorld (Conduit) API spec, or has a community Hurl suite, and can start a server locally so that hurl --test runs against it before a cycle closes."
 status: approved
 approvedAt: "2026-03-27"
 contributor: jghiringhelli

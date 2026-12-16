@@ -39,6 +39,9 @@ evidence: >
   external and immediate, and the misconfiguration is invisible until messages land. This gate is
   the enforcement half of the smtpRelay activation rule in getEnvironmentActivatedGateIds, which
   previously referenced a gate id that did not exist in the registry.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when gates.config.yaml declares environments with an smtpRelay setting, or non-production environments send email, SMS or notifications through a provider that could be the production one."
 status: approved
 approvedAt: "2026-06-11"
 contributor: jghiringhelli

@@ -36,6 +36,9 @@ evidence: >
   different parts of the same app — a trust-eroding inconsistency that emerges specifically from
   AI-assisted development where each session starts fresh without context from prior implementation
   decisions.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when a React, Next.js or static web project is adding page, screen, modal or table components and has no docs/patterns folder defining shared error and loading states."
 status: approved
 approvedAt: "2026-05-29"
 contributor: jghiringhelli

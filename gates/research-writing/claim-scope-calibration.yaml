@@ -18,5 +18,8 @@ tags:
   - ACADEMIC-PAPER
 blocking: true
 generalizable: false
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when a research paper draft makes broad or general claims, such as that a method works in any domain, from a small case study, and extensions beyond the tested area need hedging or labeling as hypotheses."
 status: approved
 contributor: jghiringhelli

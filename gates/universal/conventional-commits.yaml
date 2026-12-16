@@ -20,5 +20,8 @@ tags:
   - ANY
 blocking: false
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a repository has a commit-msg hook or CI step and wants every commit message in type(scope): description form, particularly where AI agents write many of the commits."
 status: approved
 contributor: jghiringhelli

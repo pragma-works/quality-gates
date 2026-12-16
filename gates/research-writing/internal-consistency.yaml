@@ -18,5 +18,8 @@ tags:
   - ACADEMIC-PAPER
 blocking: true
 generalizable: false
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when reviewing a long manuscript before release for places where a section hedges, disclaims or scopes a claim and another section contradicts or relies on it without acknowledgment."
 status: approved
 contributor: jghiringhelli

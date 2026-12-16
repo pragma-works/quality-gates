@@ -20,5 +20,8 @@ tags:
   - ACADEMIC-PAPER
 blocking: false
 generalizable: false
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when a Markdown paper (paper.md) disclaims a theoretical frame in its opening and later sections may slip back into that frame's vocabulary, such as revolution or paradigm-shift language."
 status: approved
 contributor: jghiringhelli

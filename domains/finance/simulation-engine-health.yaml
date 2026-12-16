@@ -32,6 +32,9 @@ evidence: >
   floor check would have caught total-loss scenarios that silently passed as completed runs. The
   transition count check would have flagged the frozen state machine that never left RECOVERY on the
   first post-run validation.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a simulation engine with ERROR or RECOVERY states runs long backtests, so a run could finish normally while stalled, looping in recovery or having lost most of its capital."
 status: approved
 approvedAt: "2026-03-19"
 contributor: jghiringhelli

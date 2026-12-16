@@ -35,6 +35,9 @@ evidence: >
   would have additionally caught a fee model bug where the fee calculation used a fixed range width
   constant, causing wider ranges to report proportionally less fee income despite identical in-range
   time.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when code creates liquidity positions (add_liquidity, mint) with price ranges, or runs parameter sweeps over range width, where an out-of-range position would silently earn nothing."
 status: approved
 approvedAt: "2026-03-19"
 contributor: jghiringhelli

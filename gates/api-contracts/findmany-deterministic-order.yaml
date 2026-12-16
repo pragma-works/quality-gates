@@ -27,6 +27,9 @@ provenance:
   experiment: field-pilot-anonymized-2026
   finding: A query without an explicit order bound positional results to the wrong record in production
   discovered_in: field use of GS, anonymized
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when code reads database results by position (indexing the first row, or pairing rows with another list), especially Prisma findMany or raw SELECT without ORDER BY, where row order matters."
 status: approved
 approvedAt: "2026-06-08"
 contributor: jghiringhelli

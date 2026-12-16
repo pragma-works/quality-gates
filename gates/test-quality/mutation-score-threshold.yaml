@@ -28,6 +28,9 @@ tags:
   - MUTATION-TESTING
 blocking: true
 generalizable: false
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a JavaScript or TypeScript project uses, or can add, Stryker mutation testing and wants to confirm that tests assert behavior and do not only execute lines."
 status: approved
 contributor: jghiringhelli
 concern: mutation-score

@@ -23,5 +23,8 @@ fixHint: The first thing to try.
 tags: [ANY]                     # upper case; ANY if it does not depend on a language or tool; add stack tags
 evidence: >
   A real failure this gate would have caught, described as a pattern. No project, customer or employer names.
+kind: mechanical                # mechanical: a command decides | judgment: a person decides | hybrid: a tool narrows, a person decides
+agentGuidance:
+  whenToApply: "Use when ..."    # the situation in a project where this gate fits; an assistant matches it to what it sees
 status: proposed                # a maintainer sets approved
 contributor: your-github-username

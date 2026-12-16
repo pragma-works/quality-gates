@@ -24,5 +24,8 @@ tags:
   - ANY
 blocking: false
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a repository is worked on in VS Code or by AI agents that reinstall extensions each session and .vscode/extensions.json is missing or has no recommendations; the check needs Node.js."
 status: approved
 contributor: jghiringhelli

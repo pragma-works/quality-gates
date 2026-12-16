@@ -34,6 +34,9 @@ evidence: >
   trivially automatable. The most common violation: importing a full component library (recharts,
   Three.js, TipTap) without dynamic import splitting. One `next/dynamic` call typically reduces the
   affected page from 400kB to under 100kB.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a Next.js app has pages whose first-load JavaScript may grow, for instance after adding a charting or rich-text library; uses next build output or size-limit against a budget the project sets."
 status: approved
 approvedAt: "2026-05-29"
 contributor: jghiringhelli

@@ -38,6 +38,9 @@ evidence: >
   A critical authentication bypass was introduced in a late-night hotfix deployed directly to
   production without any change control record. Post-incident review could not determine who
   approved the change or what testing was done. Change control gates prevent this class of incident.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when preparing a release or deploy to a prd environment, or one marked underChangeControl, in a repository that keeps ADRs in docs/adrs/, a CHANGELOG.md, ticket references in commits or RFC documents."
 status: approved
 approvedAt: "2026-06-11"
 contributor: jghiringhelli

@@ -36,6 +36,9 @@ evidence: >
   because the test fixtures used the same short-circuit: they set collateral > 0 to simulate RUNNING
   state, masking the fact that LP absence should have prevented that transition. Required test:
   assert _detect_positions() returns False when LP is missing even if collateral exists.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when a trading or LP engine has a state machine that resumes RUNNING after a crash through a position-detection function such as _detect_positions and a reinstatement path."
 status: approved
 approvedAt: "2026-03-19"
 contributor: jghiringhelli

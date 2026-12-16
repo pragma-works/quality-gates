@@ -34,6 +34,9 @@ provenance:
   finding: "SonarJS: naive=19 violations, v3 treatment=1 — external tool consistent with GS rubric ranking"
   external_tool: SonarJS (eslint-plugin-sonarjs)
   discovered_in: GS Experiment Ax v6 external validation run
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a JavaScript or TypeScript project uses ESLint and the same string value, such as a message or key, is repeated across files; it relies on the eslint-plugin-sonarjs rule."
 status: approved
 approvedAt: "2026-03-27"
 contributor: jghiringhelli

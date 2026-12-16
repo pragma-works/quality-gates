@@ -26,6 +26,9 @@ evidence: >
   dev-only dependency introduced a production CVE. Pre-commit audit would have caught this at
   install time. Supply chain attacks via transitive dependencies are the fastest-growing
   vulnerability class as of 2025.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a project has a package manifest or lockfile for Node.js, Python, Rust, Go or Java and needs known-vulnerability findings on direct dependencies checked before each commit."
 status: approved
 approvedAt: "2026-03-01"
 contributor: jghiringhelli

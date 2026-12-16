@@ -21,5 +21,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a TypeScript, JavaScript or Python project with code under src/ must run in Docker, CI, staging or production and may hardcode localhost in service connection code."
 status: approved
 contributor: jghiringhelli

@@ -31,6 +31,9 @@ provenance:
     The same sanitizer bug class recurred three times; the breaking sample was never captured as a
     fixture
   discovered_in: field use of GS, anonymized
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when bug-fix commits follow a fix( convention or a tracker marks bugs resolved, and each fix should add a test built from the input that broke, kept as a permanent fixture."
 status: approved
 approvedAt: "2026-06-08"
 contributor: jghiringhelli

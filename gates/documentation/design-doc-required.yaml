@@ -80,6 +80,9 @@ remediation:
         - ## Testing Strategy — unit, integration, mutation targets
 
         Commit: docs(spec): add TechSpec for [feature name]
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when starting feature work in a repository that keeps, or should keep, docs/PRD.md and docs/TechSpec.md, and the problem and design must be written down before production code."
 status: approved
 approvedAt: "2026-06-11"
 contributor: jghiringhelli

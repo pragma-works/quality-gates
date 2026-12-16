@@ -29,5 +29,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a JavaScript or TypeScript project keeps source under src/ and should log through a logger abstraction; it needs only grep and a shell, and ignores test and spec files."
 status: approved
 contributor: jghiringhelli

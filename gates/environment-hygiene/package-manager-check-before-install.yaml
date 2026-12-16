@@ -40,6 +40,9 @@ priority: P1
 likelihood: high
 impact: low
 confidence: high
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when an AI assistant or developer is about to run an install with npm, pip, brew, choco, apt or go get, or add a runtime dependency that may already be declared or installed in another version."
 status: proposed
 source: registry
 addedAt: "2026-03-19T20:00:00Z"

@@ -32,6 +32,9 @@ evidence: >
   Teams using enforced atomic design see 40-60% reduction in duplicate component creation and faster
   onboarding because new contributors can immediately understand the scope and reuse potential of
   any component.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a React or Next.js project keeps components under a components/ folder and wants Atomic Design subfolders; it checks only that files sit in a subfolder, not that the level is right."
 status: approved
 approvedAt: "2026-05-29"
 contributor: jghiringhelli

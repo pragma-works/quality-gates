@@ -44,6 +44,9 @@ impact: medium
 confidence: medium
 references:
   - https://docs.docker.com/engine/reference/commandline/ps/
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when a project needs a development database, cache or similar service in Docker (postgres, redis, mongo) and the machine may already run a container of that type that could be shared."
 status: proposed
 source: registry
 addedAt: "2026-03-19T20:00:00Z"

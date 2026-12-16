@@ -37,6 +37,9 @@ provenance:
   finding: "SonarQube: Treatment v6 rated A/A/A, 0 bugs, 0 vulnerabilities, QG OK"
   external_tool: SonarQube
   discovered_in: Norman Owens peer review response — external validation run
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when the project can run SonarQube or SonarCloud, locally or connected to the repository, and wants an independent static-analysis verdict before a release."
 status: approved
 approvedAt: "2026-03-27"
 contributor: jghiringhelli

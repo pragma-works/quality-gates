@@ -26,5 +26,8 @@ tags:
   - TYPESCRIPT
 blocking: true
 generalizable: false
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a TypeScript project keeps source under src/ and has explicit any annotations that hide unchecked boundaries; the check is a text search of ts and tsx files that matches annotations only."
 status: approved
 contributor: jghiringhelli

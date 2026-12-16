@@ -35,6 +35,9 @@ evidence: >
   component breaks at 768px, another at 640px, a third at the Tailwind md: breakpoint (768px, but
   now a "magic number" rather than a decision). Mobile users hit layout issues only visible at exact
   viewport sizes. An ADR costs 30 minutes and prevents weeks of responsive bug triage.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a React, Next.js or static web project adds media queries, Tailwind responsive prefixes or breakpoint variables, and keeps ADRs in docs/adrs/active without a responsive strategy decision."
 status: approved
 approvedAt: "2026-05-29"
 contributor: jghiringhelli

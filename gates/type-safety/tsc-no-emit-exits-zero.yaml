@@ -17,5 +17,8 @@ tags:
   - TYPESCRIPT
 blocking: true
 generalizable: false
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a TypeScript project has a tsconfig.json and the compiler should confirm on every commit that the code type-checks; it needs tsc available on the path."
 status: approved
 contributor: jghiringhelli

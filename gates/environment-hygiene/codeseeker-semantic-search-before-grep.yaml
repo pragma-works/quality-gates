@@ -44,6 +44,9 @@ impact: low
 confidence: medium
 references:
   - https://github.com/jghiringhelli/codeseeker
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when the CodeSeeker MCP server is configured in an AI session and the task involves finding existing utilities or patterns before writing new code or adding a dependency."
 status: proposed
 source: registry
 addedAt: "2026-03-19T20:00:00Z"

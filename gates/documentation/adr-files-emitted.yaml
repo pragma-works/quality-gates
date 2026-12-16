@@ -17,5 +17,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when a specification or README refers to Architecture Decision Records (for example 'see ADR-...') and each must exist as a committed file with context, options, decision and consequences."
 status: approved
 contributor: jghiringhelli

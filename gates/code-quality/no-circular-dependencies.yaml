@@ -19,5 +19,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a TypeScript or Node project keeps sources under src/ and modules may import each other in loops; the check runs madge through npx and needs a Node toolchain."
 status: approved
 contributor: jghiringhelli

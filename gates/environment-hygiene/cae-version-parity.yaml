@@ -40,6 +40,9 @@ evidence: >
   A payment platform deployed a breaking change in the webhook signature algorithm to PRD but not
   CAE. A partner spent two days debugging their integration against CAE before discovering the
   environment mismatch. Version parity verification would have surfaced this immediately.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when gates.config.yaml declares both a cae and a prd environment with health endpoints, and customers test integrations on cae; run after a production deploy to confirm both report the same version."
 status: approved
 approvedAt: "2026-06-11"
 contributor: jghiringhelli

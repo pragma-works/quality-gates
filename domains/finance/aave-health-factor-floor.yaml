@@ -33,6 +33,9 @@ evidence: >
   and prevented it from being accepted as a valid optimization result. The borrowing rate check
   would have separately caught a 48-hour window where debt existed but zero borrowing cost was
   recorded, inflating the PnL.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a simulation or backtest models AAVE collateral and debt tick by tick, so a run could drift toward liquidation or record debt while no borrowing cost is modeled."
 status: approved
 approvedAt: "2026-03-19"
 contributor: jghiringhelli

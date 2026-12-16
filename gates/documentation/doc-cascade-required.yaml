@@ -79,6 +79,9 @@ convergence:
 likelihood: high
 impact: high
 confidence: high
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a repository uses conventional commits and a docs/manifest.yaml, and feature commits must touch a spec while fix commits must stage a regression test, to stop docs drifting from code."
 status: approved
 approvedAt: "2026-06-11"
 contributor: jghiringhelli

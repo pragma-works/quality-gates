@@ -34,6 +34,9 @@ evidence: >
   grep-and-replace across hundreds of files instead of a single token edit. Teams using design token
   enforcement report 10x faster brand update rollouts and zero dark-mode contrast failures
   post-launch.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a web project with .tsx, .jsx, .css, .scss or .less files has a token file such as tokens.css or theme.ts and component styles must use tokens, not raw color literals, for theming or dark mode."
 status: approved
 approvedAt: "2026-05-29"
 contributor: jghiringhelli

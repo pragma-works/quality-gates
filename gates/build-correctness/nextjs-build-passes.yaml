@@ -30,6 +30,9 @@ evidence: >
   verify. Projects that pass `tsc --noEmit` regularly fail `next build` due to RSC boundary
   violations. Both checks are required in CI — running only one creates a false sense of
   correctness.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when the project is a Next.js app, especially with the App Router, server and client components, server actions or dynamic imports, where tsc alone may not reveal build failures."
 status: approved
 approvedAt: "2026-05-29"
 contributor: jghiringhelli

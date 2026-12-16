@@ -29,6 +29,9 @@ provenance:
     A spec-declared response field was dropped by the backend and no contract test asserted its
     presence
   discovered_in: field use of GS, anonymized
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when an API spec such as OpenAPI declares response fields and Hurl or integration contract tests exist, so a backend that silently drops a field could still pass unit tests."
 status: approved
 approvedAt: "2026-06-08"
 contributor: jghiringhelli

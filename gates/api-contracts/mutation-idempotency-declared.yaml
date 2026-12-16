@@ -30,6 +30,9 @@ provenance:
   experiment: field-pilot-anonymized-2026
   finding: Idempotent second call rejected; no two-call contract test existed
   discovered_in: field use of GS, anonymized
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when an API has POST or DELETE endpoints that clients may retry or double-submit, or free-text create endpoints that could accept near-duplicates, and no contract test calls them twice."
 status: approved
 approvedAt: "2026-06-08"
 contributor: jghiringhelli

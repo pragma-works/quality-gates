@@ -16,5 +16,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when reviewing code that has URLs, ports, credentials, feature flags or thresholds written directly into source, or when an artifact must run in more than one environment without edits."
 status: approved
 contributor: jghiringhelli

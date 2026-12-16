@@ -22,5 +22,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when the codebase registers HTTP routes and may still carry debug, test, internal or admin paths from development; needs a project script that statically scans route registrations."
 status: approved
 contributor: jghiringhelli

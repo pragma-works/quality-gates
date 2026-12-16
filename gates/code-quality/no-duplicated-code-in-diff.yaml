@@ -33,5 +33,8 @@ tags:
   - ANY
 blocking: false
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a JavaScript or TypeScript project reviews changes as pull requests against a base branch and has duplication it cannot clear now; jscpd compares changed files with a stored baseline."
 status: approved
 contributor: jghiringhelli

@@ -35,6 +35,9 @@ provenance:
   experiment: ax-v7
   finding: v6 server started then crashed on first JWT call — tsc passed, runtime did not
   discovered_in: GS Treatment v6 server startup
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when a Node or TypeScript project runs as ESM (type module or NodeNext) and imports CommonJS packages such as jsonwebtoken, bcrypt or multer by name; tsc passes but runtime can fail."
 status: approved
 approvedAt: "2026-03-27"
 contributor: jghiringhelli

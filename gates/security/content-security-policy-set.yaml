@@ -40,6 +40,9 @@ evidence: >
   frequently shipped either absent or as an ineffective wildcard because a permissive policy "works"
   in the browser without warning. This gate exists because the deployment schema advertised a "CSP
   gate" for externallyAccessible environments while no such gate was wired.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when a service that serves browser content is reachable from the public internet and sets headers through middleware such as helmet or a reverse proxy; check whether a CSP exists and how permissive it is."
 status: approved
 approvedAt: "2026-06-11"
 contributor: jghiringhelli

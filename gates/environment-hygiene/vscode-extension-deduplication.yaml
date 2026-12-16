@@ -40,6 +40,9 @@ impact: low
 confidence: high
 references:
   - https://code.visualstudio.com/docs/editor/extension-marketplace
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when an assistant or developer is about to install a VS Code extension through the code CLI, or the editor has duplicate versions of the same extension; .vscode/extensions.json may record required versions."
 status: proposed
 source: registry
 addedAt: "2026-03-19T20:00:00Z"

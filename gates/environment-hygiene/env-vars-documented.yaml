@@ -20,5 +20,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when application source reads environment variables and the repository should list them in .env.example, a configuration doc or a README table; relies on a project-supplied scripts/check-env-docs.sh."
 status: approved
 contributor: jghiringhelli

@@ -25,5 +25,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when preparing a production release and the repository lacks a ROLLBACK.md or runbook section, or a reviewer must judge whether someone not involved in the release could run the rollback."
 status: approved
 contributor: jghiringhelli

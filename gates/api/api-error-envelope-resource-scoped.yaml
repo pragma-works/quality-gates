@@ -36,6 +36,9 @@ provenance:
     errors.<resource>[]
   external_tool: Hurl (gothinkster/realworld official contract suite)
   discovered_in: GS Treatment v6 — spec gap, not implementation error
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when an API returns validation errors as JSON and contract tests expect them keyed by resource, as in the RealWorld (Conduit) spec; look for errors.body arrays and a formatError helper."
 status: approved
 approvedAt: "2026-03-27"
 contributor: jghiringhelli

@@ -24,5 +24,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a deployable API or web service is released to Kubernetes, Railway or a canary or load-balanced setup and needs an unauthenticated /health endpoint returning JSON with status and version; needs curl and jq."
 status: approved
 contributor: jghiringhelli

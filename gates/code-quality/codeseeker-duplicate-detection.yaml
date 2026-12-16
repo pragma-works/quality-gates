@@ -39,6 +39,9 @@ impact: medium
 confidence: high
 references:
   - https://github.com/jghiringhelli/codeseeker
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when CodeSeeker is installed as an MCP tool and the team closes work in development cycles; worth running where near-identical logic accumulates and starts to diverge."
 status: proposed
 source: registry
 addedAt: "2026-03-19T20:00:00Z"

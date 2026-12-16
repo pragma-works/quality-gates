@@ -31,6 +31,9 @@ provenance:
   finding: Hurl RC1 — PUT /api/user bio:'' returned '' not null; one contract test failure
   external_tool: Hurl (gothinkster/realworld official contract suite)
   discovered_in: GS Treatment v6
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when a schema declares optional string fields as nullable and PUT or PATCH handlers accept client input where an empty string could be stored instead of null at the service layer."
 status: approved
 approvedAt: "2026-03-27"
 contributor: jghiringhelli

@@ -22,6 +22,9 @@ tags:
   - TYPESCRIPT
 blocking: true
 generalizable: false
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when the repository installs dependencies with npm (package.json and a lockfile) and should refuse commits while dependencies carry advisories at or above a severity the project chooses."
 status: approved
 contributor: jghiringhelli
 concern: dependency-vulnerabilities

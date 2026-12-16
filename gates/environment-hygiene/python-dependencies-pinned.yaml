@@ -30,5 +30,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a repository has requirements.txt or pyproject.toml and installs must be reproducible across machines, containers and AI sessions; a poetry, uv or pdm lockfile is accepted in place of pins."
 status: approved
 contributor: jghiringhelli

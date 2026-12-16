@@ -23,5 +23,8 @@ tags:
   - NODE
 blocking: false
 generalizable: false
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a JavaScript or TypeScript project has accumulated unused files, exports or dependencies and has knip entry points configured; run it as advisory until a clean run is confirmed."
 status: approved
 contributor: jghiringhelli

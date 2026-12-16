@@ -38,6 +38,9 @@ evidence: >
   was discovered during an unrelated audit. The account had to be rotated and all associated
   positions transferred. A pre-commit scan for str(.*private and logger patterns would have caught
   the line before it was ever committed.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when code imports web3 or eth_account and handles private keys, mnemonics or wallet secrets, or the repository holds .env files that must be covered by .gitignore."
 status: approved
 approvedAt: "2026-03-19"
 contributor: jghiringhelli

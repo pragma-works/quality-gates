@@ -44,6 +44,9 @@ evidence: >
   invisible until an auditor or incident asks for it, so it is routinely deferred. This gate exists
   because the deployment schema advertised an "audit logging gate" for containsPii environments
   while no such gate was wired.
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when an environment is flagged containsPii, or the data model has personal-data entities that repository or service code reads and writes, and no access audit trail exists yet."
 status: approved
 approvedAt: "2026-06-11"
 contributor: jghiringhelli

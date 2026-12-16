@@ -31,6 +31,9 @@ provenance:
     A generated document leaked raw enum labels for about three weeks; no test rendered the template
     output
   discovered_in: field use of GS, anonymized
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when the project generates content consumed outside the app, such as PDFs, emails, CSV or JSON exports or webhook payloads, and no test freezes that rendered output against a fixture."
 status: approved
 approvedAt: "2026-06-08"
 contributor: jghiringhelli

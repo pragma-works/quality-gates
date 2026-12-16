@@ -24,5 +24,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when the repository root has none of .nvmrc, .python-version, .tool-versions or .ruby-version, and the project runs on Node.js, Python or Ruby across several developer machines or CI images."
 status: approved
 contributor: jghiringhelli

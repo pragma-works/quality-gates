@@ -31,6 +31,9 @@ evidence: >
   movement that never materialized. Walk-forward validation across 3 windows (bull, sideways, bear)
   would have shown a 2/3 failure rate and zero liquidations only in the bull window, blocking
   release before deployment.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when optimized strategy parameters are about to be accepted as a release candidate and could be overfit to one market regime; needs historical data spanning distinct regimes."
 status: approved
 approvedAt: "2026-03-19"
 contributor: jghiringhelli

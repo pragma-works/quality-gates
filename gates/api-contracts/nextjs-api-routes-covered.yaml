@@ -31,6 +31,9 @@ evidence: >
   isolate. A Playwright test that clicks "Submit" cannot verify whether a 400 response from
   /api/submit returns the correct error envelope format. Hurl contract tests cover the server
   contract directly and orthogonally from the UI, making API behavior independently verifiable.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when a Next.js project has route handlers under app/api or pages/api and uses Hurl, or could adopt it, for API contract tests kept separate from browser end-to-end tests."
 status: approved
 approvedAt: "2026-05-29"
 contributor: jghiringhelli

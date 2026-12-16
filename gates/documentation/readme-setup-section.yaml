@@ -16,5 +16,8 @@ tags:
   - ANY
 blocking: false
 generalizable: true
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when a repository has a README.md and new contributors or agents need runnable setup commands to get the project working locally, without relying on unwritten knowledge."
 status: approved
 contributor: jghiringhelli

@@ -28,6 +28,9 @@ evidence: >
   React codebases. TypeScript strict mode is zero-cost to add at project setup and exponentially
   expensive to retrofit into existing code. Adding it as a gate at project initialization costs
   nothing and prevents an entire class of runtime regressions from ever entering the codebase.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a React or Next.js project uses TypeScript, or is adopting it, and components take props; the files involved are tsconfig.json with strict mode and the ESLint configuration."
 status: approved
 approvedAt: "2026-05-29"
 contributor: jghiringhelli

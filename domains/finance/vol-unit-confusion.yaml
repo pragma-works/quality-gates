@@ -26,6 +26,9 @@ evidence: >
   and missed recovery conditions in DeFi strategies. A strategy that divides an already-annualized
   vol by sqrt(365) is 19x off on crash detection thresholds. The bug is invisible in unit tests
   because the wrong value passes all plausibility checks — the check must be semantic, not numeric.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when strategy code handles volatility fields stored as percent per period and also rescales them by square root or percent factors, risking double conversion; needs the field names listed."
 status: approved
 approvedAt: "2026-03-01"
 contributor: jghiringhelli

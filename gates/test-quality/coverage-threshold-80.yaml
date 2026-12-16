@@ -23,5 +23,8 @@ tags:
   - JEST
 blocking: true
 generalizable: false
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a JavaScript or TypeScript project tests with Jest and wants a minimum line coverage enforced on pull requests; critical paths may need a stricter threshold set separately."
 status: approved
 contributor: jghiringhelli

@@ -20,5 +20,8 @@ tags:
   - ACADEMIC-PAPER
 blocking: true
 generalizable: false
+kind: judgment
+agentGuidance:
+  whenToApply: "Use when a paper's author has a relationship with a tool, product or organization central to its claims or used in all its case studies, and the disclosure may be missing or buried in the body."
 status: approved
 contributor: jghiringhelli

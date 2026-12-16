@@ -24,5 +24,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when the project has a committed contract suite (Hurl, Newman or Pact) and a staging or release-candidate environment reachable by URL, driven by a script that accepts DEPLOY_URL."
 status: approved
 contributor: jghiringhelli

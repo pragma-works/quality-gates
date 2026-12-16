@@ -42,6 +42,9 @@ evidence: >
   Headers Project), yet routinely omitted because nothing fails without them — exactly the silent
   gap a gate closes. This gate exists because the deployment schema advertised "security headers
   gate" for externallyAccessible environments while no such gate was wired.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a service is reachable from the public internet through Express, FastAPI, Django or a reverse proxy and its responses should carry HSTS, nosniff, frame and referrer headers; checkable with curl -I."
 status: approved
 approvedAt: "2026-06-11"
 contributor: jghiringhelli

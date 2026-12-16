@@ -19,5 +19,8 @@ tags:
   - JEST
 blocking: true
 generalizable: false
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a JavaScript or TypeScript project runs its tests with Jest and the suite should be green before each commit; the run also writes a JSON result file under evidence/."
 status: approved
 contributor: jghiringhelli

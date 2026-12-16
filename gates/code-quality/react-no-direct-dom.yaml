@@ -30,6 +30,9 @@ evidence: >
   SSR, stale-closure bugs in React concurrent mode, and visual glitches on re-render. The pattern is
   eliminated structurally with a simple ESLint rule — no runtime cost, zero false positives in
   well-structured code.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a React or Next.js app has components that may call document APIs directly, such as getElementById or querySelector, instead of using refs or state."
 status: approved
 approvedAt: "2026-05-29"
 contributor: jghiringhelli

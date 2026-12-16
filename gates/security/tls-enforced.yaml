@@ -26,5 +26,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a production host is deployed, including behind a platform load balancer, and its hostname is known so a plain-HTTP probe can confirm a redirect to HTTPS or a refused connection."
 status: approved
 contributor: jghiringhelli

@@ -53,7 +53,7 @@ for (const g of gates) runs[g.runs] = (runs[g.runs] || 0) + 1;
 const index = { libraryVersion: pkg.version, gateCount: gates.length, runs, tags, tagFacets, gates };
 writeFileSync(join(ROOT, "index.json"), JSON.stringify(index, null, 2) + "\n");
 
-// index-slim.json: what an assistant needs to choose gates (about 10k tokens). It then reads the one gate file at "path".
+// index-slim.json: what an assistant needs to choose gates (about 13k tokens). It then reads the one gate file at "path".
 const firstSentence = (t = "") => {
   const s = t.replace(/\s+/g, " ").trim().split(/(?<=\.)\s/)[0];
   return s.length > 160 ? s.slice(0, 157).trimEnd() + "..." : s;
@@ -66,7 +66,7 @@ const slim = {
   hooks: Object.fromEntries(hookTable.map((h) => [h.id, h.definition])),
   tags,
   gates: gates.map((g) => ({
-    id: g.id, summary: firstSentence(g.description), path: g.path, status: g.status,
+    id: g.id, ...(g.agentGuidance?.whenToApply ? { whenToApply: g.agentGuidance.whenToApply } : { summary: firstSentence(g.description) }), path: g.path, status: g.status,
     gsProperty: g.gsProperty, group: g.group, tags: g.tags, hook: g.hook, runs: g.runs,
     ...(g.kind && { kind: g.kind }), ...(g.concern && { concern: g.concern }),
     ...(g.relation && { relation: `${g.relation.type}:${g.relation.target}` }),

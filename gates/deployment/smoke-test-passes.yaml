@@ -20,5 +20,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a deployment target is reachable by URL and the repository has, or needs, a committed scripts/smoke-test.sh covering health, authentication and a core user journey before promotion."
 status: approved
 contributor: jghiringhelli

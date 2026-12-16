@@ -22,5 +22,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a project has database migrations (Flyway, Knex, TypeORM, Alembic or Prisma) and releases may need to be rolled back; relies on a project-supplied scripts/check-migration-rollbacks.sh."
 status: approved
 contributor: jghiringhelli

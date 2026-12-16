@@ -35,6 +35,9 @@ evidence: >
   each individual tick calculation was off by less than $0.001, well within plausibility checks, but
   the error compounded consistently across 1,000,000 ticks. The root cause was a single float() cast
   converting a Decimal fee amount before summing it into the running total.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when Python code imports web3, eth_account or similar and computes wei, token amounts, balances or fees, where float casts or float literals could lose precision across long runs."
 status: approved
 approvedAt: "2026-03-19"
 contributor: jghiringhelli

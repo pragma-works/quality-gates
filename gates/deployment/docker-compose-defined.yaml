@@ -18,5 +18,8 @@ tags:
   - ANY
 blocking: true
 generalizable: true
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a project needs a database, cache or queue for local development or tests and the repository root has no docker-compose.yml declaring those dependencies as named services."
 status: approved
 contributor: jghiringhelli

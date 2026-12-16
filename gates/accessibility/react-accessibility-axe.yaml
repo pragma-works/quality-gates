@@ -31,6 +31,9 @@ evidence: >
   indicator, missing landmark roles. axe-core catches these systematically. Cost: 3 lines per test
   file. Cost of not catching: WCAG compliance failures in production that require emergency
   remediations.
+kind: mechanical
+agentGuidance:
+  whenToApply: "Use when a React or Next.js app has Playwright end-to-end tests and every rendered route, authenticated or not, needs an automated axe-core accessibility scan in CI before merge."
 status: approved
 approvedAt: "2026-05-29"
 contributor: jghiringhelli

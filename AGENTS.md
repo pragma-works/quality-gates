@@ -2,7 +2,7 @@
 
 This repository is a library of quality gates. Read this file, then read only what the task needs.
 
-- To choose gates for a project: read [`index-slim.json`](index-slim.json) (about 10,000 tokens; the full [`index.json`](index.json) is about 49,000, so do not load it). Then:
+- To choose gates for a project: read [`index-slim.json`](index-slim.json) (`whenToApply` says when a gate fits a project) (about 13,000 tokens; the full [`index.json`](index.json) is about 49,000, so do not load it). Then:
   1. Keep `status: approved`, unless the person asks for proposed gates.
   2. Keep gates tagged `ANY` or `UNIVERSAL` plus the ones tagged with the project's stack (`TYPESCRIPT`, `PYTHON`, `DOCKER`, and so on). Read the stack from the project, do not guess.
   3. Narrow by `hook` (when it should run) and `property`. `runs: ready` means a command ships with the gate; `needs-tool` means a tool must be wired; `judgment` means a person decides.

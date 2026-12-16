@@ -40,6 +40,9 @@ evidence: >
   A production database snapshot was used to seed a load test environment without anonymization. The
   LTE environment was accessible to the performance testing team who were contractors, resulting in
   a data breach notification.
+kind: hybrid
+agentGuidance:
+  whenToApply: "Use when a load test environment is seeded from seed scripts, fixtures or data migrations (seed/, fixtures/, prisma seed) and real emails, phone numbers or national ID patterns could slip in."
 status: approved
 approvedAt: "2026-06-11"
 contributor: jghiringhelli
