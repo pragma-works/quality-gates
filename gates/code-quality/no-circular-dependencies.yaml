@@ -5,15 +5,17 @@ description: >-
   module B, which depends on module A — neither can be understood without the other. A stateless
   reader cannot correctly derive the behavior of either module from either alone. This is a direct
   violation of the Composable property: modules must have clean boundaries and be independently
-  derivable. In TypeScript projects, tsc --noEmit catches circular imports. For other languages, use
-  madge (Node) or equivalents.
+  derivable. The TypeScript compiler does not catch import cycles, because TypeScript accepts them;
+  madge does, for TypeScript and JavaScript. Madge also counts imports that only carry types; a team
+  that accepts those cycles lists skipTypeImports in a .madgerc file. Other languages need their own
+  tool.
 category: code-quality
 gsProperty: composable
 phase: development
 hook: pre-commit
 implementation: cli
-check: "Run: npx madge --circular --extensions ts src/ && exit 0 || exit 1"
-command: npx madge --circular --extensions ts src/ && exit 0 || exit 1
+check: "Run: npx madge --circular --extensions ts,tsx,js,jsx src/ && exit 0 || exit 1"
+command: npx madge --circular --extensions ts,tsx,js,jsx src/ && exit 0 || exit 1
 passCriterion: The command exits with code 0.
 tags:
   - ANY
@@ -21,6 +23,6 @@ blocking: true
 generalizable: true
 kind: mechanical
 agentGuidance:
-  whenToApply: "Use when a TypeScript or Node project keeps sources under src/ and modules may import each other in loops; the check runs madge through npx and needs a Node toolchain."
+  whenToApply: "Use when a TypeScript or JavaScript project keeps sources under src/ and modules may import each other in loops; it runs madge through npx (Node, and network on first run) and counts type-only imports."
 status: approved
 contributor: jghiringhelli

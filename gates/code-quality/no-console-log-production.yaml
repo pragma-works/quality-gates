@@ -1,7 +1,9 @@
 id: no-console-log-production
 title: No console.log calls in production source
 description: >-
-  No console.log, console.warn, or console.error calls appear in non-test production source files.
+  No console.* call (log, info, debug, warn, error and the rest) appears in non-test production
+  source files. A call that has to stay, such as the output of a command-line tool, carries a
+  gate:allow-console comment.
   Console statements are debug artifacts. In production code they leak implementation details, add
   noise to structured log pipelines, and frequently expose sensitive data (request payloads, user
   IDs, internal state) that should never appear in stdout. Structured logging through an injected
@@ -15,22 +17,19 @@ phase: development
 hook: pre-commit
 implementation: cli
 check: >-
-  Run: grep -rn --include='*.ts' --include='*.js' --include='*.tsx' --include='*.jsx' 'console\.'
-  src/ | grep -v '\.test\.' | grep -v '\.spec\.' | grep -v '/tests/' | grep -v '/test/' && echo
-  'console.* calls found in production source — use a structured logger' && exit 1 || exit 0
-command: >-
-  grep -rn --include='*.ts' --include='*.js' --include='*.tsx' --include='*.jsx' 'console\.' src/ |
-  grep -v '\.test\.' | grep -v '\.spec\.' | grep -v '/tests/' | grep -v '/test/' && echo 'console.*
-  calls found in production source — use a structured logger' && exit 1 || exit 0
+  Run the command. It lists every console.* call under src/ outside test files and exits 1, or exits
+  0 when there is none.
+command: |
+  hits=$(grep -rnE --include='*.ts' --include='*.js' --include='*.tsx' --include='*.jsx' 'console\.[a-zA-Z]+\(' src/ 2>/dev/null | grep -v -e '\.test\.' -e '\.spec\.' -e '/tests/' -e '/test/' -e 'gate:allow-console')
+  [ -z "$hits" ] || { echo "console.* calls in production source; use a logger, or mark one that must stay with gate:allow-console:"; echo "$hits"; exit 1; }
 passCriterion: The command exits with code 0.
 tags:
   - JAVASCRIPT
   - TYPESCRIPT
-  - ANY
 blocking: true
 generalizable: true
 kind: mechanical
 agentGuidance:
-  whenToApply: "Use when a JavaScript or TypeScript project keeps source under src/ and should log through a logger abstraction; it needs only grep and a shell, and ignores test and spec files."
+  whenToApply: "Use when a JavaScript or TypeScript project keeps source under src/ and should log through a logger; it needs only grep, skips test files, and a call that must stay carries gate:allow-console."
 status: approved
 contributor: jghiringhelli

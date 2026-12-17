@@ -34,7 +34,6 @@ passCriterion: The command exits with code 0.
 tags:
   - JAVASCRIPT
   - TYPESCRIPT
-  - ANY
 blocking: true
 generalizable: true
 kind: mechanical

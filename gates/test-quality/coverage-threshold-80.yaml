@@ -1,19 +1,20 @@
 id: coverage-threshold-80
 title: Line coverage meets the project's minimum (recommended 80%)
 description: >-
-  Test line coverage is at or above 80% for the entire project. Coverage is not a quality metric —
-  it is a derivability metric. Code that has no tests cannot be verified; behavior that cannot be
-  verified cannot be specified; a specification with unverifiable behavior is incomplete. 80% is the
-  minimum threshold at which the Verifiable property can be claimed. Critical paths (auth, financial
-  calculations, data pipelines) require 95%+ coverage enforced separately. This gate blocks merge
-  when the overall threshold is not met.
+  Test line coverage is at or above the project's minimum, recommended 80%. Coverage is not a quality
+  metric, it is a derivability metric: code that has no tests cannot be verified, and behavior that
+  cannot be verified cannot be specified. The number is the project's to choose (see metrics). Jest
+  counts only the files the tests load, unless collectCoverageFrom in the Jest configuration lists
+  the source folders; without it, untested files do not lower the figure and the percentage looks
+  better than it is. Critical paths (auth, financial calculations, data pipelines) can carry a
+  stricter threshold, set separately. This gate blocks merge when the threshold is not met.
 category: test-quality
 gsProperty: verifiable
 phase: development
 hook: pull-request
 implementation: cli
-check: "Run: jest --coverage --coverageThreshold '{\"global\":{\"lines\":80}}'"
-command: jest --coverage --coverageThreshold '{"global":{"lines":{{min-line-coverage}}}}'
+check: "Run: npx jest --coverage --coverageThreshold '{\"global\":{\"lines\":80}}'"
+command: npx jest --coverage --coverageThreshold '{"global":{"lines":{{min-line-coverage}}}}'
 metrics:
   - { name: min-line-coverage, recommended: 80, unit: percent, better: higher }
 passCriterion: The command exits with code 0.
@@ -25,6 +26,7 @@ blocking: true
 generalizable: false
 kind: mechanical
 agentGuidance:
-  whenToApply: "Use when a JavaScript or TypeScript project tests with Jest and wants a minimum line coverage enforced on pull requests; critical paths may need a stricter threshold set separately."
+  whenToApply: "Use when a JavaScript or TypeScript project tests with Jest and wants a minimum line coverage on pull requests; set collectCoverageFrom so untested files count; critical paths may need a stricter threshold."
+  doNot: Do not lower the number to make a failing pull request pass; add the missing tests, or have the person choose a new number in gates.config.yaml.
 status: approved
 contributor: jghiringhelli

@@ -78,6 +78,10 @@ for (const f of files) {
   if (g.kind) checkTax(rel, "kind", g.kind, "kind");
   if (g.cost) checkTax(rel, "cost", g.cost, "cost");
   for (const t of g.tags || []) checkTax(rel, "tag", t, "tag");
+  // A gate fits every stack or it does not: ANY/UNIVERSAL next to a language, runtime or framework tag makes the stack search show it everywhere.
+  const tags = g.tags || [];
+  if (tags.some((t) => t === "ANY" || t === "UNIVERSAL") && tags.some((t) => ["language", "runtime", "framework"].includes(TAX.tag.get(t)?.facet)))
+    errors.push(`${rel}: tags mix ANY or UNIVERSAL with a language, runtime or framework tag; keep the specific tags, or ANY alone`);
   for (const t of g.projectTypes || []) checkTax(rel, "project-type", t, "projectTypes");
   for (const e of metricErrors(g)) errors.push(`${rel}: ${e}`);
   if (!g.kind && !g.command && !g.implementation) unclassified++;

@@ -28,7 +28,6 @@ passCriterion: >
   correctly. Script exits 0. Total run time under max-run-seconds. No blank sections, no error messages, no
   spinner/loading states still active after the wait-for-data step.
 tags:
-  - UNIVERSAL
   - WEB-REACT
   - WEB-STATIC
   - API

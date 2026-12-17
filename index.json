@@ -2,9 +2,9 @@
   "libraryVersion": "1.0.0",
   "gateCount": 103,
   "runs": {
-    "needs-tool": 56,
+    "needs-tool": 55,
     "judgment": 16,
-    "ready": 31
+    "ready": 32
   },
   "tags": [
     "ACADEMIC-PAPER",
@@ -672,8 +672,7 @@
         "INFRA",
         "API",
         "WEB-REACT",
-        "WEB-NEXT",
-        "UNIVERSAL"
+        "WEB-NEXT"
       ],
       "priority": "P1",
       "likelihood": "high",
@@ -698,9 +697,6 @@
         "framework": [
           "WEB-REACT",
           "WEB-NEXT"
-        ],
-        "scope": [
-          "UNIVERSAL"
         ]
       },
       "group": "security",
@@ -779,14 +775,14 @@
     {
       "id": "coverage-threshold-80",
       "title": "Line coverage meets the project's minimum (recommended 80%)",
-      "description": "Test line coverage is at or above 80% for the entire project. Coverage is not a quality metric — it is a derivability metric. Code that has no tests cannot be verified; behavior that cannot be verified cannot be specified; a specification with unverifiable behavior is incomplete. 80% is the minimum threshold at which the Verifiable property can be claimed. Critical paths (auth, financial calculations, data pipelines) require 95%+ coverage enforced separately. This gate blocks merge when the overall threshold is not met.",
+      "description": "Test line coverage is at or above the project's minimum, recommended 80%. Coverage is not a quality metric, it is a derivability metric: code that has no tests cannot be verified, and behavior that cannot be verified cannot be specified. The number is the project's to choose (see metrics). Jest counts only the files the tests load, unless collectCoverageFrom in the Jest configuration lists the source folders; without it, untested files do not lower the figure and the percentage looks better than it is. Critical paths (auth, financial calculations, data pipelines) can carry a stricter threshold, set separately. This gate blocks merge when the threshold is not met.",
       "category": "test-quality",
       "gsProperty": "verifiable",
       "phase": "development",
       "hook": "pull-request",
       "implementation": "cli",
-      "check": "Run: jest --coverage --coverageThreshold '{\"global\":{\"lines\":80}}'",
-      "command": "jest --coverage --coverageThreshold '{\"global\":{\"lines\":80}}'",
+      "check": "Run: npx jest --coverage --coverageThreshold '{\"global\":{\"lines\":80}}'",
+      "command": "npx jest --coverage --coverageThreshold '{\"global\":{\"lines\":80}}'",
       "metrics": [
         {
           "name": "min-line-coverage",
@@ -805,7 +801,8 @@
       "generalizable": false,
       "kind": "mechanical",
       "agentGuidance": {
-        "whenToApply": "Use when a JavaScript or TypeScript project tests with Jest and wants a minimum line coverage enforced on pull requests; critical paths may need a stricter threshold set separately."
+        "whenToApply": "Use when a JavaScript or TypeScript project tests with Jest and wants a minimum line coverage on pull requests; set collectCoverageFrom so untested files count; critical paths may need a stricter threshold.",
+        "doNot": "Do not lower the number to make a failing pull request pass; add the missing tests, or have the person choose a new number in gates.config.yaml."
       },
       "status": "approved",
       "contributor": "jghiringhelli",
@@ -821,7 +818,7 @@
       },
       "group": "code-and-tests",
       "runs": "ready",
-      "commandTemplate": "jest --coverage --coverageThreshold '{\"global\":{\"lines\":{{min-line-coverage}}}}'"
+      "commandTemplate": "npx jest --coverage --coverageThreshold '{\"global\":{\"lines\":{{min-line-coverage}}}}'"
     },
     {
       "id": "cyclomatic-complexity-max-10",
@@ -864,24 +861,24 @@
     {
       "id": "db-migrations-reversible",
       "title": "Database migrations have a rollback path",
-      "description": "Every database migration file must include a rollback or down function alongside the up migration. An irreversible migration is a deployment risk: if a release must be rolled back, schema changes without a rollback path can leave the database in a state incompatible with the previous application version. Applies to all migration systems: Flyway (V and U scripts paired), Knex/TypeORM (exports.down), Alembic (downgrade function), Prisma (migration with shadow database validation). Gate passes when every migration file that has an up path also has a corresponding down/rollback path, or is explicitly annotated as intentionally irreversible with a documented justification. Irreversible gates without justification are a hard block.",
+      "description": "Every database migration has a way back: a down function next to the up one, or a note that says it cannot go back and why (a comment that contains \"irreversible:\" followed by the reason). An irreversible migration is a deployment risk: if a release must be rolled back, schema changes without a way back can leave the database in a state the previous application version cannot use. The command checks Knex, Sequelize and TypeORM migration files (a down function), Alembic (a downgrade function) and Flyway (an undo script U<version> next to each V<version>). It looks for the function, not for what it does: an empty down passes. It does not apply to Prisma Migrate, whose migrations only go forward; a Prisma project covers rollback with a documented plan (see rollback-plan-documented) and with changes that keep the previous version working, and the command only says so.",
       "category": "deployment",
       "gsProperty": "defended",
-      "phase": "pre-release",
+      "phase": "development",
       "hook": "pull-request",
       "implementation": "cli",
-      "check": "Run: ./scripts/check-migration-rollbacks.sh",
-      "command": "./scripts/check-migration-rollbacks.sh",
+      "check": "Run the command. It lists each migration file that has no down path and no \"irreversible: <reason>\" note, and exits 1; it exits 0 when every file has one, or when there are no migrations of a supported kind.",
+      "command": "bad=0; checked=0\nnote='irreversible:[[:space:]]*[A-Za-z]'\nwhile IFS= read -r f; do\n  checked=$((checked+1)); grep -qE \"$note\" \"$f\" && continue\n  grep -qE '(^|[^A-Za-z0-9_])down[[:space:]]*(\\(|:|=)|function[[:space:]]+down' \"$f\" || { echo \"no down path: $f\"; bad=1; }\ndone < <(find . \\( -path '*/migrations/*.js' -o -path '*/migrations/*.ts' \\) -not -path '*/node_modules/*' -not -name '*.d.ts' -type f)\nwhile IFS= read -r f; do\n  grep -q 'def upgrade' \"$f\" || continue\n  checked=$((checked+1)); grep -qE \"$note\" \"$f\" && continue\n  grep -q 'def downgrade' \"$f\" || { echo \"no downgrade: $f\"; bad=1; }\ndone < <(find . -path '*/versions/*.py' -not -path '*/node_modules/*' -not -path '*/site-packages/*' -not -path '*/venv/*' -not -path '*/.venv/*' -type f)\nwhile IFS= read -r f; do\n  checked=$((checked+1)); grep -qE \"$note\" \"$f\" && continue\n  v=$(basename \"$f\" | sed -E 's/^V([0-9]+([._][0-9]+)*)__.*/\\1/')\n  ls \"$(dirname \"$f\")\"/U\"$v\"__*.sql >/dev/null 2>&1 || { echo \"no undo script U$v: $f\"; bad=1; }\ndone < <(find . -path '*/db/migration/V*__*.sql' -not -path '*/node_modules/*' -type f)\nif [ -n \"$(find . -path '*/migrations/*/migration.sql' -not -path '*/node_modules/*' -type f | head -1)\" ]; then echo \"Prisma migrations only go forward; this gate does not apply to them. Cover rollback with rollback-plan-documented.\"; fi\n[ \"$checked\" -gt 0 ] || echo \"No Knex, Sequelize, TypeORM, Alembic or Flyway migrations found: nothing to check.\"\n[ \"$bad\" -eq 0 ] || { echo \"Add a down path to each file above, or a comment 'irreversible: <reason>'.\"; exit 1; }\n",
       "passCriterion": "The command exits with code 0.",
       "tags": [
-        "DATABASE",
-        "ANY"
+        "DATABASE"
       ],
       "blocking": true,
       "generalizable": true,
       "kind": "mechanical",
       "agentGuidance": {
-        "whenToApply": "Use when a project has database migrations (Flyway, Knex, TypeORM, Alembic or Prisma) and releases may need to be rolled back; relies on a project-supplied scripts/check-migration-rollbacks.sh."
+        "whenToApply": "Use when a project has Knex, Sequelize, TypeORM, Alembic or Flyway migrations and releases may need rolling back; not for Prisma Migrate, which only goes forward.",
+        "askThePersonWhen": "A migration drops or rewrites data. The person decides whether it can really go back and writes the reason."
       },
       "status": "approved",
       "contributor": "jghiringhelli",
@@ -889,13 +886,10 @@
       "facets": {
         "project-type": [
           "DATABASE"
-        ],
-        "scope": [
-          "ANY"
         ]
       },
       "group": "delivery-and-environment",
-      "runs": "needs-tool"
+      "runs": "ready"
     },
     {
       "id": "dependency-audit",
@@ -1443,8 +1437,7 @@
       "passCriterion": "The command exits with code 0.",
       "tags": [
         "JAVASCRIPT",
-        "TYPESCRIPT",
-        "ANY"
+        "TYPESCRIPT"
       ],
       "blocking": true,
       "generalizable": true,
@@ -1459,9 +1452,6 @@
         "language": [
           "JAVASCRIPT",
           "TYPESCRIPT"
-        ],
-        "scope": [
-          "ANY"
         ]
       },
       "group": "code-and-tests",
@@ -2371,14 +2361,14 @@
     {
       "id": "no-circular-dependencies",
       "title": "No circular module dependencies",
-      "description": "The module dependency graph is acyclic. Circular dependencies mean module A's behavior depends on module B, which depends on module A — neither can be understood without the other. A stateless reader cannot correctly derive the behavior of either module from either alone. This is a direct violation of the Composable property: modules must have clean boundaries and be independently derivable. In TypeScript projects, tsc --noEmit catches circular imports. For other languages, use madge (Node) or equivalents.",
+      "description": "The module dependency graph is acyclic. Circular dependencies mean module A's behavior depends on module B, which depends on module A — neither can be understood without the other. A stateless reader cannot correctly derive the behavior of either module from either alone. This is a direct violation of the Composable property: modules must have clean boundaries and be independently derivable. The TypeScript compiler does not catch import cycles, because TypeScript accepts them; madge does, for TypeScript and JavaScript. Madge also counts imports that only carry types; a team that accepts those cycles lists skipTypeImports in a .madgerc file. Other languages need their own tool.",
       "category": "code-quality",
       "gsProperty": "composable",
       "phase": "development",
       "hook": "pre-commit",
       "implementation": "cli",
-      "check": "Run: npx madge --circular --extensions ts src/ && exit 0 || exit 1",
-      "command": "npx madge --circular --extensions ts src/ && exit 0 || exit 1",
+      "check": "Run: npx madge --circular --extensions ts,tsx,js,jsx src/ && exit 0 || exit 1",
+      "command": "npx madge --circular --extensions ts,tsx,js,jsx src/ && exit 0 || exit 1",
       "passCriterion": "The command exits with code 0.",
       "tags": [
         "ANY"
@@ -2387,7 +2377,7 @@
       "generalizable": true,
       "kind": "mechanical",
       "agentGuidance": {
-        "whenToApply": "Use when a TypeScript or Node project keeps sources under src/ and modules may import each other in loops; the check runs madge through npx and needs a Node toolchain."
+        "whenToApply": "Use when a TypeScript or JavaScript project keeps sources under src/ and modules may import each other in loops; it runs madge through npx (Node, and network on first run) and counts type-only imports."
       },
       "status": "approved",
       "contributor": "jghiringhelli",
@@ -2403,25 +2393,24 @@
     {
       "id": "no-console-log-production",
       "title": "No console.log calls in production source",
-      "description": "No console.log, console.warn, or console.error calls appear in non-test production source files. Console statements are debug artifacts. In production code they leak implementation details, add noise to structured log pipelines, and frequently expose sensitive data (request payloads, user IDs, internal state) that should never appear in stdout. Structured logging through an injected logger abstraction (winston, pino, std/log) is the correct pattern: it is configurable, level-filtered, structured (JSON), and replaceable in tests with a null logger. A console.log that survives to production was never cleaned up — it means the developer was debugging and did not finish. This gate makes that visible at commit time rather than in a production log audit.",
+      "description": "No console.* call (log, info, debug, warn, error and the rest) appears in non-test production source files. A call that has to stay, such as the output of a command-line tool, carries a gate:allow-console comment. Console statements are debug artifacts. In production code they leak implementation details, add noise to structured log pipelines, and frequently expose sensitive data (request payloads, user IDs, internal state) that should never appear in stdout. Structured logging through an injected logger abstraction (winston, pino, std/log) is the correct pattern: it is configurable, level-filtered, structured (JSON), and replaceable in tests with a null logger. A console.log that survives to production was never cleaned up — it means the developer was debugging and did not finish. This gate makes that visible at commit time rather than in a production log audit.",
       "category": "code-quality",
       "gsProperty": "executable",
       "phase": "development",
       "hook": "pre-commit",
       "implementation": "cli",
-      "check": "Run: grep -rn --include='*.ts' --include='*.js' --include='*.tsx' --include='*.jsx' 'console\\.' src/ | grep -v '\\.test\\.' | grep -v '\\.spec\\.' | grep -v '/tests/' | grep -v '/test/' && echo 'console.* calls found in production source — use a structured logger' && exit 1 || exit 0",
-      "command": "grep -rn --include='*.ts' --include='*.js' --include='*.tsx' --include='*.jsx' 'console\\.' src/ | grep -v '\\.test\\.' | grep -v '\\.spec\\.' | grep -v '/tests/' | grep -v '/test/' && echo 'console.* calls found in production source — use a structured logger' && exit 1 || exit 0",
+      "check": "Run the command. It lists every console.* call under src/ outside test files and exits 1, or exits 0 when there is none.",
+      "command": "hits=$(grep -rnE --include='*.ts' --include='*.js' --include='*.tsx' --include='*.jsx' 'console\\.[a-zA-Z]+\\(' src/ 2>/dev/null | grep -v -e '\\.test\\.' -e '\\.spec\\.' -e '/tests/' -e '/test/' -e 'gate:allow-console')\n[ -z \"$hits\" ] || { echo \"console.* calls in production source; use a logger, or mark one that must stay with gate:allow-console:\"; echo \"$hits\"; exit 1; }\n",
       "passCriterion": "The command exits with code 0.",
       "tags": [
         "JAVASCRIPT",
-        "TYPESCRIPT",
-        "ANY"
+        "TYPESCRIPT"
       ],
       "blocking": true,
       "generalizable": true,
       "kind": "mechanical",
       "agentGuidance": {
-        "whenToApply": "Use when a JavaScript or TypeScript project keeps source under src/ and should log through a logger abstraction; it needs only grep and a shell, and ignores test and spec files."
+        "whenToApply": "Use when a JavaScript or TypeScript project keeps source under src/ and should log through a logger; it needs only grep, skips test files, and a call that must stay carries gate:allow-console."
       },
       "status": "approved",
       "contributor": "jghiringhelli",
@@ -2430,9 +2419,6 @@
         "language": [
           "JAVASCRIPT",
           "TYPESCRIPT"
-        ],
-        "scope": [
-          "ANY"
         ]
       },
       "group": "code-and-tests",
@@ -2628,8 +2614,7 @@
       "tags": [
         "JAVASCRIPT",
         "TYPESCRIPT",
-        "NODE",
-        "ANY"
+        "NODE"
       ],
       "blocking": false,
       "generalizable": true,
@@ -2647,9 +2632,6 @@
         ],
         "runtime": [
           "NODE"
-        ],
-        "scope": [
-          "ANY"
         ]
       },
       "group": "code-and-tests",
@@ -2659,14 +2641,14 @@
     {
       "id": "no-hardcoded-secrets",
       "title": "No hardcoded secrets in source",
-      "description": "No credentials, API keys, JWT secrets, passwords, or connection strings appear as literal values in source files. Secret detection runs on every commit. Hardcoded secrets are not a code smell — they are a security boundary violation. Any secret committed to version control is compromised by definition. Secrets must be injected via environment variables validated at startup, never embedded in code or committed config files.",
+      "description": "No credentials, API keys, JWT secrets, passwords, or connection strings appear as literal values in source files. The check reads the lines a commit adds and flags three common shapes: a quoted literal assigned to a name that ends in password, secret, token, api key or credential; a dotenv line such as API_KEY=value; and a literal fallback after a secret, as in process.env.JWT_SECRET || 'value'. It is a first filter, not a full scanner: it does not read history or files the commit does not touch, and it cannot see a secret built from pieces. It skips values that are version numbers, so package manifests pass, and it flags interface text keyed by a secret-like name, such as password: 'Contraseña'; mark that line as reviewed. Hardcoded secrets are not a code smell, they are a security boundary violation. Any secret committed to version control is compromised by definition. Secrets must be injected via environment variables validated at startup, never embedded in code or committed config files.",
       "category": "security",
       "gsProperty": "defended",
       "phase": "development",
       "hook": "pre-commit",
       "implementation": "cli",
-      "check": "Run: git diff --staged | grep -qE '(password|secret|api_key|apikey|token|credential)\\s*=\\s*[^$\\s]{5,}' && exit 1 || exit 0",
-      "command": "git diff --staged | grep -qE '(password|secret|api_key|apikey|token|credential)\\s*=\\s*[^$\\s]{5,}' && exit 1 || exit 0",
+      "check": "Run the command. It exits 1 and prints how many staged lines look like hardcoded secrets (never the lines themselves), and exits 0 when none do.",
+      "command": "K='(password|passwd|secret|api[_-]?key|token|credential|private[_-]?key)'\nQ=\"[\\\"']\"\nn=$(git diff --staged -U0 | grep -E '^\\+[^+]' | grep -v 'gate:allow-secret' | grep -vE \"[:=][[:space:]]*${Q}[~<>=*^]*[0-9]+(\\.[0-9x*]+)+[^\\\"']*${Q},?[[:space:]]*\\$\" | grep -ciE \"${K}[\\\"']?[[:space:]]*[:=][[:space:]]*${Q}[^\\\"'\\$[:space:]]{5,}${Q}|^\\+[A-Za-z0-9_]*${K}=[^\\$[:space:]]{5,}|${K}.*(\\|\\||\\?\\?)[[:space:]]*${Q}[^\\\"']{5,}${Q}\")\n[ \"$n\" -eq 0 ] || { echo \"$n staged line(s) look like hardcoded secrets. Run git diff --staged, and move each value to an environment variable. If a value is not a secret, mark that line with gate:allow-secret.\"; exit 1; }\n",
       "passCriterion": "The command exits with code 0.",
       "tags": [
         "ANY"
@@ -2688,8 +2670,8 @@
       ],
       "agentGuidance": {
         "whenToApply": "Always, on every commit, in every project.",
-        "howToVerify": "Stage a file that contains a fake key such as password = abcdef123 and confirm the commit is refused; then remove it.",
-        "doNot": "Do not weaken the pattern to silence a false positive; move the value to an environment variable, or add a narrow, reviewed exception.",
+        "howToVerify": "Stage a file that contains a fake key such as const apiKey = 'abcdef123456'; and confirm the commit is refused; then remove it.",
+        "doNot": "Do not weaken the pattern to silence a false positive; move the value to an environment variable, or, after review, mark that one line with a gate:allow-secret comment.",
         "askThePersonWhen": "A flagged value turns out to be a real credential. It is already compromised and the person must rotate it."
       },
       "status": "approved",
@@ -3157,7 +3139,6 @@
       ],
       "passCriterion": "All element assertions pass. Screenshot artifact saved and visually confirms the page renders correctly. Script exits 0. Total run time under max-run-seconds. No blank sections, no error messages, no spinner/loading states still active after the wait-for-data step.\n",
       "tags": [
-        "UNIVERSAL",
         "WEB-REACT",
         "WEB-STATIC",
         "API"
@@ -3173,9 +3154,6 @@
       "contributor": "jghiringhelli",
       "path": "gates/universal/playwright-ui-smoke-test.yaml",
       "facets": {
-        "scope": [
-          "UNIVERSAL"
-        ],
         "framework": [
           "WEB-REACT"
         ],
@@ -3300,18 +3278,17 @@
     {
       "id": "python-dependencies-pinned",
       "title": "Python dependencies are pinned to exact versions",
-      "description": "Python projects must have a locked dependency file with pinned versions. A requirements.txt without version pins, or a pyproject.toml without a lockfile, resolves to whatever is current at install time — producing environment drift across machines, containers, and AI sessions. The exact versions in the lockfile are the specification: they are the versions that passed tests, not a range of versions that might. Gate passes when: requirements.txt exists with all entries pinned (==), OR pyproject.toml exists alongside poetry.lock, uv.lock, or pdm.lock.",
+      "description": "Python projects must have a locked dependency file with pinned versions. A requirements.txt without version pins, or a pyproject.toml without a lockfile, resolves to whatever is current at install time — producing environment drift across machines, containers, and AI sessions. The exact versions in the lockfile are the specification: they are the versions that passed tests, not a range of versions that might. Gate passes when: requirements.txt exists with all entries pinned (==), OR pyproject.toml exists alongside poetry.lock, uv.lock, or pdm.lock. Blank lines, comments and option lines such as -r or --index-url are ignored.",
       "category": "environment-hygiene",
       "gsProperty": "executable",
       "phase": "development",
       "hook": "pull-request",
       "implementation": "cli",
-      "check": "Run: if [ -f requirements.txt ]; then\n  grep -vE \"^#|^$|==\" requirements.txt && echo \"FAIL: unpinned deps in requirements.txt\" && exit 1 || exit 0;\nelif [ -f pyproject.toml ]; then\n  ([ -f poetry.lock ] || [ -f uv.lock ] || [ -f pdm.lock ]) || { echo \"FAIL: no lockfile found\"; exit 1; };\nelse echo \"FAIL: no Python dependency file\"; exit 1; fi\n",
-      "command": "if [ -f requirements.txt ]; then\n  grep -vE \"^#|^$|==\" requirements.txt && echo \"FAIL: unpinned deps in requirements.txt\" && exit 1 || exit 0;\nelif [ -f pyproject.toml ]; then\n  ([ -f poetry.lock ] || [ -f uv.lock ] || [ -f pdm.lock ]) || { echo \"FAIL: no lockfile found\"; exit 1; };\nelse echo \"FAIL: no Python dependency file\"; exit 1; fi\n",
+      "check": "Run: if [ -f requirements.txt ]; then\n  grep -vE '^[[:space:]]*(#|-|$)|==' requirements.txt && echo \"FAIL: unpinned deps in requirements.txt\" && exit 1 || exit 0;\nelif [ -f pyproject.toml ]; then\n  ([ -f poetry.lock ] || [ -f uv.lock ] || [ -f pdm.lock ]) || { echo \"FAIL: no lockfile found\"; exit 1; };\nelse echo \"FAIL: no Python dependency file\"; exit 1; fi\n",
+      "command": "if [ -f requirements.txt ]; then\n  grep -vE '^[[:space:]]*(#|-|$)|==' requirements.txt && echo \"FAIL: unpinned deps in requirements.txt\" && exit 1 || exit 0;\nelif [ -f pyproject.toml ]; then\n  ([ -f poetry.lock ] || [ -f uv.lock ] || [ -f pdm.lock ]) || { echo \"FAIL: no lockfile found\"; exit 1; };\nelse echo \"FAIL: no Python dependency file\"; exit 1; fi\n",
       "passCriterion": "The command exits with code 0.",
       "tags": [
-        "PYTHON",
-        "ANY"
+        "PYTHON"
       ],
       "blocking": true,
       "generalizable": true,
@@ -3325,9 +3302,6 @@
       "facets": {
         "language": [
           "PYTHON"
-        ],
-        "scope": [
-          "ANY"
         ]
       },
       "group": "delivery-and-environment",

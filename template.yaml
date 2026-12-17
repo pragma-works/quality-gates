@@ -20,7 +20,7 @@ command: your-command --flags  # optional: exits 0 on pass, non-zero on fail
 passCriterion: A yes or a no statement. Not "review required".
 failureMessage: What the person sees when it fails.
 fixHint: The first thing to try.
-tags: [ANY]                     # upper case; ANY if it does not depend on a language or tool; add stack tags
+tags: [ANY]                     # upper case; ANY alone if it does not depend on a language or tool, otherwise only the tags of the stack it needs (validate refuses both together)
 evidence: >
   A real failure this gate would have caught, described as a pattern. No project, customer or employer names.
 kind: mechanical                # mechanical: a command decides | judgment: a person decides | hybrid: a tool narrows, a person decides

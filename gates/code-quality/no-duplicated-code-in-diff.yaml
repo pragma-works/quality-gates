@@ -30,7 +30,6 @@ tags:
   - JAVASCRIPT
   - TYPESCRIPT
   - NODE
-  - ANY
 blocking: false
 generalizable: true
 kind: mechanical

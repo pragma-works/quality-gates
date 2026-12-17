@@ -1,29 +1,53 @@
 id: db-migrations-reversible
 title: Database migrations have a rollback path
 description: >-
-  Every database migration file must include a rollback or down function alongside the up migration.
-  An irreversible migration is a deployment risk: if a release must be rolled back, schema changes
-  without a rollback path can leave the database in a state incompatible with the previous
-  application version. Applies to all migration systems: Flyway (V and U scripts paired),
-  Knex/TypeORM (exports.down), Alembic (downgrade function), Prisma (migration with shadow database
-  validation). Gate passes when every migration file that has an up path also has a corresponding
-  down/rollback path, or is explicitly annotated as intentionally irreversible with a documented
-  justification. Irreversible gates without justification are a hard block.
+  Every database migration has a way back: a down function next to the up one, or a note that says
+  it cannot go back and why (a comment that contains "irreversible:" followed by the reason). An
+  irreversible migration is a deployment risk: if a release must be rolled back, schema changes
+  without a way back can leave the database in a state the previous application version cannot use.
+  The command checks Knex, Sequelize and TypeORM migration files (a down function), Alembic (a
+  downgrade function) and Flyway (an undo script U<version> next to each V<version>). It looks for
+  the function, not for what it does: an empty down passes. It does not apply to Prisma Migrate,
+  whose migrations only go forward; a Prisma project covers rollback with a documented plan (see
+  rollback-plan-documented) and with changes that keep the previous version working, and the command
+  only says so.
 category: deployment
 gsProperty: defended
-phase: pre-release
+phase: development
 hook: pull-request
 implementation: cli
-check: "Run: ./scripts/check-migration-rollbacks.sh"
-command: ./scripts/check-migration-rollbacks.sh
+check: >-
+  Run the command. It lists each migration file that has no down path and no "irreversible: <reason>"
+  note, and exits 1; it exits 0 when every file has one, or when there are no migrations of a
+  supported kind.
+command: |
+  bad=0; checked=0
+  note='irreversible:[[:space:]]*[A-Za-z]'
+  while IFS= read -r f; do
+    checked=$((checked+1)); grep -qE "$note" "$f" && continue
+    grep -qE '(^|[^A-Za-z0-9_])down[[:space:]]*(\(|:|=)|function[[:space:]]+down' "$f" || { echo "no down path: $f"; bad=1; }
+  done < <(find . \( -path '*/migrations/*.js' -o -path '*/migrations/*.ts' \) -not -path '*/node_modules/*' -not -name '*.d.ts' -type f)
+  while IFS= read -r f; do
+    grep -q 'def upgrade' "$f" || continue
+    checked=$((checked+1)); grep -qE "$note" "$f" && continue
+    grep -q 'def downgrade' "$f" || { echo "no downgrade: $f"; bad=1; }
+  done < <(find . -path '*/versions/*.py' -not -path '*/node_modules/*' -not -path '*/site-packages/*' -not -path '*/venv/*' -not -path '*/.venv/*' -type f)
+  while IFS= read -r f; do
+    checked=$((checked+1)); grep -qE "$note" "$f" && continue
+    v=$(basename "$f" | sed -E 's/^V([0-9]+([._][0-9]+)*)__.*/\1/')
+    ls "$(dirname "$f")"/U"$v"__*.sql >/dev/null 2>&1 || { echo "no undo script U$v: $f"; bad=1; }
+  done < <(find . -path '*/db/migration/V*__*.sql' -not -path '*/node_modules/*' -type f)
+  if [ -n "$(find . -path '*/migrations/*/migration.sql' -not -path '*/node_modules/*' -type f | head -1)" ]; then echo "Prisma migrations only go forward; this gate does not apply to them. Cover rollback with rollback-plan-documented."; fi
+  [ "$checked" -gt 0 ] || echo "No Knex, Sequelize, TypeORM, Alembic or Flyway migrations found: nothing to check."
+  [ "$bad" -eq 0 ] || { echo "Add a down path to each file above, or a comment 'irreversible: <reason>'."; exit 1; }
 passCriterion: The command exits with code 0.
 tags:
   - DATABASE
-  - ANY
 blocking: true
 generalizable: true
 kind: mechanical
 agentGuidance:
-  whenToApply: "Use when a project has database migrations (Flyway, Knex, TypeORM, Alembic or Prisma) and releases may need to be rolled back; relies on a project-supplied scripts/check-migration-rollbacks.sh."
+  whenToApply: "Use when a project has Knex, Sequelize, TypeORM, Alembic or Flyway migrations and releases may need rolling back; not for Prisma Migrate, which only goes forward."
+  askThePersonWhen: A migration drops or rewrites data. The person decides whether it can really go back and writes the reason.
 status: approved
 contributor: jghiringhelli

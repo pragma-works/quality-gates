@@ -6,7 +6,8 @@ description: >-
   install time — producing environment drift across machines, containers, and AI sessions. The exact
   versions in the lockfile are the specification: they are the versions that passed tests, not a
   range of versions that might. Gate passes when: requirements.txt exists with all entries pinned
-  (==), OR pyproject.toml exists alongside poetry.lock, uv.lock, or pdm.lock.
+  (==), OR pyproject.toml exists alongside poetry.lock, uv.lock, or pdm.lock. Blank lines, comments and
+  option lines such as -r or --index-url are ignored.
 category: environment-hygiene
 gsProperty: executable
 phase: development
@@ -14,20 +15,19 @@ hook: pull-request
 implementation: cli
 check: |
   Run: if [ -f requirements.txt ]; then
-    grep -vE "^#|^$|==" requirements.txt && echo "FAIL: unpinned deps in requirements.txt" && exit 1 || exit 0;
+    grep -vE '^[[:space:]]*(#|-|$)|==' requirements.txt && echo "FAIL: unpinned deps in requirements.txt" && exit 1 || exit 0;
   elif [ -f pyproject.toml ]; then
     ([ -f poetry.lock ] || [ -f uv.lock ] || [ -f pdm.lock ]) || { echo "FAIL: no lockfile found"; exit 1; };
   else echo "FAIL: no Python dependency file"; exit 1; fi
 command: |
   if [ -f requirements.txt ]; then
-    grep -vE "^#|^$|==" requirements.txt && echo "FAIL: unpinned deps in requirements.txt" && exit 1 || exit 0;
+    grep -vE '^[[:space:]]*(#|-|$)|==' requirements.txt && echo "FAIL: unpinned deps in requirements.txt" && exit 1 || exit 0;
   elif [ -f pyproject.toml ]; then
     ([ -f poetry.lock ] || [ -f uv.lock ] || [ -f pdm.lock ]) || { echo "FAIL: no lockfile found"; exit 1; };
   else echo "FAIL: no Python dependency file"; exit 1; fi
 passCriterion: The command exits with code 0.
 tags:
   - PYTHON
-  - ANY
 blocking: true
 generalizable: true
 kind: mechanical
