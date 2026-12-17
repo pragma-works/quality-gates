@@ -24,7 +24,7 @@ function createServer() {
 
   server.registerTool("gates_search", {
     title: "Search quality gates",
-    description: "Find quality gates that fit a project. Each result says when the gate fits (whenToApply). Filters combine with AND. Gates tagged ANY or UNIVERSAL match every stack. Only approved gates unless status is set. Read a gate with gates_get before recommending it.",
+    description: "Find quality gates that fit a project. Each result says when the gate fits (whenToApply). Filters combine with AND. With stack set, gates made for that stack come first (stackMatch: specific), then the ones tagged ANY or UNIVERSAL, which fit every stack (generic); totalSpecific and totalGeneric say how many of each, and the list is cut at limit, so raise it or narrow it. A result with related lists other gates that cover the same ground. Only approved gates unless status is set. Read a gate with gates_get before recommending it.",
     inputSchema: z.object({
       text: z.string().optional().describe("Words to look for in the id, title, whenToApply, description and tags"),
       stack: z.string().optional().describe("A technology tag from gates_facets, for example TYPESCRIPT or PYTHON"),
@@ -42,7 +42,7 @@ function createServer() {
 
   server.registerTool("gates_get", {
     title: "Read one quality gate",
-    description: "Return one gate in full: what it checks, the pass criterion, and the command with its numbers filled in. Numbers are recommendations; pass the path to the project's gates.config.yaml as configPath to use the project's own. This tool never runs the command.",
+    description: "Return one gate in full: what it checks, the pass criterion, and the command with its numbers filled in. related lists the gates that overlap it; if the project uses the tool a variant is built for and that variant ships a command (runs: ready), recommend the variant. Numbers are recommendations; pass the path to the project's gates.config.yaml as configPath to use the project's own. This tool never runs the command.",
     inputSchema: z.object({
       id: z.string().describe("Gate id from gates_search"),
       configPath: z.string().optional().describe("Absolute path to the project's gates.config.yaml"),

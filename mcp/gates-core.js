@@ -22,15 +22,33 @@ export function load(root = ROOT) {
 
 const count = (items) => { const c = {}; for (const v of items.flat().filter(Boolean)) c[v] = (c[v] || 0) + 1; return c; };
 const lc = (s) => String(s ?? "").toLowerCase();
+const GENERIC = ["ANY", "UNIVERSAL"];
+const LABEL = { duplicateOf: "duplicate", variantOf: "variant", partOf: "part" };
+
+
+// Other gates that cover the same ground: same concern, or linked by relation in either direction.
+function relatedTo(index, g) {
+  const out = [];
+  for (const x of index.gates) {
+    if (x.id === g.id) continue;
+    const theirs = x.relation?.target === g.id, mine = g.relation?.target === x.id;
+    if (!theirs && !mine && !(g.concern && x.concern === g.concern)) continue;
+    const how = theirs ? `${x.id} is a ${LABEL[x.relation.type] || x.relation.type} of this gate` : mine ? `this gate is a ${LABEL[g.relation.type] || g.relation.type} of ${x.id}` : "covers the same concern";
+    out.push({ id: x.id, how, runs: x.runs, status: x.status, whenToApply: x.agentGuidance?.whenToApply });
+  }
+  return out;
+}
 
 // What can be filtered on, what each value means, and how many gates have it.
 export function facets({ index, taxonomies }) {
-  const gates = index.gates;
+  const all = index.gates;
+  const gates = all.filter((g) => g.status === "approved"); // the gates gates_search returns by default, so counts match
+
   const withDefs = (counts, defs) => Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([value, n]) => ({ value, gates: n, ...(defs?.[value]?.definition && { meaning: defs[value].definition }) }));
   const tagFacets = {};
   for (const [tag, n] of Object.entries(count(gates.map((g) => g.tags)))) (tagFacets[index.tagFacets[tag] || "other"] ||= []).push({ value: tag, gates: n, ...(taxonomies.tag[tag]?.definition && { meaning: taxonomies.tag[tag].definition }) });
   return {
-    note: "Pass these values as filters to gates_search. stack takes a tag from tags (ANY and UNIVERSAL gates always match). Only approved gates are searched unless status is set.",
+    note: "Pass these values as filters to gates_search. Counts are for approved gates, the ones searched by default; status lists all. stack takes a tag from tags: gates made for that stack come first, then the ones tagged ANY or UNIVERSAL, which fit every stack.",
     total: gates.length,
     filters: {
       group: withDefs(count(gates.map((g) => g.group))),
@@ -39,7 +57,7 @@ export function facets({ index, taxonomies }) {
       runs: withDefs(count(gates.map((g) => g.runs)), Object.fromEntries(Object.entries(RUNS).map(([k, v]) => [k, { definition: v }]))),
       kind: withDefs(count(gates.map((g) => g.kind)), taxonomies.kind),
       concern: withDefs(count(gates.map((g) => g.concern))),
-      status: withDefs(count(gates.map((g) => g.status))),
+      status: withDefs(count(all.map((g) => g.status))),
       stack: tagFacets,
     },
   };
@@ -58,28 +76,41 @@ export function search({ index }, q = {}) {
     if (q.kind && g.kind !== q.kind) continue;
     if (q.concern && g.concern !== q.concern) continue;
     if (q.hook && ![g.hook].flat().includes(q.hook)) continue;
-    if (stack) { const t = g.tags.map((x) => x.toUpperCase()); if (!(t.includes(stack) || t.includes("ANY") || t.includes("UNIVERSAL"))) continue; }
+    let stackMatch;
+    if (stack) {
+      const t = g.tags.map((x) => x.toUpperCase());
+      if (GENERIC.includes(stack) || t.includes(stack)) stackMatch = "specific";
+      else if (t.some((x) => GENERIC.includes(x))) stackMatch = "generic";
+      else continue;
+    }
     let score = 0;
     if (words.length) {
       const head = lc([g.id, g.title].join(" ")), body = lc([g.agentGuidance?.whenToApply, g.description, ...(g.tags || []), ...(g.keywords || [])].join(" "));
       if (!words.every((w) => head.includes(w) || body.includes(w))) continue;
       score = words.reduce((s, w) => s + (head.includes(w) ? 2 : 1), 0);
     }
-    hits.push({ g, score });
+    hits.push({ g, score, stackMatch });
   }
-  hits.sort((a, b) => b.score - a.score || a.g.id.localeCompare(b.g.id));
+  const rank = (h) => (h.stackMatch === "generic" ? 1 : 0);
+  hits.sort((a, b) => rank(a) - rank(b) || b.score - a.score || a.g.id.localeCompare(b.g.id));
   const limit = Math.min(Math.max(q.limit || 20, 1), 50);
   const used = new Set(Object.keys(q).filter((k) => q[k] !== undefined));
   const narrowBy = {};
   for (const f of ["group", "gsProperty", "hook", "runs", "kind"]) if (!used.has(f)) narrowBy[f] = count(hits.map(({ g }) => g[f]));
+  const totalSpecific = hits.filter((h) => h.stackMatch === "specific").length;
   return {
     total: hits.length,
     returned: Math.min(limit, hits.length),
-    ...(hits.length > limit && { note: `Showing ${limit} of ${hits.length}. Add a filter from narrowBy, or raise limit (max 50).` }),
-    gates: hits.slice(0, limit).map(({ g }) => ({
-      id: g.id, whenToApply: g.agentGuidance?.whenToApply || (g.description || "").replace(/\s+/g, " ").trim().split(/(?<=\.)\s/)[0],
-      group: g.group, gsProperty: g.gsProperty, hook: g.hook, runs: g.runs, ...(g.kind && { kind: g.kind }), tags: g.tags,
-    })),
+    ...(stack && { totalSpecific, totalGeneric: hits.length - totalSpecific }),
+    ...(hits.length > limit && { note: `Showing ${limit} of ${hits.length}.${stack ? ` ${totalSpecific} are made for ${stack}; they come first, then the generic ones (stackMatch).` : ""} Add a filter from narrowBy, or raise limit (max 50).` }),
+    gates: hits.slice(0, limit).map(({ g, stackMatch }) => {
+      const related = relatedTo(index, g).map((r) => r.id);
+      return {
+        id: g.id, whenToApply: g.agentGuidance?.whenToApply || (g.description || "").replace(/\s+/g, " ").trim().split(/(?<=\.)\s/)[0],
+        group: g.group, gsProperty: g.gsProperty, hook: g.hook, runs: g.runs, ...(g.kind && { kind: g.kind }), tags: g.tags,
+        ...(stackMatch && { stackMatch }), ...(related.length && { related }),
+      };
+    }),
     narrowBy,
   };
 }
@@ -104,6 +135,7 @@ export function get({ index }, id, configPath) {
     command: template ? fill(template, resolved.values) : undefined,
     metrics: g.metrics?.map((m) => ({ name: m.name, value: resolved.values[m.name], unit: m.unit, source: m.name in resolved.overrides ? "project" : "recommended", recommended: m.recommended })),
     tools: g.tools, relation: g.relation, concern: g.concern, evidence: g.evidence?.replace(/\s+/g, " ").trim(),
+    related: relatedTo(index, g),
     path: g.path, url: RAW + g.path,
   };
 }

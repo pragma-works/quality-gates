@@ -9,7 +9,7 @@ const data = load();
 
 test("facets lists the filters with counts and meanings", () => {
   const f = facets(data);
-  assert.equal(f.total, data.index.gates.length);
+  assert.equal(f.total, data.index.gates.filter((g) => g.status === "approved").length);
   assert.ok(f.filters.hook.find((h) => h.value === "pre-commit")?.meaning);
   assert.ok(f.filters.stack.language?.length);
 });
@@ -43,4 +43,34 @@ test("get refuses any file that is not a gates.config.yaml", () => {
 });
 test("an unknown id is an error the assistant can read", () => {
   assert.match(get(data, "nope").error, /gates_search/);
+});
+
+// Added after the second assistant experiment (2026-12-16), which showed three defects the tests above did not catch.
+test("facet counts are what a search with that filter returns", () => {
+  const f = facets(data);
+  assert.equal(f.total, search(data, {}).total);
+  for (const name of ["hook", "group", "gsProperty", "runs", "kind", "concern"]) {
+    for (const { value, gates } of f.filters[name]) assert.equal(search(data, { [name]: value }).total, gates, `${name}=${value}`);
+  }
+});
+test("a stack search lists the gates made for that stack before the generic ones", () => {
+  const r = search(data, { stack: "TYPESCRIPT", limit: 50 });
+  assert.ok(r.totalSpecific > 0 && r.totalGeneric > 0);
+  assert.equal(r.totalSpecific + r.totalGeneric, r.total);
+  const kinds = r.gates.map((g) => g.stackMatch);
+  assert.ok(kinds.every((k) => k === "specific" || k === "generic"));
+  assert.deepEqual(kinds, [...kinds].sort((a, b) => (a === b ? 0 : a === "specific" ? -1 : 1)));
+  const first = search(data, { stack: "TYPESCRIPT" }); // default page of 20
+  assert.ok(r.totalSpecific <= 20, "the check below assumes the specific gates fit in one default page");
+  assert.equal(first.gates.filter((g) => g.stackMatch === "specific").length, r.totalSpecific);
+});
+test("a gate lists the other gates that cover the same concern", () => {
+  const linked = data.index.gates.filter((g) => g.relation?.target);
+  assert.ok(linked.length > 0);
+  for (const g of linked) {
+    assert.ok(get(data, g.relation.target).related.some((x) => x.id === g.id), `${g.relation.target} should list ${g.id}`);
+    assert.ok(get(data, g.id).related.some((x) => x.id === g.relation.target));
+  }
+  const hit = search(data, { text: "audit" }).gates.find((x) => x.id === "dependency-audit");
+  assert.ok(hit.related.includes("npm-audit-no-high-cve"));
 });
